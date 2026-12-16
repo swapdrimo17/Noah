@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.plugin
+*.zip
+# Never commit memory stores, runtime logs or experiment hidden tests
+NOAHMemory/
+*.jsonl
+_experiments/
