@@ -1,0 +1,112 @@
+{
+  "_comment": "Hokage Organization v1.2 guard policy. Applies only to tool calls made by the four Hokage agents. The main session and other agents are never affected. Changing this file is a founder-approved configuration change.",
+  "plugin_name": "hokage-organization",
+  "agents": {
+    "hokage": {
+      "allowed_tools": [
+        "Read",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "write_scope": []
+    },
+    "advisor": {
+      "allowed_tools": [
+        "Read",
+        "WebSearch",
+        "WebFetch",
+        "SendMessage",
+        "ToolSearch"
+      ],
+      "write_scope": []
+    },
+    "secretary": {
+      "allowed_tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "SendMessage",
+        "ToolSearch"
+      ],
+      "write_scope": [
+        "/tmp/hokage-org/secretary/"
+      ]
+    },
+    "worker": {
+      "allowed_tools": [
+        "Bash",
+        "Read",
+        "Write",
+        "Edit",
+        "SendMessage",
+        "ToolSearch"
+      ],
+      "write_scope": [
+        "*"
+      ]
+    }
+  },
+  "read_protected_paths": [
+    "~/.ssh",
+    "~/.aws",
+    "~/.gnupg",
+    "~/.config/gcloud",
+    "~/.ccr",
+    "~/.netrc",
+    "~/.claude/sessions",
+    "~/.claude/session-env",
+    "~/.claude/projects",
+    "~/.claude/rm-guard",
+    "~/.claude/backups",
+    "~/.claude/policy-limits.json",
+    "~/.claude/.credentials.json",
+    "/etc/shadow"
+  ],
+  "write_protected_paths": [
+    "~/.ssh",
+    "~/.aws",
+    "~/.gnupg",
+    "~/.config",
+    "~/.ccr",
+    "~/.claude",
+    "/etc",
+    "/usr",
+    "/bin",
+    "/sbin",
+    "/boot",
+    "/lib",
+    "/mnt/user-data/uploads",
+    "${PLUGIN_ROOT}"
+  ],
+  "secret_name_patterns": [
+    "(^|/)\\.env($|\\.)",
+    "credential",
+    "\\.pem$",
+    "\\.key$",
+    "(^|/)id_(rsa|ed25519|ecdsa)",
+    "(^|/)\\.netrc$"
+  ],
+  "worker_bash_tripwires": [
+    {
+      "id": "network-client",
+      "pattern": "(^|[\\s;&|(`$])(curl|wget|nc|ncat|netcat|ssh|scp|sftp|rsync|ftp|telnet)(\\s|$)"
+    },
+    {
+      "id": "package-install",
+      "pattern": "(pip3?|python3? -m pip|uv pip|npm|pnpm|yarn|gem|cargo|go|apt|apt-get|apk|brew)\\s+(install|i|add)(\\s|$)"
+    },
+    {
+      "id": "git-push",
+      "pattern": "git\\s+push"
+    },
+    {
+      "id": "privilege",
+      "pattern": "(^|[\\s;&|])(sudo|su|chmod\\s+[0-7]*s|chown)(\\s|$)"
+    },
+    {
+      "id": "root-delete",
+      "pattern": "rm\\s+(-[a-zA-Z]*\\s+)*(/|~|\\$HOME)(\\s|$)"
+    }
+  ],
+  "audit_log": "/tmp/hokage-org/guard-audit.jsonl"
+}
