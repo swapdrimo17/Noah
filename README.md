@@ -8,10 +8,10 @@ NOAH is an experimental Claude plugin that investigates how specialized AI agent
 
 | Agent | Specialization | Source |
 | --- | --- | --- |
-| Atlas | Strategy, architecture and planning | [Agent definition](agents/atlas.md) |
-| Sage | Research, reasoning and independent review | [Agent definition](agents/sage.md) |
-| Echo | Memory curation and knowledge management | [Agent definition](agents/echo.md) |
-| Forge | Engineering, implementation and testing | [Agent definition](agents/forge.md) |
+| Atlas | Strategy, architecture and planning | [Agent definition](plugin/agents/atlas.md) |
+| Sage | Research, reasoning and independent review | [Agent definition](plugin/agents/sage.md) |
+| Echo | Memory curation and knowledge management | [Agent definition](plugin/agents/echo.md) |
+| Forge | Engineering, implementation and testing | [Agent definition](plugin/agents/forge.md) |
 
 The main session acts as Command Center, dispatching specialists according to task complexity. Atlas plans; the Command Center executes delegation. Independent review is used for higher-risk assignments.
 
@@ -50,17 +50,21 @@ flowchart TD
 
 These are development-report measurements, not independently replicated production benchmarks. Token counts represent reported context, not billing. Retrieval was evaluated on 40 synthetic records and 24 queries; the stemming method was assessed on that same small dataset.
 
+## Continual-learning experiment
+
+The first HKF experiment evaluated Forge with relevant experience versus length-matched unrelated memories. Both groups scored 25/25 hidden tests in each of three runs. Memory-assisted runs averaged 39,171 context tokens, 106 seconds and 37 self-written tests; controls averaged 34,784 tokens, 89 seconds and 20 tests. Memory changed behavior, but did not improve measured accuracy. The task hit a ceiling. These are reported experimental results, not evidence of general intelligence gains.
+
 ## Source navigation
 
-- [Agent definitions](agents/)
-- [Memory engine](memory/memory.py)
-- [Master orchestration skill](skills/noah/SKILL.md)
+- [Agent definitions](plugin/agents/)
+- [Memory engine](plugin/memory/memory.py)
+- [Master orchestration skill](plugin/skills/noah/SKILL.md)
 - [Historical security implementation and patches](history/)
 - [Historical regression tests](tests/legacy/)
 
 ## Release status
 
-**v1.4.0:** built and offline-tested; installation and runtime validation pending at the time of the development report. This repository is being populated from the release artifacts and is not yet a complete installable distribution.
+**v1.4.1:** installed and runtime-verified according to the development report. All 20 installed file hashes matched. The legacy plugins were removed. This repository is being populated from release artifacts and is not yet a complete installable distribution.
 
 ## Security limitations
 
