@@ -1,5 +1,7 @@
 # NOAH
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 **Multi-Agent Intelligence Framework**
 
 NOAH is an experimental Claude plugin that investigates how specialized AI agents can collaborate, retain verified experiences, and improve their performance across projects.
@@ -77,3 +79,7 @@ The shell guard is a tripwire, not a sandbox. Direct filesystem isolation is not
 3. Evaluate transfer of generalized lessons across unrelated projects.
 4. Develop and assess each specialist's competencies.
 5. Compare collective performance against a single-agent baseline.
+
+## License
+
+Copyright 2026 Swapnanil Das. Licensed under the [Apache License, Version 2.0](LICENSE). Third-party materials, if any, remain subject to their applicable licenses.
