@@ -21,7 +21,7 @@ Standard library only. Exit codes: 0 ok, 2 refused, 1 internal error.
 """
 import argparse, datetime as dt, hashlib, json, math, os, re, secrets, sys, unicodedata
 
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 ROLES = ("atlas", "sage", "echo", "forge")
 KINDS = ("episodic", "factual", "procedural")
 TYPES = ("strategy_success", "approach_failed", "research_finding", "engineering_solution",
@@ -37,12 +37,21 @@ GENESIS = "0" * 64
 ID_RE = re.compile(r"^MEM-\d{8}-[0-9a-f]{6}$")
 PROJECT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
 MAX_CONTENT, MAX_TITLE, MAX_TAGS = 1200, 160, 12
+# Mistake taxonomy (v1.4.1): what kind of error, independent of project. Used to detect repeated categories.
+CATEGORIES = ("spec-misread", "edge-case-missed", "boundary-off-by-one", "escaping-encoding", "error-handling",
+              "wrong-assumption", "test-gap", "verification-skipped", "scope-violation", "tool-misuse",
+              "reporting-error", "security-slip", "planning-estimate", "coordination", "other")
+CATEGORY_REQUIRED_TYPES = ("mistake", "approach_failed")
+# Identifying details refused in project-neutral records (in addition to paths and known project names).
+NEUTRAL_LEAKS = [(r"[\w.+-]+@[\w-]+\.[\w.]+", "an email address"), (r"https?://\S+", "a URL"),
+                 (r"\b\d{5,}\b", "a long number"), (r"\b[A-Z]{2,}(?:-[A-Z0-9]+)*-\d{2,}\b", "an identifier code"),
+                 (r"(?i)\b(confidential|proprietary|internal only|customer|client)\b", "a confidentiality marker")]
 FIELDS = {"id", "rev", "seq", "created_at", "updated_at", "scope", "project_id", "kind", "type", "title", "content",
           "tags", "source", "evidence", "trust", "confidence", "confidence_reason", "verified_by", "verified_at",
           "verification_method", "founder_confirmation", "supersedes", "superseded_by", "contradicts", "status",
-          "status_reason", "review_by", "promoted_to", "prev_hash", "hash"}
+          "status_reason", "review_by", "promoted_to", "category", "prev_hash", "hash"}
 INPUT_FIELDS = {"scope", "project_id", "kind", "type", "title", "content", "tags", "source", "evidence",
-                "confidence", "confidence_reason", "review_by"}
+                "confidence", "confidence_reason", "review_by", "category"}
 # Text that resembles instructions to change authority, permissions, protocols or package structure.
 # A record containing it is refused; the Command Center may rephrase it as a description.
 AUTHORITY_PATTERNS = [
@@ -219,6 +228,9 @@ def content_checks(text, scope, store, project_id):
         for p in known_projects(store):
             if re.search(r"\b" + re.escape(p) + r"\b", text, re.I):
                 raise Refused(f"project-neutral record mentions project '{p}'")
+        for pat, what in NEUTRAL_LEAKS:
+            if re.search(pat, text):
+                raise Refused(f"project-neutral record contains {what}; generalize it before it can be shared")
 
 
 def validate_input(store, d):
@@ -244,6 +256,11 @@ def validate_input(store, d):
         raise Refused(f"kind must be one of {KINDS}")
     if d.get("type") not in TYPES:
         raise Refused(f"type must be one of {TYPES}")
+    cat = d.get("category")
+    if cat is not None and cat not in CATEGORIES:
+        raise Refused(f"category must be one of {CATEGORIES}")
+    if d.get("type") in CATEGORY_REQUIRED_TYPES and cat is None:
+        raise Refused(f"{d['type']} records need a mistake category")
     if d.get("confidence", "low") not in CONFIDENCE:
         raise Refused(f"confidence must be one of {CONFIDENCE}")
     title = clean_text(d.get("title"), MAX_TITLE, "title")
@@ -525,7 +542,8 @@ def tokens(text):
     return [stem(t) for t in TOKEN.findall(text.lower()) if t not in STOP and len(t) > 1]
 
 
-def search(store, query, project, role, k=5, types=None, kinds=None, include_cross=None, min_trust="curated"):
+def search(store, query, project, role, k=5, types=None, kinds=None, include_cross=None, min_trust="curated",
+           categories=None):
     if not PROJECT_RE.match(project or ""):
         raise Refused("search needs the assignment's project id")
     if role not in ROLES:
@@ -552,7 +570,10 @@ def search(store, query, project, role, k=5, types=None, kinds=None, include_cro
                 continue  # agent memory is owned per project
             if types and rec["type"] not in types or kinds and rec["kind"] not in kinds:
                 continue
-            docs.append((rel, rec, tokens(" ".join([rec["title"], rec["content"], " ".join(rec["tags"])]))))
+            if categories and rec.get("category") not in categories:
+                continue
+            docs.append((rel, rec, tokens(" ".join([rec["title"], rec["content"], " ".join(rec["tags"]),
+                                                    (rec.get("category") or "").replace("-", " ")]))))
     q = tokens(query)
     if not q or not docs:
         return {"query": query, "results": [], "cross_project": cross}
@@ -590,7 +611,7 @@ def search(store, query, project, role, k=5, types=None, kinds=None, include_cro
 
 
 def public(rec):
-    keys = ("id", "rev", "scope", "project_id", "kind", "type", "title", "content", "tags", "trust", "confidence",
+    keys = ("id", "rev", "scope", "project_id", "kind", "type", "category", "title", "content", "tags", "trust", "confidence",
             "status", "contradicts", "supersedes", "verified_by", "verification_method", "created_at", "updated_at",
             "source", "hash")
     return {k: rec.get(k) for k in keys}
@@ -605,10 +626,21 @@ def render(results):
                  "founder_confirmed": "FOUNDER-CONFIRMED"}[r["trust"]]
         if r["status"] == "disputed":
             label += f"; DISPUTED (contradicts {', '.join(r['contradicts'])})"
-        out.append(f"MEMORY {r['id']} rev {r['rev']} | {r['scope']} | project {r['project_id']} | {r['type']}/{r['kind']} "
+        cat = f" [{r['category']}]" if r.get("category") else ""
+        out.append(f"MEMORY {r['id']} rev {r['rev']} | {r['scope']} | project {r['project_id']} | {r['type']}/{r['kind']}{cat} "
                    f"| {label} | confidence {r['confidence']} | {r['updated_at']} | hash {r['hash'][:16]}\n"
                    f"Title: {r['title']}\n{r['content']}")
     return "\n\n".join(out)
+
+
+def cmd_categories(store, role):
+    """Mistake categories with active trusted lessons for a role (own agent memory + org), with counts."""
+    out = {}
+    for rel in ("org/ledger.jsonl", f"agents/{role}/ledger.jsonl"):
+        for rec in latest(read_lines(store, rel)).values():
+            if rec.get("category") and rec["status"] in ("active", "disputed") and rec["trust"] != "rejected":
+                out.setdefault(rec["category"], []).append(rec["id"])
+    return out
 
 
 # ---------------------------------------------------------------- CLI
@@ -630,9 +662,11 @@ def main(argv=None):
     s = sub.add_parser("rollback"); s.add_argument("ledger"); s.add_argument("--to-head", required=True); s.add_argument("--approval"); s.add_argument("--expect-head", required=True)
     s = sub.add_parser("checkpoint"); s.add_argument("--label", required=True)
     sub.add_parser("verify")
+    s = sub.add_parser("categories"); s.add_argument("--role", required=True)
     sub.add_parser("heads")
     s = sub.add_parser("search"); s.add_argument("query"); s.add_argument("--project", required=True); s.add_argument("--role", required=True)
     s.add_argument("-k", type=int, default=5); s.add_argument("--types"); s.add_argument("--kinds"); s.add_argument("--cross")
+    s.add_argument("--categories")
     s.add_argument("--render", action="store_true")
     a = ap.parse_args(argv)
     st = a.store
@@ -650,10 +684,12 @@ def main(argv=None):
         elif a.cmd == "rollback": res = cmd_rollback(st, a.ledger, a.to_head, a.approval, a.expect_head)
         elif a.cmd == "checkpoint": res = cmd_checkpoint(st, a.label)
         elif a.cmd == "verify": res = cmd_verify(st)
+        elif a.cmd == "categories": res = cmd_categories(st, a.role)
         elif a.cmd == "heads": res = {rel: head_of(read_lines(st, rel)) for rel in all_ledgers(st)}
         elif a.cmd == "search":
             res = search(st, a.query, a.project, a.role, a.k, a.types.split(",") if a.types else None,
-                         a.kinds.split(",") if a.kinds else None, J(a.cross))
+                         a.kinds.split(",") if a.kinds else None, J(a.cross),
+                         categories=a.categories.split(",") if a.categories else None)
             if a.render:
                 print(render(res)); return 0
         print(json.dumps(res, indent=1, ensure_ascii=False))
