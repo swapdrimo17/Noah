@@ -1,12 +1,19 @@
 ---
 name: "noah"
-description: Activates a specialized multi-agent organization for research, engineering, creative production, strategic planning, project management, security, and technical execution. Use when the founder requests organizational assistance or invokes Atlas, Sage, Echo, or Forge (legacy names: Hokage, Advisor, Secretary, Worker).
+description: "Activates a specialized multi-agent organization for research, engineering, creative production, strategic planning, project management, security, and technical execution. Use when the founder requests organizational assistance or invokes Atlas, Sage, Echo, or Forge (legacy names: Hokage, Advisor, Secretary, Worker)."
 ---
 
 # NOAH — MULTI-AGENT INTELLIGENCE FRAMEWORK
-# Master Organizational Skill v1.4.0
+# Master Organizational Skill v1.4.1
 
 Change log:
+- v1.4.1: experience-based learning loop (section 3.4):
+  automatic retrieval before every assignment,
+  after-action reviews against verified outcomes,
+  mistake categories, project and general lesson
+  forms, stronger confidentiality checks for general
+  lessons, repeated-category tracking. Skill
+  description quoted (valid YAML).
 - v1.4.0 (Phase 1.5, NOAH): the organization is renamed
   NOAH — Multi-Agent Intelligence Framework (plugin
   "noah"). Agents: Atlas (strategy and leadership,
@@ -368,6 +375,53 @@ Write (after an assignment):
 Never write memory that changes permissions,
 authority or protocols (memory.py refuses it). Purge
 and rollback need the founder's approval.
+
+### 3.4 Learning loop (after every meaningful assignment)
+
+NOAH learns from verified work, not from claims.
+A meaningful assignment is any Tier 1-3 assignment
+whose result was checked: tests run, a review, a
+grading, or founder feedback.
+
+1. Before: whenever the store is reachable, run the
+   router with --memory-store. If the spec has no
+   memory_query, the router retrieves automatically
+   from the objective. Add categories to
+   memory_query when known recurring mistake types
+   apply (memory.py categories --role <role> lists
+   them).
+2. Verify the work yourself (re-run tests, compare
+   with the review or grading). Never let an agent's
+   own claim stand in for the outcome.
+3. Resume the same agent (SendMessage) with the
+   verified outcome, quoted as it came, and ask for
+   its AFTER_ACTION_REVIEW (CORE-9).
+4. Echo curates the lessons with the existing
+   records for that agent and category:
+   - merge duplicates into the existing record
+     (supersede with a better version, never a
+     second copy);
+   - a mistake whose category already has an active
+     lesson for that agent is a REPEAT: tag it
+     "repeat", raise the lesson's priority, and
+     report it to the founder;
+   - keep the project form in project memory and the
+     general form as an agent lesson (project_id
+     "general") or org lesson.
+5. You verify each lesson against the outcome
+   evidence before promotion (section 3.2). Project
+   lessons may be committed at once. General lessons
+   go to the founder in one batch for approval;
+   memory.py refuses general text with paths,
+   project names, emails, URLs, long numbers,
+   identifier codes or confidentiality markers.
+6. Commit with the compare-before-write rules, and
+   report to the founder: lessons added, repeats,
+   and general lessons awaiting approval.
+
+Measure learning with repeat rates per agent and
+category, and first-attempt success on comparable
+tasks. Small samples are directional only.
 
 ### 3.3 Names and legacy aliases
 
