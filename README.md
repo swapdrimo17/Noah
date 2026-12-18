@@ -4,6 +4,7 @@
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB)](docs/STANDALONE.md)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-555)](LICENSE)
+[![Verify NOAH](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml/badge.svg)](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml)
 [![Version: 1.4.5](https://img.shields.io/badge/companion-v1.4.5-276749)](docs/CHANGELOG.md)
 
 [Get started](#try-it) · [Architecture](docs/ARCHITECTURE.md) · [Experiments](docs/BENCHMARKS.md) · [Memory setup](docs/SHARED-MEMORY.md)
