@@ -280,3 +280,10 @@ Outstanding: native installation verification; actual model-based standalone dia
 ## v1.4.4 standalone companion — blueprint audit (December 17, 2026)
 
 The original architecture was preserved. This audit implemented the missing software-side links between verified work, durable outcome analytics and controlled practice/held-out model evaluation. The native plugin's 20 files match its existing v1.4.3 manifest. New regressions pass 16/16; the previous 16 takeover tests and 52 memory tests were rerun successfully. The full-suite attempt hit a time limit in the unchanged router suite; no fresh all-suite pass is claimed. Live model exams, native installation and actual game integration remain open. See `COMPLETION-AUDIT.md` for the full blueprint matrix.
+
+
+## Individual competency milestone — December 18, 2026
+
+Rechecked the v1.4.3 corrections, all 20 native release hashes and the full 312-case companion regression suite. Brief-aware retrieval: development 4/4, held-out 6/6; controls 0/4 and 0/6; unrelated injection 0/2 and 0/4 in both arms. Inspected the Atlas audit gap and reproduced the lack of successful path detail with a temporary guard copy; original native traces remain unavailable. No plugin permissions or runtime code changed.
+
+Fresh GPT-host role-prompt examination: Sage practice 24/24 and held-out 36/36 vs 36/36; separate primary-source review 12/12 vs 12/12. Echo practice 11/12 (one ambiguous schema field), held-out 12/12 vs 12/12. Forge practice 12/12 and independently executed held-out tests 12/12 vs 12/12. These are **null results with ceilings**, not evidence of intelligence improvement. Practice-derived notes were manually supplied to one arm; no canonical memory was accessed, automatic retrieval during the exams was not measured, and no native Claude tests ran. See [public pilot record](../experiments/competency/2026-12-18-pilot.md) and [audit follow-up](ATLAS-AUDIT-FOLLOWUP.md). The next gate is more discriminating, multi-case evidence with genuinely scoped retrieval and blinded scoring.

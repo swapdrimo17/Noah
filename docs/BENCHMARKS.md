@@ -102,3 +102,15 @@ These checks use synthetic data and fixture responses; they do not verify native
 Claude installation, actual GPT/Claude synchronization, or live intelligence gains.
 
 Reproduce: `sh scripts/run_tests.sh`.
+
+
+## Live individual GPT-host role-prompt pilots (2026-12-18)
+
+| Role / evaluation | Practice | Memory-note arm | Neutral control | Delta |
+| --- | ---: | ---: | ---: | ---: |
+| Sage closed-corpus (3 held-out pairs) | 24/24 | 36/36 | 36/36 | 0 |
+| Sage source research (1 exploratory pair) | — | 12/12 | 12/12 | 0 |
+| Echo (1 held-out pair) | 11/12 | 12/12 | 12/12 | 0 |
+| Forge executable checks (1 held-out pair) | 12/12 | 12/12 | 12/12 | 0 |
+
+All paired comparisons were ties at ceiling. Echo's practice miss was due to an unspecified output shape. No native runtime or canonical memory was used; notes were manually supplied and no model-token measurements were available. The Sage research pair was coordinator-graded, not blindly graded. No broad inference or statistical significance claim. Full suite: 312/312 passed again. [Protocol, results and limitations](../experiments/competency/2026-12-18-pilot.md).

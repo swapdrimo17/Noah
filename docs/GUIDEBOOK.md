@@ -37,3 +37,8 @@ Forge is not sandboxed; the guard is not completely fail-closed; project isolati
 
 ## Unified provider memory (v1.4.5)
 One canonical store on the Mac; export relevant role records, work in GPT or Claude, import candidate lessons, review and commit locally. Same-project lessons are available on the next export or native stage; generalized organization lessons require founder approval. 15 synthetic tests passed; no live model handoff or automatic sync demonstrated. See SHARED-MEMORY.md.
+
+
+## Journal — December 18, 2026: Sage, Echo and Forge
+
+The individual competency pilots now include actual GPT-host responses, rather than fixture-only model outputs. Sage reconciled evidence and completed a source-based research review; Echo curated synthetic records; Forge wrote pure functions tested independently. Both memory-note and neutral-control arms reached the same held-out scores in each pilot. The existing learning mechanism is useful infrastructure, but the test design still cannot show a gain. Lessons based on passed practice work are candidates, not committed knowledge. Do not reuse exposed keys and do not confuse manual context notes with canonical retrieval. Review the [pilot record](../experiments/competency/2026-12-18-pilot.md) and the [native audit acceptance gate](ATLAS-AUDIT-FOLLOWUP.md) before designing the next examination.

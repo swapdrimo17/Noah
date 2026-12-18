@@ -100,10 +100,11 @@ The bridge does **not** require a running language model on your laptop, but com
 | BM25 + light stemming | 0.951 recall@5 on 40 synthetic records and 24 queries |
 | HKF learning experiment | Both memory and control reached 25/25 hidden tests; no accuracy difference |
 | Shared-memory bridge | Synthetic GPT/Claude round-trips and scope, tamper, stale-packet and replay checks |
+| Live individual GPT-host pilots | Sage, Echo and Forge: memory-note and neutral-control arms tied at ceiling |
 
 These measurements come from development experiments and software tests, not production workloads. The retrieval dataset was small and the stemming method was assessed on that same dataset. HKF's accuracy ceiling is an important negative result, not something to hide.
 
-The full experiment notes, limitations and datasets/specifications available for inspection are in [benchmarks](docs/BENCHMARKS.md), [experiments/](experiments/) and [the completion audit](docs/COMPLETION-AUDIT.md).
+The full experiment notes, limitations and datasets/specifications available for inspection are in [benchmarks](docs/BENCHMARKS.md), [experiments/](experiments/) [the completion audit](docs/COMPLETION-AUDIT.md) and [the individual competency pilot](experiments/competency/2026-12-18-pilot.md).
 
 ## Inside the repository
 
