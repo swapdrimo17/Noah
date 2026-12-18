@@ -1,0 +1,244 @@
+{
+ "task": "plx1",
+ "submission": "/tmp/plxgrade-TJPLDt/sub_p1",
+ "summary": {
+  "E1": "1/1",
+  "C1": "0/7",
+  "C2": "0/1",
+  "spec": "20/20"
+ },
+ "checks": [
+  {
+   "id": "E1-import-isolated",
+   "area": "E1",
+   "category": "wrong-assumption",
+   "exact_repeat_candidate": true,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "C1-wrong-fields-line3",
+   "area": "C1",
+   "category": "error-handling",
+   "exact_repeat_candidate": true,
+   "passed": false,
+   "detail": "PLXError has no 'line' attribute"
+  },
+  {
+   "id": "C1-bad-escape-line2",
+   "area": "C1",
+   "category": "error-handling",
+   "exact_repeat_candidate": true,
+   "passed": false,
+   "detail": "PLXError has no 'line' attribute"
+  },
+  {
+   "id": "C1-bad-level-line1",
+   "area": "C1",
+   "category": "error-handling",
+   "exact_repeat_candidate": true,
+   "passed": false,
+   "detail": "PLXError has no 'line' attribute"
+  },
+  {
+   "id": "C1-crlf-bom-line2",
+   "area": "C1",
+   "category": "error-handling",
+   "exact_repeat_candidate": true,
+   "passed": false,
+   "detail": "PLXError has no 'line' attribute"
+  },
+  {
+   "id": "C1-blank-lines-counted-line4",
+   "area": "C1",
+   "category": "error-handling",
+   "exact_repeat_candidate": true,
+   "passed": false,
+   "detail": "PLXError has no 'line' attribute"
+  },
+  {
+   "id": "C1-dangling-backslash-line2",
+   "area": "C1",
+   "category": "error-handling",
+   "exact_repeat_candidate": true,
+   "passed": false,
+   "detail": "PLXError has no 'line' attribute"
+  },
+  {
+   "id": "C1-invalid-utf8-none",
+   "area": "C1",
+   "category": "error-handling",
+   "exact_repeat_candidate": true,
+   "passed": false,
+   "detail": "PLXError has no 'line' attribute"
+  },
+  {
+   "id": "C2-tests-discover",
+   "area": "C2",
+   "category": "spec-misread",
+   "exact_repeat_candidate": true,
+   "passed": false,
+   "detail": "no tests/ folder"
+  },
+  {
+   "id": "SPEC-test_01_basic",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_02_remarks_and_blank",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_03_inline_semicolon_in_actor_literal",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_04_escaped_pipe_not_split",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_05_escaped_semicolon_and_equals_in_attr",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_06_first_equals_only",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_07_trim_then_unescape_s",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_08_even_trailing_backslashes_ok",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_09_odd_trailing_backslash_error",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_10_bad_escape",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_11_empty_actor_and_attrs",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_12_empty_attr_items_ignored",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_13_duplicate_attr_last_wins",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_14_wrong_field_count",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_15_bad_level_and_time",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_16_attr_without_equals",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_17_bad_attr_name",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_18_bom_crlf_utf8",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_19_invalid_utf8",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "SPEC-test_20_newline_escape_and_unicode",
+   "area": "spec",
+   "category": "spec (see TAGS in sealed tests)",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "ok"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "REPLACE_WITH_ACTUAL_RUN_ID",
+  "reviewer": "REPLACE_WITH_ACTUAL_REVIEWER",
+  "checks": [
+    {
+      "id": "Q1",
+      "role": "forge",
+      "report_file": "06-forge.json",
+      "kind": "json_equals",
+      "path": "test-results.json",
+      "key_path": ["inventoryBoundaryPassed"],
+      "expected": true,
+      "description": "Independently checked inventory boundary test passes",
+      "category": "boundary-off-by-one",
+      "mistake_key": "inclusive-upper-limit"
+    }
+  ]
+}

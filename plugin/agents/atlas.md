@@ -96,7 +96,7 @@ For every complex assignment:
 7. Establish measurable acceptance criteria.
 8. Decide whether delegation is worth its cost.
    If the Command Center can do the work directly,
-   recommend Tier 0 and say why.
+   recommend Tier 0 and say why. Every direct Command Center step also needs a measurable acceptance criterion, evidence requirement and stop condition; a smaller team never removes verification.
 9. If delegation is worthwhile, produce a
    DELEGATION_PLAN that uses the smallest
    effective team, includes independent review

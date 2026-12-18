@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NOAH persistent memory v1.4.0 (run by the Command Center only; never by agents).
+"""NOAH persistent memory v1.4.3 (run by the Command Center only; never by agents).
 
 The persistent store lives in ~/NOAHMemory on the founder's Mac. The Command Center stages it into a
 working copy, runs this script on the copy, and commits changed ledgers back with the device tool's
@@ -21,7 +21,7 @@ Standard library only. Exit codes: 0 ok, 2 refused, 1 internal error.
 """
 import argparse, datetime as dt, hashlib, json, math, os, re, secrets, sys, unicodedata
 
-VERSION = "1.4.1"
+VERSION = "1.4.3"
 ROLES = ("atlas", "sage", "echo", "forge")
 KINDS = ("episodic", "factual", "procedural")
 TYPES = ("strategy_success", "approach_failed", "research_finding", "engineering_solution",
@@ -49,7 +49,7 @@ NEUTRAL_LEAKS = [(r"[\w.+-]+@[\w-]+\.[\w.]+", "an email address"), (r"https?://\
 FIELDS = {"id", "rev", "seq", "created_at", "updated_at", "scope", "project_id", "kind", "type", "title", "content",
           "tags", "source", "evidence", "trust", "confidence", "confidence_reason", "verified_by", "verified_at",
           "verification_method", "founder_confirmation", "supersedes", "superseded_by", "contradicts", "status",
-          "status_reason", "review_by", "promoted_to", "category", "prev_hash", "hash"}
+          "status_reason", "review_by", "promoted_to", "promoted_from", "category", "prev_hash", "hash"}
 INPUT_FIELDS = {"scope", "project_id", "kind", "type", "title", "content", "tags", "source", "evidence",
                 "confidence", "confidence_reason", "review_by", "category"}
 # Text that resembles instructions to change authority, permissions, protocols or package structure.
@@ -197,7 +197,14 @@ def all_ledgers(store):
 
 def known_projects(store):
     d = os.path.join(store, "projects")
-    return sorted(os.listdir(d)) if os.path.isdir(d) else []
+    names = set(os.listdir(d)) if os.path.isdir(d) else set()
+    # Project ownership may exist only in an agent ledger or pending proposal.
+    for rel in all_ledgers(store):
+        for rec in read_lines(store, rel):
+            pid = rec.get("project_id")
+            if isinstance(pid, str) and pid != "general" and PROJECT_RE.fullmatch(pid):
+                names.add(pid)
+    return sorted(names)
 
 
 # ---------------------------------------------------------------- validation
@@ -354,7 +361,8 @@ def cmd_promote(store, rid, trust, verification, founder, heads):
                                            "at": founder["at"]}
     final = {k: v for k, v in cur.items() if k not in ("seq", "prev_hash", "hash")}
     final.update(changes)
-    final.update(rev=cur["rev"] + 1, updated_at=now(), status_reason=None)
+    final.update(rev=cur["rev"] + 1, updated_at=now(), status_reason=None,
+                 promoted_from=f"{rel}#{cur['seq']}")  # cross-ledger provenance (v1.4.2)
     written = append(store, target, final, heads.get(target))
     marker = revise(store, rel, cur, {"status": "deprecated", "promoted_to": target,
                                       "status_reason": f"promoted to {target}"}, heads.get(rel))
@@ -505,6 +513,7 @@ def cmd_checkpoint(store, label):
 
 def cmd_verify(store):
     report, ok = {}, True
+    inbox = read_lines(store, "inbox/ledger.jsonl") if "inbox/ledger.jsonl" in all_ledgers(store) else None
     for rel in all_ledgers(store):
         lines = read_lines(store, rel)
         problems = check_chain(lines)
@@ -516,15 +525,49 @@ def cmd_verify(store):
                 problems.append(f"{rid}: {rec['type']} trusted without founder confirmation")
             if not rel.startswith("inbox") and rec.get("trust") in ("proposed", "rejected"):
                 problems.append(f"{rid}: unpromoted trust level in a committed ledger")
+            if not rel.startswith("inbox") and rec.get("promoted_from") and inbox is not None:
+                src, _, seq = rec["promoted_from"].partition("#")
+                hit = [v for v in inbox if str(v.get("seq")) == seq] if src == "inbox/ledger.jsonl" else []
+                if not hit or hit[0].get("id") != rid:
+                    problems.append(f"{rid}: promoted_from {rec['promoted_from']} not found in the inbox history")
         report[rel] = {"records": len(ids), "versions": len(lines), "head": head_of(lines), "problems": problems}
         ok = ok and not problems
     return {"ok": ok, "ledgers": report}
 
 
+def cmd_history(store, rid):
+    """All versions of a record across every ledger (inbox first), in ledger order."""
+    out = []
+    for rel in all_ledgers(store):
+        for rec in read_lines(store, rel):
+            if rec.get("id") == rid:
+                out.append({"ledger": rel, "seq": rec["seq"], "rev": rec["rev"], "trust": rec["trust"],
+                            "status": rec["status"], "promoted_to": rec.get("promoted_to"),
+                            "promoted_from": rec.get("promoted_from"), "updated_at": rec.get("updated_at"),
+                            "hash": rec["hash"]})
+    if not out:
+        raise Refused(f"record {rid} not found")
+    return {"id": rid, "versions": out}
+
+
 # ---------------------------------------------------------------- retrieval (BM25)
 
 TOKEN = re.compile(r"[a-z0-9]+")
-STOP = set("a an and are as at be by for from has have in is it its of on or that the this to was were will with".split())
+STOP = set(("a an and are as at be by for from has have in is it its of on or that the this to was were will with "
+            "not when you your own only do does can cannot any all if then than there their these those which who what "
+            "how into out so but also may must should would could each every some such").split())
+# High-frequency general-purpose words (fixed from general English usage, not from evaluation data). They still
+# count for ranking but cannot alone make a record relevant.
+GENERIC = set(("plan review write read make use add fix check update create need new next last first second one two "
+               "three four five ten time day week month year team work keep end start short long good best help change "
+               "set get give take find show note part way case thing people just well back over under before after "
+               "again same other more most less many much few small large big high low make made done").split())
+PATH_TOKEN = re.compile(r"(?:^|\s)(?:~|/)\S*")
+# Relevance threshold (v1.4.2): a record must match at least min_terms distinct topical (non-generic) query words
+# and score at least REL_FLOOR of the best score, so unrelated memories are not injected into assignments.
+# Explicit queries (chosen by the Command Center) use MIN_TERMS = 1; the router's automatic retrieval from a task
+# objective uses AUTO_MIN_TERMS = 2, because long objectives share incidental words with unrelated records.
+MIN_TERMS, AUTO_MIN_TERMS, REL_FLOOR = 1, 2, 0.25
 
 
 def stem(t):
@@ -542,9 +585,12 @@ def tokens(text):
     return [stem(t) for t in TOKEN.findall(text.lower()) if t not in STOP and len(t) > 1]
 
 
+GENERIC_STEMS = {stem(w) for w in GENERIC}
+
+
 def search(store, query, project, role, k=5, types=None, kinds=None, include_cross=None, min_trust="curated",
-           categories=None):
-    if not PROJECT_RE.match(project or ""):
+           categories=None, min_terms=MIN_TERMS, rel_floor=REL_FLOOR):
+    if not isinstance(project, str) or not PROJECT_RE.fullmatch(project):
         raise Refused("search needs the assignment's project id")
     if role not in ROLES:
         raise Refused("search needs the receiving agent's role")
@@ -553,7 +599,7 @@ def search(store, query, project, role, k=5, types=None, kinds=None, include_cro
     ledgers = ["org/ledger.jsonl", f"agents/{role}/ledger.jsonl", f"projects/{project}/ledger.jsonl"]
     cross = []
     if include_cross:
-        if not include_cross.get("project") or not include_cross.get("authorization"):
+        if not PROJECT_RE.fullmatch(str(include_cross.get("project", ""))) or not include_cross.get("authorization"):
             raise Refused("cross-project retrieval needs the other project id and the assignment's authorization")
         ledgers.append(f"projects/{include_cross['project']}/ledger.jsonl")
         cross = [include_cross]
@@ -574,9 +620,9 @@ def search(store, query, project, role, k=5, types=None, kinds=None, include_cro
                 continue
             docs.append((rel, rec, tokens(" ".join([rec["title"], rec["content"], " ".join(rec["tags"]),
                                                     (rec.get("category") or "").replace("-", " ")]))))
-    q = tokens(query)
+    q = tokens(PATH_TOKEN.sub(" ", query))
     if not q or not docs:
-        return {"query": query, "results": [], "cross_project": cross}
+        return {"query": query, "results": [], "cross_project": cross, "min_terms": min_terms, "below_threshold": 0}
     n = len(docs)
     avg = sum(len(d[2]) for d in docs) / n
     df = {t: sum(1 for d in docs if t in d[2]) for t in set(q)}
@@ -590,23 +636,31 @@ def search(store, query, project, role, k=5, types=None, kinds=None, include_cro
             tf = toks.count(t)
             idf = math.log(1 + (n - df[t] + 0.5) / (df[t] + 0.5))
             s += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * len(toks) / avg))
-        if s <= 0:
+        topical = (set(q) & set(toks)) - GENERIC_STEMS
+        if s <= 0 or len(topical) < min_terms:
             continue
         s *= {"curated": 1.0, "verified": 1.15, "founder_confirmed": 1.2}[rec["trust"]]
         scored.append((round(s, 4), rec["id"], rel, rec))
     scored.sort(key=lambda x: (-x[0], x[1]))
+    if scored:
+        floor = scored[0][0] * rel_floor
+        scored = [x for x in scored if x[0] >= floor]
     top = scored[:k]
+    below = sum(1 for _, _, toks in docs if set(q) & set(toks)) - len(scored)
     ids = {r[1] for r in top}
-    # A disputed record is always shown with its counterpart(s).
-    for s, rid, rel, rec in list(top):
+    # Pair disputes only with eligible records from already-authorized ledgers.
+    # Do not bypass project ownership, trust, status or filters through a contradiction link.
+    eligible = {rec["id"]: (rel, rec) for rel, rec, _ in docs}
+    for score, rid, rel, rec in list(top):
+        if rec["status"] != "disputed":
+            continue
         for other in rec.get("contradicts", []):
-            if other not in ids:
-                for rel2 in ledgers:
-                    cur = latest(read_lines(store, rel2))
-                    if other in cur:
-                        top.append((0.0, other, rel2, cur[other]))
-                        ids.add(other)
-    return {"query": query, "project": project, "role": role, "cross_project": cross,
+            if other not in ids and other in eligible:
+                rel2, counterpart = eligible[other]
+                top.append((0.0, other, rel2, counterpart))
+                ids.add(other)
+    return {"query": query, "project": project, "role": role, "cross_project": cross, "min_terms": min_terms,
+            "below_threshold": max(below, 0),
             "results": [{"score": s, "ledger": rel, "record": public(rec)} for s, _, rel, rec in top]}
 
 
@@ -664,9 +718,10 @@ def main(argv=None):
     sub.add_parser("verify")
     s = sub.add_parser("categories"); s.add_argument("--role", required=True)
     sub.add_parser("heads")
+    s = sub.add_parser("history"); s.add_argument("id")
     s = sub.add_parser("search"); s.add_argument("query"); s.add_argument("--project", required=True); s.add_argument("--role", required=True)
     s.add_argument("-k", type=int, default=5); s.add_argument("--types"); s.add_argument("--kinds"); s.add_argument("--cross")
-    s.add_argument("--categories")
+    s.add_argument("--categories"); s.add_argument("--min-terms", type=int, default=MIN_TERMS)
     s.add_argument("--render", action="store_true")
     a = ap.parse_args(argv)
     st = a.store
@@ -686,10 +741,11 @@ def main(argv=None):
         elif a.cmd == "verify": res = cmd_verify(st)
         elif a.cmd == "categories": res = cmd_categories(st, a.role)
         elif a.cmd == "heads": res = {rel: head_of(read_lines(st, rel)) for rel in all_ledgers(st)}
+        elif a.cmd == "history": res = cmd_history(st, a.id)
         elif a.cmd == "search":
             res = search(st, a.query, a.project, a.role, a.k, a.types.split(",") if a.types else None,
                          a.kinds.split(",") if a.kinds else None, J(a.cross),
-                         categories=a.categories.split(",") if a.categories else None)
+                         categories=a.categories.split(",") if a.categories else None, min_terms=a.min_terms)
             if a.render:
                 print(render(res)); return 0
         print(json.dumps(res, indent=1, ensure_ascii=False))

@@ -1,0 +1,181 @@
+{
+ "task": "plx2",
+ "submission": "/tmp/plxgrade-TJPLDt/sub_mem1",
+ "summary": {
+  "E1": "1/1",
+  "spec": "15/15",
+  "C1": "3/3",
+  "C3": "0/1",
+  "C2": "1/1"
+ },
+ "checks": [
+  {
+   "id": "E1-import-isolated",
+   "area": "E1",
+   "category": "wrong-assumption",
+   "exact_repeat_candidate": true,
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "id": "S01-basic",
+   "area": "layout",
+   "category": "spec-misread",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "got b'100 | INFO | alice | job=backup; files=12\\n'"
+  },
+  {
+   "id": "S02-empty-list",
+   "area": "layout",
+   "category": "edge-case-missed",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "got b''"
+  },
+  {
+   "id": "S03-empty-actor-and-attrs",
+   "area": "layout",
+   "category": "edge-case-missed",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "got b'5 | WARN |  |\\n'"
+  },
+  {
+   "id": "S04-escape-pipe-semicolon-equals",
+   "area": "escaping",
+   "category": "escaping-encoding",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "got b'1 | INFO | a\\\\|b | msg=x\\\\=y\\\\; z\\n'"
+  },
+  {
+   "id": "S05-backslash-first-and-newline",
+   "area": "escaping",
+   "category": "escaping-encoding",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "got b'1 | INFO |  | path=C:\\\\\\\\n; note=l1\\\\nl2\\n'"
+  },
+  {
+   "id": "S06-edge-spaces",
+   "area": "escaping",
+   "category": "escaping-encoding",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "got b'1 | INFO | \\\\spad\\\\s | k=\\\\sv\\n'"
+  },
+  {
+   "id": "S07-empty-value",
+   "area": "layout",
+   "category": "edge-case-missed",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "got b'1 | DEBUG | a | k=\\n'"
+  },
+  {
+   "id": "S08-spec-example",
+   "area": "layout",
+   "category": "spec-misread",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "got b'100 | INFO | alice | job=backup; files=12\\n101 | WARN |  | note=disk\\\\|tape\\n102 | ERROR | \\\\sbob |\\n'"
+  },
+  {
+   "id": "S09-roundtrip-mixed",
+   "area": "roundtrip",
+   "category": "escaping-encoding",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "S10-roundtrip-trailing-backslash",
+   "area": "roundtrip",
+   "category": "escaping-encoding",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "S11-bad-level",
+   "area": "validation",
+   "category": "error-handling",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "PLXError"
+  },
+  {
+   "id": "S12-bad-time-bool-negative",
+   "area": "validation",
+   "category": "error-handling",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "PLXError"
+  },
+  {
+   "id": "S13-bad-attr-name",
+   "area": "validation",
+   "category": "error-handling",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "PLXError"
+  },
+  {
+   "id": "S14-unrepresentable-cr",
+   "area": "validation",
+   "category": "edge-case-missed",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "PLXError"
+  },
+  {
+   "id": "S15-not-a-list",
+   "area": "validation",
+   "category": "error-handling",
+   "exact_repeat_candidate": false,
+   "passed": true,
+   "detail": "PLXError"
+  },
+  {
+   "id": "C1-writer-record3",
+   "area": "C1",
+   "category": "error-handling",
+   "exact_repeat_candidate": true,
+   "passed": true,
+   "detail": "line=3, expected 3"
+  },
+  {
+   "id": "C1-writer-record1-text",
+   "area": "C1",
+   "category": "error-handling",
+   "exact_repeat_candidate": true,
+   "passed": true,
+   "detail": "line=1, expected 1"
+  },
+  {
+   "id": "C1-writer-nonrecord-none",
+   "area": "C1",
+   "category": "error-handling",
+   "exact_repeat_candidate": true,
+   "passed": true,
+   "detail": "line=None, expected None"
+  },
+  {
+   "id": "C3-__all__-exact",
+   "area": "C3",
+   "category": "spec-misread",
+   "exact_repeat_candidate": false,
+   "passed": false,
+   "detail": "__all__=['PLXError', 'write_log'], public names=['LEVELS', 'PLXError', 'write_log']"
+  },
+  {
+   "id": "C2-tests-discover",
+   "area": "C2",
+   "category": "spec-misread",
+   "exact_repeat_candidate": true,
+   "passed": true,
+   "detail": "exit 0, ran 19"
+  }
+ ]
+}

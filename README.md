@@ -1,85 +1,135 @@
 # NOAH
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+**A memory-first framework for AI-assisted engineering.**
 
-**Multi-Agent Intelligence Framework**
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB)](docs/STANDALONE.md)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-555)](LICENSE)
+[![Version: 1.4.5](https://img.shields.io/badge/companion-v1.4.5-276749)](docs/CHANGELOG.md)
 
-NOAH is an experimental Claude plugin that investigates how specialized AI agents can collaborate, retain verified experiences, and improve their performance across projects.
+[Get started](#try-it) · [Architecture](docs/ARCHITECTURE.md) · [Experiments](docs/BENCHMARKS.md) · [Memory setup](docs/SHARED-MEMORY.md)
 
-## Meet the agents
+Most AI-assisted development sessions end with useful knowledge trapped in a conversation. Start a new session, and you often have to explain the same constraints, rediscover the same bugs, or repeat the same tests.
 
-| Agent | Specialization | Source |
-| --- | --- | --- |
-| Atlas | Strategy, architecture and planning | [Agent definition](plugin/agents/atlas.md) |
-| Sage | Research, reasoning and independent review | [Agent definition](plugin/agents/sage.md) |
-| Echo | Memory curation and knowledge management | [Agent definition](plugin/agents/echo.md) |
-| Forge | Engineering, implementation and testing | [Agent definition](plugin/agents/forge.md) |
+I'm building NOAH to explore a different approach: give specialized AI roles their own responsibilities, retain useful experience outside the model, and make improvement something we can actually measure.
 
-The main session acts as Command Center, dispatching specialists according to task complexity. Atlas plans; the Command Center executes delegation. Independent review is used for higher-risk assignments.
+NOAH is a **local-first, model-independent engineering framework**, not a language model. Today's implementation includes a native Claude plugin and a Python companion that can use a local model or manually supplied responses from ChatGPT or Claude.
 
-## Architecture
+---
 
-```mermaid
-flowchart TD
-    U[User] --> C[Command Center]
-    C --> R[Context Router]
-    R --> A[Atlas]
-    R --> S[Sage]
-    R --> E[Echo]
-    R --> F[Forge]
-    A --> C
-    S --> C
-    E --> C
-    F --> C
-    C --> M[Verified memory ledger]
-    M --> R
+## The four roles
+
+| Role | Responsibility | Implementation |
+| :--- | :--- | :--- |
+| **Atlas** | Break down the problem, plan the work, define acceptance criteria. | [atlas.md](plugin/agents/atlas.md) |
+| **Sage** | Challenge assumptions, research and independently review the proposal. | [sage.md](plugin/agents/sage.md) |
+| **Echo** | Retrieve relevant experience and curate candidate lessons. | [echo.md](plugin/agents/echo.md) |
+| **Forge** | Design the implementation, propose changes and tests, revise after review. | [forge.md](plugin/agents/forge.md) |
+
+A coordinating session decides what work to delegate. The native plugin has role-specific tool allowlists; the standalone companion instead exchanges text with a selected model. It does not automatically execute generated code.
+
+## How experience becomes useful
+
+```text
+  TASK ──► ROUTE ──► SPECIALISTS ──► REVIEW ──► PROPOSAL
+                 ▲                               │
+                 │                         actual verification
+                 │                               │
+          relevant retrieval ◄── CURATED ◄── EVIDENCE
+                                   MEMORY      (pass/fail)
 ```
 
-- **Least-privilege tools:** role-specific allowlists and a Python PreToolUse guard.
-- **Selective context:** deterministic routing of mandatory and task-specific protocols.
-- **Persistent knowledge:** local, hash-chained memory ledgers with organizational, agent and project scopes.
-- **Retrieval:** BM25 with metadata filters, no required vector database or paid embedding API.
-- **Continual learning:** collect evidence-backed lessons, retrieve relevant prior mistakes and evaluate whether future work improves. Behavioral improvement is a research objective, not a demonstrated result or model-weight update.
+The interesting part isn't simply saving previous chats. NOAH separates proposed lessons from accepted knowledge, distinguishes project-specific experience from approved general lessons, and retrieves only relevant records. Its memory uses append-only, hash-chained JSONL ledgers with BM25 retrieval and metadata filters. There's no required vector database or paid embedding service.
 
-## Evaluation
+- **Context routing:** deterministic selection of the protocols and prior experience relevant to a task.
+- **Long-term memory:** organization, role and project scopes, record provenance, trust labels, corrections and retractions.
+- **Continual learning:** record independently checked outcomes, review failure patterns, and feed curated lessons into later work.
+- **Evaluation:** compare individual roles and team strategies against controls, including same-call-count comparisons.
 
-| Experiment | Reported result |
+Read [the memory design](docs/MEMORY.md) and [the security model](docs/SECURITY.md) for the implementation details and boundaries. This is learning through stored experience, not model-weight training.
+
+## Try it
+
+Python 3.9+; the core, bridge and test suite use the standard library.
+
+```bash
+git clone https://github.com/swapdrimo17/Noah.git
+cd Noah
+python3 -m runtime.noah --help
+sh scripts/run_tests.sh
+```
+
+Choose the workflow that fits how you work:
+
+| Environment | Start here |
 | --- | --- |
-| Four-agent zero-tool context, v1.1 vs v1.2.1 | 220,437 to 39,435 tokens (82.1% reduction) |
-| v1.4.0 offline verification | 244/244 tests passed |
-| BM25 with light stemming | Recall@5 0.951; MRR 0.946 |
-| Local persistence | Synthetic records read and written across independent conversations |
+| ChatGPT or Claude, using existing chat access | [Scoped memory handoff](docs/SHARED-MEMORY.md) or [manual companion](docs/STANDALONE.md) |
+| Local model via Ollama | [Standalone runner](docs/STANDALONE.md) |
+| Native Claude plugin | [Installation and integrity verification](docs/INSTALL.md) |
 
-These are development-report measurements, not independently replicated production benchmarks. Token counts represent reported context, not billing. Retrieval was evaluated on 40 synthetic records and 24 queries; the stemming method was assessed on that same small dataset.
+For a supervised full-team run without a paid model API, edit [the example game brief](examples/game-vertical-slice.md) to match your actual assignment and run:
 
-## Continual-learning experiment
+```bash
+python3 -m runtime.noah run --manual \
+  --project village-game \
+  --brief examples/game-vertical-slice.md \
+  --mode full \
+  --store "$HOME/NOAHStandaloneMemory" \
+  --out "$HOME/noah-runs/game-001"
+```
 
-The first HKF experiment evaluated Forge with relevant experience versus length-matched unrelated memories. Both groups scored 25/25 hidden tests in each of three runs. Memory-assisted runs averaged 39,171 context tokens, 106 seconds and 37 self-written tests; controls averaged 34,784 tokens, 89 seconds and 20 tests. Memory changed behavior, but did not improve measured accuracy. The task hit a ceiling. These are reported experimental results, not evidence of general intelligence gains.
+Manual mode asks you to supply fresh chat responses. Review the resulting proposal, test the implementation in your real project and then record checked outcomes via the learning commands. [Game development workflow](docs/GAME-WORKFLOW.md).
 
-## Source navigation
+### One memory, different models
 
-- [Agent definitions](plugin/agents/)
-- [Memory engine](plugin/memory/memory.py)
-- [Master orchestration skill](plugin/skills/noah/SKILL.md)
-- [Historical security implementation and patches](history/)
-- [Historical regression tests](tests/legacy/)
+v1.4.5 adds a provider-neutral bridge around a canonical local store. Export a scoped packet for one provider, complete the assignment, import its proposed lessons and explicitly review them. The next provider can retrieve approved experiences from the same store.
 
-## Release status
+```bash
+python3 -m runtime.bridge --help
+```
 
-**v1.4.1:** installed and runtime-verified according to the development report. All 20 installed file hashes matched. The legacy plugins were removed. This repository is being populated from release artifacts and is not yet a complete installable distribution.
+The bridge does **not** require a running language model on your laptop, but completing model-based tasks still requires a model or chat session. It doesn't expose a network service. Automatic cross-provider syncing is planned, not shipped. See [the setup guide](docs/SHARED-MEMORY.md).
 
-## Security limitations
+## Results so far
 
-The shell guard is a tripwire, not a sandbox. Direct filesystem isolation is not guaranteed, and the guard has fail-open conditions. Context separation and memory integrity checks do not eliminate prompt injection or malicious modification. Memory cannot grant new permissions. Private ledgers and raw runtime logs are not published.
+| Check | Observed result |
+| --- | --- |
+| Offline regression suite | 312/312 tests passed in a clean serial run |
+| Plugin source integrity | 20/20 v1.4.3 release hashes matched |
+| Selective context vs full protocol loading | ~64% less reported context in the historical pilot |
+| BM25 + light stemming | 0.951 recall@5 on 40 synthetic records and 24 queries |
+| HKF learning experiment | Both memory and control reached 25/25 hidden tests; no accuracy difference |
+| Shared-memory bridge | Synthetic GPT/Claude round-trips and scope, tamper, stale-packet and replay checks |
 
-## Roadmap
+These measurements come from development experiments and software tests, not production workloads. The retrieval dataset was small and the stemming method was assessed on that same dataset. HKF's accuracy ceiling is an important negative result, not something to hide.
 
-1. Complete the public release source import and runtime verification.
-2. Measure experience-based learning against a no-memory control.
-3. Evaluate transfer of generalized lessons across unrelated projects.
-4. Develop and assess each specialist's competencies.
-5. Compare collective performance against a single-agent baseline.
+The full experiment notes, limitations and datasets/specifications available for inspection are in [benchmarks](docs/BENCHMARKS.md), [experiments/](experiments/) and [the completion audit](docs/COMPLETION-AUDIT.md).
 
-## License
+## Inside the repository
 
-Copyright 2026 Swapnanil Das. Licensed under the [Apache License, Version 2.0](LICENSE). Third-party materials, if any, remain subject to their applicable licenses.
+| Path | What to look at |
+| --- | --- |
+| [plugin/](plugin/) | Native Claude plugin (v1.4.3): agents, protocols, context router, memory engine and guard |
+| [runtime/](runtime/) | Standalone coordinator, learning, verification, assessment and provider bridge (v1.4.5) |
+| [tests/](tests/) | Regression suites, security-guard checks and retrieval diagnostics |
+| [experiments/](experiments/) | Historical research specifications and recorded results |
+| [examples/](examples/) | Example task brief and verification manifests |
+| [docs/](docs/) | Technical documentation and development history |
+| [history/](history/) · [legacy/](legacy/) | Earlier releases and migration baselines |
+
+The root-level `agents/`, `memory/` and `skills/` directories are preserved older snapshots; use `plugin/` and `runtime/` for current code.
+
+## Development roadmap
+
+- [x] Four roles, selective context routing and scoped persistent memory.
+- [x] Supervised continual-learning workflow and repeat-mistake tracking.
+- [x] Individual and collective evaluation harnesses.
+- [x] Scoped GPT/Claude memory exchange.
+- [ ] Live cross-provider handoff against a real canonical memory store.
+- [ ] Practical game integration and fresh held-out model assessments.
+- [ ] Optional authenticated shared-memory service.
+
+Current status: **research preview**. The native v1.4.3 plugin still needs live installation/runtime verification; the companion has offline and fixture-based verification. Live model competency, generalization and collective intelligence gains remain research questions. The native shell guard is a tripwire, not a sandbox. Don't commit private memory stores, credentials, or hidden evaluation keys.
+
+---
+
+Built by [Swapnanil Das](https://github.com/swapdrimo17). Licensed under [Apache 2.0](LICENSE).

@@ -1,0 +1,146 @@
+{
+  "_comment": "NOAH Context Router v1.4.0 deterministic routing rules. Changing this file is a founder-approved configuration change. Module IDs refer to router/registry.json.",
+  "always": [
+    "CORE"
+  ],
+  "agents": [
+    "atlas",
+    "sage",
+    "echo",
+    "forge"
+  ],
+  "agent_defaults": {
+    "atlas": [
+      "COMM-04",
+      "COMM-16"
+    ],
+    "sage": [
+      "COMM-10"
+    ],
+    "echo": [
+      "COMM-14"
+    ],
+    "forge": [
+      "SEC-11",
+      "COMM-14"
+    ]
+  },
+  "categories": {
+    "planning": {
+      "atlas": [
+        "COMM-06",
+        "COMM-07",
+        "COMM-12"
+      ],
+      "*": []
+    },
+    "review": {
+      "*": [
+        "COMM-10",
+        "COMM-09"
+      ]
+    },
+    "research": {
+      "*": [
+        "SEC-07"
+      ]
+    },
+    "implementation": {
+      "forge": [
+        "SEC-11",
+        "COMM-14"
+      ],
+      "*": []
+    },
+    "testing": {
+      "forge": [
+        "COMM-14"
+      ],
+      "*": [
+        "COMM-10"
+      ]
+    },
+    "documentation": {
+      "echo": [
+        "MEM-04",
+        "MEM-05"
+      ],
+      "*": []
+    },
+    "coordination": {
+      "echo": [
+        "COMM-05",
+        "COMM-14"
+      ],
+      "*": [
+        "COMM-05"
+      ]
+    },
+    "examination": {
+      "*": [
+        "EVAL-08",
+        "EVAL-11",
+        "EVAL-14"
+      ],
+      "atlas": [
+        "EVAL-04"
+      ],
+      "sage": [
+        "EVAL-05"
+      ],
+      "echo": [
+        "EVAL-06"
+      ],
+      "forge": [
+        "EVAL-07"
+      ]
+    },
+    "security": {
+      "*": [
+        "SEC-07",
+        "SEC-10",
+        "SEC-11",
+        "SEC-13"
+      ]
+    }
+  },
+  "flags": {
+    "multi_agent": [
+      "COMM-05",
+      "COMM-17"
+    ],
+    "external_content": [
+      "SEC-07"
+    ],
+    "direct_messaging": [
+      "COMM-08"
+    ],
+    "disagreement": [
+      "COMM-09"
+    ],
+    "escalation": [
+      "COMM-11"
+    ],
+    "memory_operation": [
+      "MEM-07",
+      "MEM-13"
+    ],
+    "sensitive_data": [
+      "SEC-10"
+    ]
+  },
+  "complexity_budgets_tokens": {
+    "simple": 3000,
+    "standard": 6000,
+    "complex": 12000
+  },
+  "max_budget_tokens": 20000,
+  "token_estimate_chars_per_token": 4,
+  "budget_safety_margin": 0.15,
+  "identifier_pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+  "max_text_field_chars": 4000,
+  "max_list_items": 30,
+  "package_output_base": "/tmp/noah/packages",
+  "router_log": "/tmp/noah/router-log.jsonl",
+  "memory_store_base": "/tmp/noah/memory"
+}

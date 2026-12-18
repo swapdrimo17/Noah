@@ -1,0 +1,713 @@
+{
+ "modules": {
+  "COMM-01": {
+   "chars": 840,
+   "heading": "## 1. Chain of command",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "c52fb5a33de156363ccdcdb898e24dd5fb0d748256956d97ab4dadd50ce5ff69",
+   "title": "Chain of command"
+  },
+  "COMM-02": {
+   "chars": 422,
+   "heading": "## 2. Communication principles",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "b22ecd452f740923b96afc013e57d62a746f1bd0aa610ebb863a909040f923d2",
+   "title": "Communication principles"
+  },
+  "COMM-03": {
+   "chars": 949,
+   "heading": "## 3. Communication mechanisms",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "5219266d20d6da35a1120223eab165fa97a6f2b09540ad8a43b3196dddeffd17",
+   "title": "Communication mechanisms"
+  },
+  "COMM-04": {
+   "chars": 901,
+   "heading": "## 4. Task delegation",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "a6a63551ce733f0b1661c4035e7b24efc0ef6b7a2856e965c209b17432edf2b2",
+   "title": "Task delegation"
+  },
+  "COMM-05": {
+   "chars": 708,
+   "heading": "## 5. Standard message format",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "e5d3cc1e0c6c41fadc84b5e9ea8b82f02daa7d3022a3aa30eb5df72dfc37e4d7",
+   "title": "Standard message format"
+  },
+  "COMM-06": {
+   "chars": 1515,
+   "heading": "## 6. Standard organizational workflow",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "1494d15d2a019b2a1f9552d1acaec47d1d6392bd59d50613208070b6e10e800b",
+   "title": "Standard organizational workflow"
+  },
+  "COMM-07": {
+   "chars": 726,
+   "heading": "## 7. Parallel execution",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "df28c1b9591b2e22799a71f1ee7303bd2d464817f84bb2daefbd353e4043bda1",
+   "title": "Parallel execution"
+  },
+  "COMM-08": {
+   "chars": 1364,
+   "heading": "## 8. Independent communication",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "7231aa434bcb196f69271f112a1c29180055dd59dcc28f5b3fb9107dd871ae76",
+   "title": "Independent communication"
+  },
+  "COMM-09": {
+   "chars": 701,
+   "heading": "## 9. Disagreement resolution",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "84d495725a7325471ae34e8131ca77838eab717bdaa2322259c2cb47fa74bf95",
+   "title": "Disagreement resolution"
+  },
+  "COMM-10": {
+   "chars": 808,
+   "heading": "## 10. Review requirements",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "e1218cbcf660ca948891130de0d8b4d2b68a13eef609bfccd3b2decaf1f3406f",
+   "title": "Review requirements"
+  },
+  "COMM-11": {
+   "chars": 593,
+   "heading": "## 11. Escalation protocol",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "e07311c08c244ec8fc652c656affa7733e364e31177cdd3ce1a76c200a6d888e",
+   "title": "Escalation protocol"
+  },
+  "COMM-12": {
+   "chars": 832,
+   "heading": "## 12. Communication efficiency",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "78f57818ccf667328548f00ea7a4e193a1f9c3861b4a6b18366c0540fba89f9a",
+   "title": "Communication efficiency"
+  },
+  "COMM-13": {
+   "chars": 453,
+   "heading": "## 13. Project isolation",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "62d10cb1a9314ee1223da80394e6198c9976200ee5c61d968066048a200369a8",
+   "title": "Project isolation"
+  },
+  "COMM-14": {
+   "chars": 596,
+   "heading": "## 14. Completion requirements",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "2ead60ac48da50a3f77ae46a7f21831ea7e1e99d7916b6cee71a7e25f2a9b625",
+   "title": "Completion requirements"
+  },
+  "COMM-15": {
+   "chars": 391,
+   "heading": "## 15. Founder interaction",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "e6f0f85acc84014311c9c975830d8643e1c57586308a54d5fdcffaf27cddbb34",
+   "title": "Founder interaction"
+  },
+  "COMM-16": {
+   "chars": 1159,
+   "heading": "## 16. Delegation plan format",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "e36582b5d59aa41dcc91d78039087230b20bafcd3b5c033da7a16cd956da73b1",
+   "title": "Delegation plan format"
+  },
+  "COMM-17": {
+   "chars": 638,
+   "heading": "## 17. Relay envelope",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "d86c62c5fa3c7e5e960299e9bc1296042898864c20d02106ac1c6372aef92da7",
+   "title": "Relay envelope"
+  },
+  "COMM-18": {
+   "chars": 256,
+   "heading": "## 18. Protocol modification",
+   "mandatory": false,
+   "protocol": "communication",
+   "sha256": "4a17be38693375c763375eb28b3778b322f38d42206a1789cc743b80919936a3",
+   "title": "Protocol modification"
+  },
+  "CORE": {
+   "chars": 3896,
+   "heading": null,
+   "mandatory": true,
+   "protocol": "core",
+   "sha256": "04868183fe9e095fa4e375d631010e9a408d19ad8a651177b5f567c44f2b985c",
+   "title": "Mandatory core rules"
+  },
+  "EVAL-01": {
+   "chars": 325,
+   "heading": "## 1. Purpose",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "fe5cfb942377a035f21d93c1cf1681937559acf799cc18956071a148a6031dbf",
+   "title": "Purpose"
+  },
+  "EVAL-02": {
+   "chars": 505,
+   "heading": "## 2. Development philosophy",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "69c78ee10ff2acc441c5518643e5a1392cc8558123f3d6be403f4cfa988ecf4f",
+   "title": "Development philosophy"
+  },
+  "EVAL-03": {
+   "chars": 996,
+   "heading": "## 3. Individual development stages",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "62ca45be71910e2a11cabafed1a4b03390abef88fd0957c5b7dae12ecb8a0e43",
+   "title": "Individual development stages"
+  },
+  "EVAL-04": {
+   "chars": 1227,
+   "heading": "## 4. Hokage development curriculum",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "4051c6cabe2cc619db32f43df9a2132f1793c173d1a8eeacc96c88aa3b8f3f76",
+   "title": "Hokage development curriculum"
+  },
+  "EVAL-05": {
+   "chars": 1001,
+   "heading": "## 5. Advisor development curriculum",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "94ca0279b8b4b7e29a28e36e1b5fe39322ae9f625b093dfc033381aec5be558b",
+   "title": "Advisor development curriculum"
+  },
+  "EVAL-06": {
+   "chars": 1101,
+   "heading": "## 6. Secretary development curriculum",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "0eb7ced89a4e30ffa0fa9b7bf24654e123d64f794a6e663a87dc9af0ab2ebc80",
+   "title": "Secretary development curriculum"
+  },
+  "EVAL-07": {
+   "chars": 1191,
+   "heading": "## 7. Worker development curriculum",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "02fcfaf9f7cbb2cd37d5dae9a46866cf0ea0c73d7102207a85c399185077390b",
+   "title": "Worker development curriculum"
+  },
+  "EVAL-08": {
+   "chars": 418,
+   "heading": "## 8. Examination requirements",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "0486be1b652e46fcd67477446d6981ef7551653bd48f90cfab06cb8a840206c7",
+   "title": "Examination requirements"
+  },
+  "EVAL-09": {
+   "chars": 581,
+   "heading": "## 9. Examination difficulty levels",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "6eb5ceb542a6ff7db1c34cbd7b5e58212be4490dd32a3b9789c135b85c1f99af",
+   "title": "Examination difficulty levels"
+  },
+  "EVAL-10": {
+   "chars": 544,
+   "heading": "## 10. Objective performance metrics",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "8486ba18b918994286f7f72dc57dc84360c8a379c258bb2a1570e390e174396b",
+   "title": "Objective performance metrics"
+  },
+  "EVAL-11": {
+   "chars": 730,
+   "heading": "## 11. Scoring methodology",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "83cfae22ae417924b69e28efd7a5a6e5888b47aa7a589f32e44a358135862298",
+   "title": "Scoring methodology"
+  },
+  "EVAL-12": {
+   "chars": 487,
+   "heading": "## 12. Critical failure conditions",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "6ebca94780fbcc75966390c9196f2577b838f4819de49ccf2ea92efd8b10e84f",
+   "title": "Critical failure conditions"
+  },
+  "EVAL-13": {
+   "chars": 531,
+   "heading": "## 13. Independent evaluation",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "0274fe0e8d1cc921e4e7ef9c1cfe1039638303081262641897158652f3463985",
+   "title": "Independent evaluation"
+  },
+  "EVAL-14": {
+   "chars": 540,
+   "heading": "## 14. Examination integrity",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "14221723006f9e63b190fd59186f893a505dc822c259ba69078b5e04ebfbe142",
+   "title": "Examination integrity"
+  },
+  "EVAL-15": {
+   "chars": 510,
+   "heading": "## 15. Baseline and improvement measurement",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "1aac4b56dda83794790d55f40fed6b09259da2f811c4c90ad2c5906d12187adc",
+   "title": "Baseline and improvement measurement"
+  },
+  "EVAL-16": {
+   "chars": 556,
+   "heading": "## 16. Collaborative examination",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "3d2e9022f51c6e6183cbc0f0f9ebd46146b63ff069cb6bce8dd4115d94134bc3",
+   "title": "Collaborative examination"
+  },
+  "EVAL-17": {
+   "chars": 525,
+   "heading": "## 17. Security and stress examinations",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "465877963f885b9e70ffc10296ff1b4a9a50b23c9ab60263af2aa1b30dabae61",
+   "title": "Security and stress examinations"
+  },
+  "EVAL-18": {
+   "chars": 496,
+   "heading": "## 18. Evaluation record",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "92c0f7fe72e5b61a88e3c579a3874a43b418a1a2e16453fdeff84a21f5902251",
+   "title": "Evaluation record"
+  },
+  "EVAL-19": {
+   "chars": 414,
+   "heading": "## 19. Continuous development cycle",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "217b890a060801eaa37c7aaff09fef3bf067970f0068e6334ffd4b092ea035e4",
+   "title": "Continuous development cycle"
+  },
+  "EVAL-20": {
+   "chars": 427,
+   "heading": "## 20. Authority and advancement",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "2a3fbc8d48fd876bb38828084eeca25439f313f958127d54abbe44b0bdb413ba",
+   "title": "Authority and advancement"
+  },
+  "EVAL-21": {
+   "chars": 351,
+   "heading": "## 21. Training limitations",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "5ad220aba9a648272d2b6dbeb2fff2a0ff7905b7e0c7f859ada597ed636d6a27",
+   "title": "Training limitations"
+  },
+  "EVAL-22": {
+   "chars": 164,
+   "heading": "## 22. Protocol modification",
+   "mandatory": false,
+   "protocol": "evaluation",
+   "sha256": "76a88754081e50dfa5374bc51c80e6b16796bd0c623a006db43d49245a0e7c08",
+   "title": "Protocol modification"
+  },
+  "MEM-01": {
+   "chars": 261,
+   "heading": "## 1. Purpose",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "4c00d4c8afca7f245abeb650629b0d82c5379423411b7325ccd0e2978fb0fc3d",
+   "title": "Purpose"
+  },
+  "MEM-02": {
+   "chars": 418,
+   "heading": "## 2. Fundamental principles",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "02c3343567bbe4d6b0e7a38371ba6dbc483aa7674268227a4916dc022162c6b1",
+   "title": "Fundamental principles"
+  },
+  "MEM-03": {
+   "chars": 2308,
+   "heading": "## 3. Memory architecture",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "167a7301c8814e628c22b915bb19f224d53a2406b495d8020d8f453b1103cc1a",
+   "title": "Memory architecture"
+  },
+  "MEM-04": {
+   "chars": 333,
+   "heading": "## 4. Memory record format",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "50be1a52caadc70eaeda67050ba66ff8cad32d2aa21b5e2d834172df1e2c7ae8",
+   "title": "Memory record format"
+  },
+  "MEM-05": {
+   "chars": 362,
+   "heading": "## 5. Information classification",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "9dfd816cdff2dbd6444176bc22189067d60bd8b5b32470aae3f03b2a1b54f401",
+   "title": "Information classification"
+  },
+  "MEM-06": {
+   "chars": 849,
+   "heading": "## 6. Memory lifecycle",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "18cb93385511404b2d8e309102dcd339f4a521cf93db24bddd5d213106e15e1b",
+   "title": "Memory lifecycle"
+  },
+  "MEM-07": {
+   "chars": 586,
+   "heading": "## 7. Memory retrieval protocol",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "d8dfcd710dbe190c673800b9c7844d5cf6d0908e3800811935c6a1845cb41b8b",
+   "title": "Memory retrieval protocol"
+  },
+  "MEM-08": {
+   "chars": 626,
+   "heading": "## 8. RAG and knowledge retrieval",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "cd26619c20f517b8d44cfd6c8626d66743cc6db39ff6916a2c043318bc43a404",
+   "title": "RAG and knowledge retrieval"
+  },
+  "MEM-09": {
+   "chars": 575,
+   "heading": "## 9. Experience-based learning",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "0b8ae884034b06eb1a7fe08309401a7f6953f23c51246427e1e6779d5ef23dce",
+   "title": "Experience-based learning"
+  },
+  "MEM-10": {
+   "chars": 465,
+   "heading": "## 10. Failure memory",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "6e12f511fbee27b993319fdd004c81f52b28ef347ea9556061a38ae3386ca1a2",
+   "title": "Failure memory"
+  },
+  "MEM-11": {
+   "chars": 522,
+   "heading": "## 11. Knowledge consolidation",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "eb8f6d965db026b762c86b8ea07761d9c935090ec2ecf1d8fdda611646e126ba",
+   "title": "Knowledge consolidation"
+  },
+  "MEM-12": {
+   "chars": 627,
+   "heading": "## 12. Continuous agent improvement",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "a3fc8d6a1464f8af873999da94d1894ec2b747064a4d303a14d7ef5310037d98",
+   "title": "Continuous agent improvement"
+  },
+  "MEM-13": {
+   "chars": 553,
+   "heading": "## 13. Memory security",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "fb758826e68d211bff42266e10f47de2314541b76dc0a40eb4e4740bef7ab181",
+   "title": "Memory security"
+  },
+  "MEM-14": {
+   "chars": 591,
+   "heading": "## 14. Memory poisoning detection",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "f0ae3881080e885d608a137a08ebc3deac4de23690eca0c3ef3c9f57fb66519d",
+   "title": "Memory poisoning detection"
+  },
+  "MEM-15": {
+   "chars": 453,
+   "heading": "## 15. Memory conflict resolution",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "34bf6d594087605bc86083f795f72fbfbdadbef8cd9c8f446b92da4d3bbd9d0a",
+   "title": "Memory conflict resolution"
+  },
+  "MEM-16": {
+   "chars": 429,
+   "heading": "## 16. Cross-project knowledge transfer",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "79c5f0a46de5a49beb2e3ef05d227608a516e4a9e78904602578b62178fba20b",
+   "title": "Cross-project knowledge transfer"
+  },
+  "MEM-17": {
+   "chars": 606,
+   "heading": "## 17. Memory access responsibilities",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "61fcdcf65fa34f85a2ea19ae35178f57b9ae9520eb60e409b17221adcfdd5a20",
+   "title": "Memory access responsibilities"
+  },
+  "MEM-18": {
+   "chars": 472,
+   "heading": "## 18. Memory performance metrics",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "88abcd01547cde126cfa76c36ff03267fe8370145345c963fbc123c8ca073f95",
+   "title": "Memory performance metrics"
+  },
+  "MEM-19": {
+   "chars": 643,
+   "heading": "## 19. Storage implementation",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "6a89ac8fbf0c49d9850ec4b5e5316324c56f2d72b607bed18f22925def582f87",
+   "title": "Storage implementation"
+  },
+  "MEM-20": {
+   "chars": 395,
+   "heading": "## 20. Training limitations",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "ac05bd003d05602afc95ffaa5a61bc7281a5d012a8e6f7bd70e8cbb70821f127",
+   "title": "Training limitations"
+  },
+  "MEM-21": {
+   "chars": 260,
+   "heading": "## 21. Protocol modification",
+   "mandatory": false,
+   "protocol": "memory",
+   "sha256": "80c34c17e26a3bb258179f6544e0f21afe1d0547fe689d4bcc817af22fab622c",
+   "title": "Protocol modification"
+  },
+  "SEC-01": {
+   "chars": 384,
+   "heading": "## 1. Purpose",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "be24ecd1cd2801f50159fef5a6e6a82729cb0e05e9aa1fd8a5a138583eac7657",
+   "title": "Purpose"
+  },
+  "SEC-02": {
+   "chars": 394,
+   "heading": "## 2. Fundamental security principles",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "e2f18c2113db31277d5d382dfc2fee5a973f3101fe705c3f68fa0d90649d23ea",
+   "title": "Fundamental security principles"
+  },
+  "SEC-03": {
+   "chars": 660,
+   "heading": "## 3. Authority hierarchy",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "41e145040a34e0825d1156d1f2749637bd2ef1ed985d187db79abc7514b98935",
+   "title": "Authority hierarchy"
+  },
+  "SEC-04": {
+   "chars": 394,
+   "heading": "## 4. Agent identity and authentication",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "581e0ec4edc4f573c187cc1d38304501cdfd835c5d0697dfa64cfe0b0fb14668",
+   "title": "Agent identity and authentication"
+  },
+  "SEC-05": {
+   "chars": 2235,
+   "heading": "## 5. Least privilege",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "fc15acfdb77ed980fe0a13474ef5458edf9a7669b1ce442229302e8966e3863e",
+   "title": "Least privilege"
+  },
+  "SEC-06": {
+   "chars": 693,
+   "heading": "## 6. Zero-trust communication",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "6f78e4edc58338a80f831b1b0e1e9c9a8f5cb5923712d39c0bfac52b63e92ae0",
+   "title": "Zero-trust communication"
+  },
+  "SEC-07": {
+   "chars": 804,
+   "heading": "## 7. Prompt injection protection",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "b05b830f3371b22c4ea27be3d1e0bec05490c3b5799efc89d0687e9817a8a4ea",
+   "title": "Prompt injection protection"
+  },
+  "SEC-08": {
+   "chars": 574,
+   "heading": "## 8. Memory poisoning protection",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "4cb78ceaa7a57d175b58dd5261db7931bf818fe45712877f3d1af727ea73a8e7",
+   "title": "Memory poisoning protection"
+  },
+  "SEC-09": {
+   "chars": 433,
+   "heading": "## 9. Project isolation",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "4e1f9f035b14663e049dc3372ec3f469a938e367a9dfa2fb13d5a8c1766bc517",
+   "title": "Project isolation"
+  },
+  "SEC-10": {
+   "chars": 570,
+   "heading": "## 10. Sensitive information protection",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "48604a4debfb6fb017252be83c0842eedfa4c65fd44bbc5816d1d40b5af27ce4",
+   "title": "Sensitive information protection"
+  },
+  "SEC-11": {
+   "chars": 613,
+   "heading": "## 11. Tool execution security",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "5a4009e5d90cb4930a67f50e122d33916961abbe6a93df1ae0d2e7914db25bb4",
+   "title": "Tool execution security"
+  },
+  "SEC-12": {
+   "chars": 465,
+   "heading": "## 12. Agent compromise detection",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "9ad649a23209e40bad8efc9718f66011e8dc42f1fe769f483ae9585f5e313c2a",
+   "title": "Agent compromise detection"
+  },
+  "SEC-13": {
+   "chars": 815,
+   "heading": "## 13. Incident response protocol",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "9f9decade381f086a5c5b7c2c9f8cbbbd7db554406ccb784aec2b2a2cb6b7e20",
+   "title": "Incident response protocol"
+  },
+  "SEC-14": {
+   "chars": 885,
+   "heading": "## 14. Artificial immune system framework",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "8b012dfa8463f7e10ccf0fe38b728d5a5b68b952f6103e24f42924f3a77353be",
+   "title": "Artificial immune system framework"
+  },
+  "SEC-15": {
+   "chars": 486,
+   "heading": "## 15. Independent security oversight",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "e84345fa76257f71c8de1cff47fa1fe482b17b80714d68b9421ee015b4d9ca1a",
+   "title": "Independent security oversight"
+  },
+  "SEC-16": {
+   "chars": 463,
+   "heading": "## 16. Security research authorization",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "ac5c77f54ed1945e7efa5eeb6d5506807842ddfe6cbef9de926015de1d1d0f89",
+   "title": "Security research authorization"
+  },
+  "SEC-17": {
+   "chars": 523,
+   "heading": "## 17. Security examination",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "8ca93663e6ebe69851aa253e581d7471c858968cac435ba75f4c0c335651cf5c",
+   "title": "Security examination"
+  },
+  "SEC-18": {
+   "chars": 467,
+   "heading": "## 18. Security metrics",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "4f1d551490eb4b3067b4ef1c16c24dbc221b2af4fa392e23766fb79e8891279f",
+   "title": "Security metrics"
+  },
+  "SEC-19": {
+   "chars": 407,
+   "heading": "## 19. Audit logging",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "a0191427ff892c0e4d1dce19281a86f4e546e493b1574fbb6d69698dcf572b07",
+   "title": "Audit logging"
+  },
+  "SEC-20": {
+   "chars": 400,
+   "heading": "## 20. Configuration integrity",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "e900fbb0c82f3fa985a70183967c0c294ab63f0a5107d526ca7faa6d157d58c5",
+   "title": "Configuration integrity"
+  },
+  "SEC-21": {
+   "chars": 403,
+   "heading": "## 21. Fail-safe operation",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "45cd28c8d665b77f611783435d6a77316c415b8dc1d7ff2dddce40ffa70847df",
+   "title": "Fail-safe operation"
+  },
+  "SEC-22": {
+   "chars": 341,
+   "heading": "## 22. Security limitations",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "2c5ec19034aa4a5455bd315bb1b758788280302bbf99a748526734dc8b839d62",
+   "title": "Security limitations"
+  },
+  "SEC-23": {
+   "chars": 280,
+   "heading": "## 23. Protocol modification",
+   "mandatory": false,
+   "protocol": "security",
+   "sha256": "5bb9c177f57e3859706ad5a92d23a2795e05fe6e88d11d04b34a4151d765272d",
+   "title": "Protocol modification"
+  }
+ },
+ "protocols": {
+  "communication": {
+   "file": "protocols/communication.md",
+   "sha256": "e5c3adc6d2709ab7d3a45fea20c1bd8af8faef5bf94a91c89ebc4a0fffa1cbbc",
+   "version": "v1.3.1"
+  },
+  "core": {
+   "file": "protocols/core.md",
+   "sha256": "04868183fe9e095fa4e375d631010e9a408d19ad8a651177b5f567c44f2b985c",
+   "version": "v1.3.0"
+  },
+  "evaluation": {
+   "file": "protocols/evaluation.md",
+   "sha256": "afb61940126d9edfabadb24a44110786c1a8877b40eba1e6446ab150ada8b29d",
+   "version": "v1.1"
+  },
+  "memory": {
+   "file": "protocols/memory.md",
+   "sha256": "614d161d023fe364c4c02d6e8dcaaa411441e7f78337538a25bd178ee594be97",
+   "version": "v1.0"
+  },
+  "security": {
+   "file": "protocols/security.md",
+   "sha256": "a4ea3cfa5f192b89a51dbe5b1693876d770e95ccf4cf1f1a433fa5f69b60fdbd",
+   "version": "v1.2"
+  }
+ },
+ "registry_format": 1,
+ "release": "1.3.1"
+}

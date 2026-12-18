@@ -6,3 +6,21 @@ __pycache__/
 NOAHMemory/
 *.jsonl
 _experiments/
+
+NOAHStandaloneMemory/
+noah-runs/
+noah-exams/
+*.private.json
+
+# Keep handoffs private
+noah-*-task.json
+noah-*-reply.json
+bridge/exports/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store

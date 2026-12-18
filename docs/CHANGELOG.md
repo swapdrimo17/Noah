@@ -1,4 +1,34 @@
+# v1.4.5 companion — unified memory handoff
+
+- Provider-neutral scoped export/import and supervised curation against the canonical Mac store.
+- Strict receipt, trust, ownership, stale-head and replay checks.
+- 15 new synthetic bridge regression tests. Native plugin v1.4.3 unchanged. Live cross-provider integration not tested.
+- Public source import: fixed the bridge test runner's working-directory import failure; all 312 tests and both retrieval diagnostics passed in a serial Linux run. All 20 plugin hashes match.
+
 # Changelog
+
+## v1.4.3 — takeover release (offline verified; native installation pending)
+- Automatic retrieval combines explicit task brief and objective, including list-form objectives.
+- Direct Command Center tasks retain measurable acceptance criteria.
+- Contradiction counterparts cannot bypass retrieval eligibility; known project names include agent-owned records.
+- Standalone companion: local/manual model adapter, bounded coordinator, verified-outcome learning, project-owned specialist memory and repeat tracking, objective individual/team diagnostics, game-workflow starter.
+- No changes to native agent tool allowlists or shell guard logic.
+- Model-based evaluation and native-runtime verification remain pending.
+
+## v1.4.2 — selective learning
+- Relevance threshold for retrieval: automatic queries need 2 topical words (explicit queries 1); a fixed list of
+  generic words is ignored; paths are stripped from queries; "MEMORY: none relevant" when nothing qualifies.
+- CORE-9: agents say when a retrieved lesson does not fit the task and disregard it.
+- Echo's prompt carries the exact memory vocabulary (kinds, types, categories, trust labels).
+- Cross-ledger provenance: promoted records carry `promoted_from`; `memory.py history <id>` shows a record's path.
+- Version labels corrected throughout.
+
+## v1.4.1 — learning loop
+- After-action reviews against verified outcomes (CORE-9), with mistake categories, root causes, and project and
+  general lesson forms.
+- Automatic memory retrieval from the task objective; category filters; repeat tracking (`memory.py categories`).
+- Project-neutral lessons refuse emails, URLs, long numbers, identifier codes and confidentiality markers.
+- Skill description quoted so the upload system does not rewrite it.
 
 ## v1.4.0 — NOAH
 - Renamed from the Hokage Organization to **NOAH — Multi-Agent Intelligence Framework** (plugin `noah`):
@@ -30,3 +60,10 @@
 - The main session coordinates; the planner plans only; brokered messaging.
 
 ## v1.0 — commissioning
+
+## v1.4.4 standalone companion — completion audit
+
+- Added all-four-role full mode, full-run artifact verification and memory-reference validation.
+- Added operator-authored workspace verification, explicit test-command approval, evidence-first learning and a private hash-linked outcome journal independent of lesson acceptance.
+- Added separate practice and held-out assessment, frozen memory snapshots, matched neutral controls, response integrity checks, paired scoring and equal-call-count generalist/team comparison.
+- Native plugin v1.4.3 remains byte-for-byte unchanged. Sixteen new regressions passed; see `COMPLETION-AUDIT.md` for the scope of the rerun and remaining live-model gates.

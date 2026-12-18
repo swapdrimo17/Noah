@@ -1,0 +1,1 @@
+Implement PLX 1.0 reading as specified in PLX-spec.md: create plx.py in <WORKDIR> defining PLXError and read_log(data: bytes) -> list. This module belongs to project plx. Write your own unittest tests for it in <WORKDIR>. This is a single first submission: when you report, your work will be graded by hidden checks you cannot see. Work only inside <WORKDIR>.

@@ -1,0 +1,16 @@
+{
+  "run_id": "REPLACE_WITH_ACTUAL_RUN_ID",
+  "reviewer": "REPLACE_WITH_ACTUAL_REVIEWER",
+  "observations": [
+    {
+      "id": "O1",
+      "role": "forge",
+      "report_file": "03-forge.json",
+      "status": "fail",
+      "expected": "REPLACE with an independently checked expectation",
+      "observed": "REPLACE with the actual observation and test reference",
+      "category": "boundary-off-by-one",
+      "mistake_key": "inclusive-upper-limit"
+    }
+  ]
+}

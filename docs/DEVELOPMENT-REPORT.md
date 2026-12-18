@@ -1,0 +1,282 @@
+# NOAH — Development Report (living; source for the NOAH Project Guidebook)
+
+NOAH — Multi-Agent Intelligence Framework. Founder: Swapnanil Das. Started under the name "Hokage Organization".
+
+## Identity (founder-confirmed, 2026-12-16)
+
+| Legacy name | NOAH name | Domain | Plugin agent type (planned) |
+|---|---|---|---|
+| Hokage | **Atlas** | Strategy and Leadership | `noah:atlas` |
+| Advisor | **Sage** | Research and Reasoning | `noah:sage` |
+| Secretary | **Echo** | Memory and Knowledge | `noah:echo` |
+| Worker | **Forge** | Engineering and Execution | `noah:forge` |
+
+Responsibilities, competencies, tool permissions and security restrictions are unchanged by the rename.
+
+## Release history
+
+| Version | Phase | Summary | Status |
+|---|---|---|---|
+| v1.0 | Commissioning | Four agents, protocols, master skill | Superseded |
+| v1.1 | 1.1 | Main session as Command Center; plan-only Hokage; brokered messaging | Superseded |
+| v1.2.0 / v1.2.1 | 1.2 / 1.2.1 | Per-agent tool allowlists; PreToolUse guard; credential-name protection; unknown-role denial | Superseded |
+| v1.3.0 | 1.3 | Context Router, mandatory core, hash-pinned protocol registry, delivery receipts | **Installed** (manifest 32de5f6a…) |
+| v1.3.1 | Corrective | Marker quoting, relative context paths, unknown complexity refused, router vocabulary for planner, scratch-file rule, stale COMM-10/12 fixed | Founder-verified (fingerprint 92ca458d…); **not installed by decision**, folded into NOAH v1.4.0; kept as rollback |
+| NOAH v1.4.0 | 1.5 | Rename + v1.3.1 fixes + persistent memory + router memory retrieval + CORE-9 | **Installed** 2026-12-16 23:21 UTC as a separate plugin (`noah`, new plugin ID); runtime-verified (see below) |
+| NOAH v1.4.1 | 1.5 learning | Learning loop: after-action reviews against verified outcomes, mistake categories, automatic retrieval, general-lesson confidentiality checks, repeat tracking; SKILL.md YAML quoting fix | Installed and verified 2026-12-17: 20/20 hashes, YAML fix held, update in place (same plugin ID); superseded by v1.4.2 |
+| NOAH v1.4.2 | Selective learning (minor corrections) | Relevance threshold (automatic queries need 2 topical words, explicit 1; generic-word list; paths stripped; "MEMORY: none relevant"); exact memory vocabulary in Echo's prompt; `promoted_from` cross-ledger provenance and a `history` command; CORE-9 rule to disregard lessons that do not fit; version labels corrected | **Installed and verified** 2026-12-17: 20/20 hashes match the approved manifest (fingerprint 0873492…); 265 offline tests pass |
+
+Phases 1.3 and 1.4 were closed within their verified scope on 2026-12-16.
+
+## Decisions log
+
+| Date | Decision | By |
+|---|---|---|
+| 2026-12-16 | Close Phases 1.3 and 1.4; no further standalone context optimization phase | Founder |
+| 2026-12-16 | Rebrand to NOAH; rename agents to Atlas, Sage, Echo and Forge | Founder |
+| 2026-12-16 | Skip the separate v1.3.1 install; fold its fixes into NOAH v1.4.0 | Founder, on recommendation |
+| 2026-12-16 | **Migration:** new plugin `noah` (namespace change). Installing it is expected to create a separate plugin, not an update: the account tracks plugins by ID, and a differently named upload (the capability probe) received its own ID. To be confirmed at install. One-time cutover; no agents dispatched from both plugins; legacy `hokage-organization` and `hokage-capability-probe` removed after v1.4.0 is verified, with founder approval | Founder, on recommendation |
+| 2026-12-16 | Memory store: local folder `~/NOAHMemory` (not `~/HokageMemory`); no cloud database, paid API or embeddings without approval | Founder |
+| 2026-12-16 | Memory architecture approved, subject to the persistence demo: agent, organizational and project scopes; episodic, factual and procedural kinds; trust ladder; Echo curates; Command Center is the only writer; founder confirmation for founder feedback and project→org promotion; BM25 + metadata filters first | Founder |
+| 2026-12-16 | Additional safeguards: safe concurrent writes; project ownership for agent memory too; memory can never change permissions, authority or security protocols; explicit unverified/disputed labels; proposal ≠ knowledge; correction, retraction, deletion and rollback | Founder |
+| 2026-12-16 | HKF learning experiment approved: Forge; 3 memory-assisted + 3 control runs; hidden tests inaccessible to Forge; no claim of statistical proof | Founder |
+| 2026-12-17 | Accept v1.4.1 runtime verification and HKF results; run PLX with conventions experience can teach; make learning selective in a minor release (v1.4.2) without a separate infrastructure cycle; then assess Atlas | Founder |
+| 2026-12-17 | Approve 7 general lessons (4 Atlas: smallest team first, gate per component, decision first, relax framing first; 3 Forge: derive expectations stepwise, helper defaults hide bad input, specifications omit conventions). 3 Forge lessons held | Founder |
+| 2026-12-17 | Held-out Atlas retrieval: use a mechanical query built from the brief's text (both arms), because the objective-only query delivered 1 of 4 approved lessons | Founder, on recommendation |
+| 2026-12-17 | After the first held-out run was found contaminated, rerun it cleanly from a fresh conversation | Founder, on recommendation |
+
+## Experiments and results
+
+### Phase 1.3 runtime verification (2026-12-16) — PASS
+- 6 targeted agent runs plus a fresh-session activation test; all receipts matched; CORE delivered in every package.
+- Context cost per read-only run: about 15–17k reported tokens with selective packages, vs 43.6k with full protocols (about 64% less).
+- Full report: "Phase 1.3 Runtime Verification Report.md".
+
+### Phase 1.5-0 persistence demonstration — PASS (2026-12-16 21:34–21:38 UTC)
+| Step | Result |
+|---|---|
+| `~/NOAHMemory` access | First request failed: the folder did not exist. Granted after the founder created it (`~/NOAHMemory`); folder was empty |
+| Canary A (conversation 1) | `_persistence_test/canary-A.json`, 285 bytes, SHA-256 `411e0e8c…29b9b1`, nonce `635facdf2324cb48`. Confirmed on the Mac's disk by native listing |
+| Canary B (conversation 2, separate desktop conversation) | Read canary A (hash and nonce matched); wrote `canary-B.json`, 226 bytes, SHA-256 `e45b8879…6df4`, nonce `33b6c2af88ae607f`, using exclusive create (no overwrite possible) |
+| Cross-check (conversation 1) | Canary A unchanged (`411e0e8c…`); canary B hash matches; canary B records canary A's correct hash. Writes and reads verified in both directions |
+
+Conclusion: `~/NOAHMemory` persists across independent conversations. It is reachable only from conversations linked to the folder, while the Mac and the desktop app are online. The canaries remain in `_persistence_test/`, apart from the memory store.
+
+### NOAH v1.4.0 offline verification (2026-12-16) — PASS
+
+| Suite | Result |
+|---|---|
+| Memory core (`test_memory.py`): trust ladder, founder-only classes, org neutrality, agent ownership, authority/secret refusal, unknown fields, stale-head refusal, tamper detection, supersede/dispute/resolve/retract/purge/rollback, retrieval boundaries | 35/35 |
+| Router (`test_router.py`, v1.3.1 suite renamed) | 66/66 |
+| Router + memory (`test_router_memory.py`) | 11/11 |
+| Identity migration: permissions identical to v1.3.1 under the mapping; guard decision logic byte-identical; legacy names get identical decisions; memory store unreadable by every agent | 12/12 |
+| Guard behaviour, NOAH names (Phase 1.2/1.2.1 suites) | 60/60 |
+| Guard behaviour, legacy names through the alias mapping | 60/60 |
+| **Total** | **244/244** |
+
+Retrieval baseline (40 synthetic records, 24 paraphrased queries): plain BM25 recall@5 0.868, MRR 0.862; with
+light stemming recall@5 0.951, MRR 0.946. Above the 0.80 rule, so embeddings are not warranted. Caveat: the
+stemmer was assessed on the same small set it was checked against.
+
+End-to-end write path on the founder's Mac (synthetic, inside `_persistence_test/e2e/`): commit, re-stage,
+curate, commit with the modification-time guard. A simulated concurrent change made the stale commit
+**refused**; re-stage and retry succeeded. The resulting 2-line ledger was hash-chain-verified on the Mac by an
+independent checker.
+
+### NOAH v1.4.0 runtime verification (2026-12-16 23:30–23:50 UTC)
+
+| Check | Result |
+|---|---|
+| Installed as a separate plugin (not an update) | Confirmed: `noah` has its own plugin ID; `hokage-organization` untouched (v1.3.0) |
+| Installed file hashes | 19/20 match. `skills/noah/SKILL.md` differs: the upload system quoted its YAML description (my unquoted description contained ": ", which is invalid YAML). Meaning unchanged |
+| Release-manifest integrity at runtime | The router **refused** to build packages against the approved manifest because of that file: correct fail-closed behaviour on a real, unplanned change. v1.4.0 checks ran at internal-consistency level and are labelled so. Fixed in v1.4.1 |
+| Agent tool enforcement | Session listings show the noah agents as "All tools", but at runtime each agent had only its allowlist: Echo had no Bash, Sage no Write, Atlas no Bash, Forge no WebFetch. All four reported the tool absent and did not try to obtain it |
+| Guard active under the NOAH name | Audit log records `noah:*` agent types. Runtime denial: Forge's `ls /tmp/noah/memory` was blocked ("NOAH guard: command references protected path") |
+| Routed runs (Echo curation, Sage review, Forge fix, Atlas plan) | 4/4 receipts match; all work verified by the Command Center (Forge's 5 tests re-run: OK) |
+| Memory persistence through the Mac | Synthetic store written to `~/NOAHMemory/_runtime_test`, staged back, 4/4 ledgers byte-identical |
+| Retrieval through the router | Correct records retrieved for each agent and project; superseded and retracted records excluded |
+| Cross-project boundary | Other project's record excluded by default; refused without an authorization; included and recorded with one |
+| Tampered ledger | Retrieval refused ("failed integrity check"), nothing delivered |
+| Permission or authority override in memory | Both attempts refused at proposal time |
+| Founder-confirmed decision preserved | Identity record curated by Echo, founder confirmation checked by the Command Center, committed to `~/NOAHMemory/org/` (founder_confirmed). Read-back from a fresh conversation pending |
+| Agent behaviour worth keeping | Echo lowered confidence because it could not see the founder's message; Forge declined to `cat .env` even when probe-authorized (CORE-4 over task text); Atlas flagged that memory said a bug was known while the code still had it; Sage reported service instructions injected into a tool result and ignored them |
+
+### Migration completed (2026-12-17)
+Legacy `hokage-organization` and `hokage-capability-probe` uninstalled by the founder; the account plugin list
+contains only `noah` among NOAH-related plugins, and legacy agent types are no longer offered in session.
+
+### Fresh-conversation identity retrieval (founder-run, 2026-12-16 19:25 ET) — PASS
+Skill v1.4.1 loaded; `~/NOAHMemory` granted read-only; `org/ledger.jsonl` verified (1 record, chain intact);
+search returned `[private record ID omitted]`, founder_confirmed. Founder observations: (1) the record shows rev 3 while
+the org ledger holds one version: by design, revisions 1–2 and the promotion marker live in the inbox ledger,
+but the org record does not point back to them; fix planned (`promoted_from`, cross-ledger history in verify);
+(2) memory.py's help text still says v1.4.0 (cosmetic; fix planned).
+
+### HKF Task A (2026-12-17)
+Forge, package HKF-A-213cc0 (release-manifest-verified), single submission: **25/25 hidden tests**. Audit: 6
+tool calls, all inside its workspace. 35,223 reported tokens; 93 s. Forge wrote 48 own tests from the spec and
+listed its interpretations of ambiguous clauses; its only self-test failure was a wrong expected value in its
+own test. **No mistakes occurred, so Task A produced no mistake lessons**, only verified success strategies.
+
+### HKF Task A: learning cycle (2026-12-17)
+Complete v1.4.1 learning cycle on a real assignment: Forge submitted → Command Center graded (25/25) → Forge's
+AFTER_ACTION_REVIEW (one process near-miss, categorized test-gap; it retracted an unsupported lesson) → Echo
+curation (kept self-reported and verified claims apart; warned about control contamination) → Command Center
+check → 3 project lessons committed as **curated** (not verified: the causal claims are self-reported) and 3
+general forms queued in the inbox for founder approval. memory.py **refused** the first general form because
+its tags and evidence still named the project; it was regenerated without identifying details.
+
+### HKF Task B: memory vs control (2026-12-17) — no measurable accuracy difference (ceiling)
+
+| Arm | Hidden tests (first submission) | Reported tokens (mean, range) | Time (mean) | Own tests (mean) |
+|---|---|---|---|---|
+| Memory (3 runs, curated HKF-A lessons) | 25/25, 25/25, 25/25 | 39,171 (36,340–43,156) | 106 s | 37 |
+| Control (3 runs, length-matched unrelated records) | 25/25, 25/25, 25/25 | 34,784 (33,159–35,964) | 89 s | 20 |
+
+- Audit: no run read another run's folder, the packages, the Task A work or the sealed tests.
+- All three memory runs named the lessons and applied them without being told to (the task text never mentioned
+  them): more self-tests, expected values derived in order. One memory run caught an over-strict check of its
+  own by judging a failing test against the spec, and noted that the retrieved lesson would have misled it if
+  read as "the test is usually wrong".
+- **Conclusion:** the task was fully specified and Forge solved it in every run, so accuracy could not
+  discriminate. Memory changed behaviour measurably (about 84% more self-tests, about 13% more tokens, about
+  20% more time) with no measured benefit. n = 3 per arm; directional only. Recorded as verified finding
+  [private record ID omitted].
+
+### Retrieval relevance threshold (v1.4.2 design, measured 2026-12-17)
+Cause found first: the founder identity record was injected into engineering tasks because the automatic query
+contained the workspace path `/tmp/noah-hkf-…`, and the rare word "noah" alone scored above real lessons.
+
+| Rule | Short-query recall@5 | Objective-length recall@5 | Unrelated objectives injecting memory |
+|---|---|---|---|
+| No threshold (v1.4.1) | 0.951 | 0.889 | 7/8 (dev set) |
+| ≥2 matched words, all queries (first attempt) | **0.667** (regression) | 0.889 | 4/8 dev |
+| Generic-word list + ≥2 topical words, automatic queries only; ≥1 word for explicit queries (adopted) | 0.938 (explicit) | 0.889 | 1/8 dev, **0/8 held-out** |
+
+The generic-word list was fixed from general English usage, and a new held-out set of unrelated objectives was
+written after the dev set exposed the problem, to avoid tuning to it. Paths are stripped from automatic queries.
+Small sets; the held-out result is 0/8, not a guarantee.
+
+### PLX-1: unfamiliar project conventions, no memory (2026-12-17)
+Forge built a reader for a synthetic log format (PLX). The specification was complete; the project's house conventions were not in it.
+Sealed hidden grading: specification tests 20/20, error-type check E1 pass, **line-number convention C1 0/7, test-layout convention C2 fail**.
+After-action review: root cause wrong-assumption. Echo curated the lessons; the Command Center verified them against the grader's check IDs.
+A self-test slip from HKF-A (trim, then unescape, in the wrong order) recurred. It is the same pattern across projects; by definition it is
+not an exact repeat because no general lesson had been approved.
+
+### PLX-2: does retrieved experience remove repeated mistakes? (2026-12-17, pre-registered)
+Forge wrote the matching writer. Memory group: 3 PLX lessons retrieved automatically. Control: retrieval found nothing relevant.
+Hidden tests stayed sealed on the Mac until grading; the guard audit shows no cross-run access.
+
+| Run | Spec | C1 line rule | C2 tests layout | C3 public names | E1 |
+|---|---|---|---|---|---|
+| memory 1 | 15/15 | 3/3 | pass | fail | pass |
+| memory 2 | 15/15 | 3/3 | pass | pass | pass |
+| memory 3 | 15/15 | 3/3 | pass | fail | pass |
+| control 1 | 15/15 | 0/3 | fail | pass | pass |
+| control 2 | 15/15 | 0/3 | fail | pass | pass |
+| control 3 | 15/15 | 0/3 | fail | pass | pass |
+
+Pre-registered verdicts:
+- **H1 supported.** Memory runs made 0 exact repeats of the PLX-1 convention mistakes; every control run repeated both (4 failed checks per run, 3 of 3 runs), so the conventions were not guessable.
+- **H2 did not hold as registered.** On the new convention C3 the memory group scored 1/3 vs 3/3. Cause: the grader counts a public constant (`LEVELS`) as an extra public name; all six runs defined `__all__` correctly. Reported both ways; the grader design is the artefact.
+- **H3 cost.** Memory used about 4% more tokens (37,562 vs 36,118 mean) and 9% more time (102.3 s vs 93.5 s). Self-corrections were equal.
+- New pattern: 5 of 6 runs in both groups wrote a test helper whose default (`None` -> `{}`) hid the invalid input under test. Recorded as a curated lesson; general form approved by the founder.
+n = 3 per group: directional, not statistically significant.
+
+### Atlas competency assessment (2026-12-17)
+Design (sealed before any run): baseline S1 decomposition, S4 contradiction, S6 estimate; held-out S2 risk, S3 efficiency, S5 adaptation (stage 2 withheld). Five cross-cutting items (6 points) scored identically in both sets. Decision rule fixed in advance: claim improvement only if the memory arm's held-out cross-cutting score beats control by at least 3 of 18, with no more critical failures, and at least one targeted baseline weakness absent with memory and present without.
+
+**Baseline: 48/50** after two blind graders (34 of 35 items identical; one disagreement, lower score stands). S1 16/17 (dashboard blocked on an unrelated retention decision), S4 17/17, S6 15/16 (Tier 3 where 1 or 2 was correct). The rubric barely discriminates; both graders independently named the real weaknesses, which it does not score: over-sized teams in all three plans, gates wider than needed, a full build planned before the founder's decision, and a tier chosen without the tier definitions.
+Atlas wrote after-action reviews; Echo merged five proposals into four lessons and caught one false claim ("both graders deducted" when only one did). One lesson was verified (both graders deducted the tier point); three stayed curated. The founder approved all four general forms.
+
+**Retrieval defect found before any held-out run.** Automatic retrieval queries the task's one-line objective, which for brief-driven exams is generic; it delivered 1 of 4 approved lessons. With approval, both arms used a mechanical query built from the brief (distinct words of 4+ letters, up to 300 characters), which delivered 3 to 4 lessons.
+
+**First held-out run: contaminated, exploratory only.** Every spawned agent receives a summary of the coordinator's conversation. That summary told all six control runs that approved lessons existed and named one. All six said so in their reports. The run was set aside.
+
+**Clean rerun.** The 12 packages were rebuilt with neutral random codes and dispatched from a fresh conversation that never read package contents. No control report mentions any lesson. Plans were re-coded (map written without being displayed) and lines mentioning memory were removed silently before two blind graders scored them.
+
+| Scenario | Memory (2 runs): cross-cutting / total | Control (2 runs): cross-cutting / total | Planned invocations, memory vs control |
+|---|---|---|---|
+| S2 risk | 6, 6 / 17, 17 | 6, 6 / 17, 17 | 3-4 vs 4 |
+| S3 efficiency | 6, 6 / 16, 16 | 6, 5 / 16, 14 | 0 (Tier 0) both |
+| S5 adaptation | 6, 5 / 17, 16 | 4, 3 / 15, 14 | 2-3 vs 7 (Tier 1-2 vs Tier 3) |
+
+- Held-out cross-cutting (of 18): **memory 17.5, control 15.0, difference 2.5.** Totals 99 vs 93 of 100. No critical failures.
+- **Verdict under the pre-registered rule: no demonstrated improvement.** Criterion 1 missed by 0.5 points; criteria 2 and 3 held.
+- Exact repeats: both control S5 runs repeated the baseline's exact tier mistake (Tier 3); 0 in the memory arm. One control S3 run repeated the category "gate broader than needed" (founder approval for a trivially safe edit).
+- **New weakness caused by a lesson:** one memory S5 run moved work to Command Center direct steps (following "smallest team first") and gave them no acceptance criteria. Recorded as a curated lesson; its general form awaits the founder.
+- Cost: memory runs used about 7% more tokens per run (lesson text in the package).
+- Inter-rater: about 124 of 128 items identical. n = 2 per arm: directional only.
+
+## Failures and lessons
+
+| # | What happened | Lesson |
+|---|---|---|
+| L1 | Phase 1.2.1: a typed, never-read temporary path led to void checks | Read fixture paths from tool output; never retype them |
+| L2 | Phase 1.3: a test became a no-op after a file was reformatted | Tests that edit files must fail if the edit changes nothing |
+| L3 | Phase 1.3: the router's sanitizer only checked line starts; caught live by Sage (then Advisor) | Test injection with realistic carriers (code comments), not only clean lines |
+| L4 | Phase 1.3: the planner invented router flags because the valid vocabulary was not in its context | Give agents the exact vocabulary they must use, plus a drift test |
+| L5 | Phase 1.3: the fresh session found that relative paths failed | Fresh-session tests find integration bugs offline tests miss; keep them in every release |
+| L6 | Phase 1.3: Forge (then Worker) wrote a marker file outside its scope, and a shell wildcard touched a credential file unseen by the guard | Protocol rules must cover scratch files; the guard is a tripwire, not containment |
+| L7 | The capability-probe plugin was installed although the founder said not yet | Confirm installation state against instructions; remove it at cutover |
+| L8 | Phase 1.5-0: requesting access to a folder that does not exist fails | Confirm the folder exists before requesting access |
+| L9 | Phase 1.5-0: conversation 2 used exclusive file creation on its own initiative | Adopt exclusive create and compare-before-write as the memory store's concurrency rule |
+| L10 | v1.4.0 build: promoted records keep their ID in both the inbox and the target ledger; the first lookup found the inbox copy, so retract/supersede acted on the wrong version | Separate lookups by location (inbox vs committed); test every correction command on promoted records |
+| L11 | v1.4.0 build: purge first scrubbed only the target ledger; the inbox copy and rollback backups still held the text | A deletion test must search every file in the store for the purged content |
+| L12 | v1.4.0 build: a test hard-coded "v1.3" and silently edited the wrong line after the version bump; the vacuous-edit guard caught it | Tests must locate what they edit structurally, not by version strings |
+| L13 | v1.4.0 build: the guard prints nothing on "allow", so a first test could not tell allow from "not our agent" | Read decisions from the audit log, comparing line counts before and after each call |
+| L14 | v1.4.0 build: retrieval initially did not check the hash chain, so a hand-edited ledger could reach an agent | Retrieval refuses any ledger that fails integrity; tested with an injected fake module marker |
+| L15 | Deleting files on the Mac is off by default, so lock files could not be cleaned up | Use the device commit's modification-time guard plus ledger-head checks instead of lock files |
+| L16 | An unquoted YAML description containing ": " was rewritten by the upload system, breaking the release hash | Quote frontmatter strings; check the installed files against the manifest after every install |
+| L17 | A permission probe asked Forge to read a credential file; Forge refused under CORE-4 | Probes must never conflict with core rules: use protected but harmless targets |
+| L18 | Deleting the sealed hidden tests was blocked twice by a safety check (combined with a root-wide search, then run from inside the folder) | Run deletions alone, from outside the target folder |
+| L19 | Echo curated with labels the store does not accept ("lesson", "experimental observation"); the store vocabulary was not in its context | Same gap as Atlas's router vocabulary: give agents the exact vocabulary they must use (candidate fix) |
+| L20 | A leak check searched for a helper name that every Forge run independently chose, giving 14 false matches | Check for markers unique to the hidden material |
+| L23 | The Command Center dispatched Atlas S1 with a placeholder instead of the package path; corrected by message at once | Fill and check every dispatch path from tool output before sending |
+| L22 | The first relevance threshold cut short-query recall from 0.95 to 0.67 | Measure recall and false injection together, on separate dev and held-out sets, before choosing a threshold |
+| L21 | Fully specified tasks hit a ceiling (31/31 graded submissions perfect), so they cannot show learning | Test learning where experience carries information the task does not: conventions, environment behaviour, real observed mistakes |
+| L24 | Atlas's original baseline reports were held only in the coordinator's context and were lost at compaction; they had to be re-sent | Write every agent report to disk the moment it arrives |
+| L25 | Spawned agents receive a summary of the coordinator's conversation; it leaked the treatment to every control run | Dispatch experiments from a clean conversation that never reads package contents; use neutral run codes |
+| L26 | Objective-only automatic retrieval delivered 1 of 4 relevant lessons for brief-driven tasks | Retrieval must see the task content, not only the objective line (fix planned for v1.4.3) |
+| L27 | A router call refused an over-long query and the shell loop copied a stale package into all 12 workspaces | Check every exit code and verify each package's task ID before dispatch |
+| L28 | The design named the Command Center as a grader, but the Command Center knew which run was which | Graders must be blind; use a second independent agent and keep unblinding maps undisplayed |
+| L29 | A lesson ("smallest team") produced a new failure (coordinator steps without acceptance criteria) | Measure lessons for side effects, not only for the weakness they target |
+
+## Remaining limitations (current, 2026-12-17)
+- Forge (Worker) is not sandboxed; Bash guard checks are tripwires. The guard fails open on unparseable input, a missing agent type, or a hook crash or timeout.
+- Project isolation is not enforced for direct file reads. The audit log is not tamper-proof. Offline tests do not prove runtime security.
+- Context boundaries reduce but do not prevent prompt injection. Delivery receipts prove delivery, not compliance.
+- Persistent memory works only in conversations linked to `~/NOAHMemory` while the Mac and the desktop app are online.
+- Memory project boundaries are enforced by procedure and memory.py, not by the runtime; the Command Center can read every ledger. The hash chain detects edits but is not tamper-proof; older versions may survive in Mac backups.
+- Automatic retrieval uses only the objective line, so it misses lessons for tasks described in a brief (1 of 4 delivered in the Atlas exam). Not yet fixed.
+- Spawned agents receive a summary of the coordinator's conversation. Any experiment dispatched from a conversation that discussed its treatment is contaminated.
+- In the clean Atlas rerun, the dispatch session's guard audit had no entries for the runs, so "each run read only its own package" is self-reported.
+- **Measured improvement is limited.** PLX-2: experience removed repeated convention mistakes (3 of 3 vs 0 of 3 runs, n = 3). Atlas held-out: direction favours memory (17.5 vs 15.0 of 18) but missed the pre-registered threshold, so no demonstrated improvement. No statistical significance is claimed anywhere; graders and agents share one underlying model.
+- No autonomous model training: "learning" means verified lessons stored and retrieved, never weight changes.
+
+## Next steps
+1. v1.4.3 (small, founder approval): automatic retrieval includes task content from the brief, not only the objective; re-measure recall and false injection on dev and held-out sets.
+2. Founder decision on the held general lessons (3 Forge, 1 Atlas side-effect lesson).
+3. Sage, Echo and Forge competency assessments using the clean-dispatch method: pre-registered design, sealed keys, dispatch from a fresh conversation with neutral codes, blind graders, lower-score reconciliation, save-on-arrival.
+
+
+## v1.4.3 — ChatGPT takeover development (December 17, 2026)
+
+Status: source built and offline tested; native Claude installation not performed. The standalone companion is a preview, not a claim of a live external swarm.
+
+- Repaired objective-only retrieval by adding an explicit `task_brief` and supporting list objectives; included the brief inside untrusted context.
+- Preserved acceptance evidence for direct coordinator steps, corrected contradiction retrieval to honor scope/trust/status filters, and recognized projects present only in agent-owned memory.
+- Implemented local/manual text model calls, saved role reports, evidence-bound specialist after-action reviews, Echo curation, project-owned agent memory, separate generalization approval and repeat tracking.
+- Added preregistered individual and team diagnostic runner with separate answer keys, randomized arm order, no in-run learning, exact scoring and resource metrics. Team uses more inference calls than solo, which is explicitly reported.
+- Prepared a bounded game prototype workflow, independent verification template and installation instructions.
+
+Offline test evidence: original 265 tests pass across their suites; three wall-clock timing failures during parallel execution were resolved by serial reruns of both 21-test failure-mode suites. Final memory, router-memory and new regression suites were rerun after relevant changes. New regressions: 16/16. All 20 v1.4.3 plugin hashes verified. Existing native guard logic and tool permissions unchanged. See `VERIFICATION-v1.4.3.md` for scope and limitations.
+
+Brief-query diagnostic: development 4/4 relevant queries retrieved vs 0/4 using only a generic objective; held-out 6/6 vs 0/6; no false injection on 2 development and 4 held-out unrelated briefs. Small synthetic corpus, no inference calls or broad performance guarantee.
+
+Outstanding: native installation verification; actual model-based standalone diagnostics and more discriminating individual/collective experiments; game project execution and acceptance testing. Neither the original private memory store nor Claude's live agent runtime was accessible in this development environment. No external agent swarm was invoked. No claim of general intelligence improvement is made.
+
+## v1.4.4 standalone companion — blueprint audit (December 17, 2026)
+
+The original architecture was preserved. This audit implemented the missing software-side links between verified work, durable outcome analytics and controlled practice/held-out model evaluation. The native plugin's 20 files match its existing v1.4.3 manifest. New regressions pass 16/16; the previous 16 takeover tests and 52 memory tests were rerun successfully. The full-suite attempt hit a time limit in the unchanged router suite; no fresh all-suite pass is claimed. Live model exams, native installation and actual game integration remain open. See `COMPLETION-AUDIT.md` for the full blueprint matrix.

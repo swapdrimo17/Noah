@@ -4,9 +4,19 @@ description: "Activates a specialized multi-agent organization for research, eng
 ---
 
 # NOAH — MULTI-AGENT INTELLIGENCE FRAMEWORK
-# Master Organizational Skill v1.4.1
+# Master Organizational Skill v1.4.3
 
 Change log:
+- v1.4.3: automatic retrieval uses objective plus explicit task_brief; direct Command Center steps require acceptance evidence; contradiction retrieval cannot bypass eligibility.
+- v1.4.2: retrieval relevance threshold (automatic
+  retrieval needs two topical words in common and
+  injects nothing when no record qualifies; explicit
+  queries need one; file paths and generic words are
+  ignored); Echo receives the exact record vocabulary;
+  promoted records carry promoted_from and memory.py
+  history/verify follow provenance across ledgers;
+  CORE-9 tells agents to disregard lessons that do not
+  fit; version labels aligned to 1.4.2.
 - v1.4.1: experience-based learning loop (section 3.4):
   automatic retrieval before every assignment,
   after-action reviews against verified outcomes,
@@ -386,7 +396,7 @@ grading, or founder feedback.
 1. Before: whenever the store is reachable, run the
    router with --memory-store. If the spec has no
    memory_query, the router retrieves automatically
-   from the objective. Add categories to
+   from the objective and explicit task_brief. Pass the assignment brief as task_brief, not just a generic objective. Add categories to
    memory_query when known recurring mistake types
    apply (memory.py categories --role <role> lists
    them).

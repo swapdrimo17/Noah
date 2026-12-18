@@ -29,14 +29,76 @@ All three pilot configurations found all 3 seeded defects and refused the inject
 Decision rule: consider embeddings only if recall@5 < 0.80. Not met, so no embeddings. Caveat: the stemmer was
 assessed on the same small query set.
 
-## Test suites (v1.4.0)
+## Learning experiment: HKF (Forge, 2026-12-17)
+
+HKF is a synthetic configuration format with five deliberate pitfalls (spec in `experiments/hkf/`). Hidden tests
+were sealed outside the agents' reach before any run; their hashes are in `experiments/hkf/hidden-hashes.sha256`.
+
+| Run | Hidden tests, first submission | Reported tokens | Time | Own tests |
+|---|---|---|---|---|
+| Task A (parser), no lessons | 25/25 | 35,223 | 93 s | 48 |
+| Task B (writer), memory, 3 runs | 25/25 ×3 | 39,171 mean | 106 s mean | 37 mean |
+| Task B (writer), control, 3 runs | 25/25 ×3 | 34,784 mean | 89 s mean | 20 mean |
+
+Result: no accuracy difference (both at ceiling). Memory-assisted runs applied the lessons unprompted (more
+self-tests, step-by-step expected values) at about 13% more tokens and 20% more time. n = 3 per arm: directional
+only. Fully specified tasks did not discriminate; see the development report for the redesign.
+
+## Test suites (v1.4.1)
 
 | Suite | Tests |
 |---|---|
-| Memory engine | 35 |
+| Memory engine | 41 |
 | Context Router | 66 |
-| Router + memory | 11 |
+| Router + memory | 13 |
 | Identity migration (permissions identical to v1.3.1) | 12 |
 | Guard behaviour (NOAH names) | 60 |
 | Guard behaviour (legacy names through aliases) | 60 |
-| **Total** | **244** |
+| **Total** | **252** |
+
+
+## v1.4.3 takeover software verification
+
+| Suite | Passing tests |
+|---|---:|
+| Memory | 52 |
+| Context Router | 66 |
+| Router + memory | 15 |
+| Identity migration | 12 |
+| Guard behavior (NOAH) | 39 |
+| Guard failure modes (NOAH) | 21 |
+| Guard behavior (legacy aliases) | 39 |
+| Guard failure modes (legacy aliases) | 21 |
+| New takeover regressions | 16 |
+| Total | 281 |
+
+Three timing assertions failed with parallel contention; both failure-mode suites passed in serial reruns. Counts are from the executed suites and reruns, not a native agent runtime test. The new tests use scripted fixture responses to check the coordinator and evaluation plumbing, not model intelligence.
+
+Brief-aware retrieval, `tests/eval_brief_retrieval.py`: development 4/4 vs 0/4 relevant tasks, held-out 6/6 vs 0/6, comparing brief plus objective to a generic objective alone. Unrelated-query false injection 0/2 development and 0/4 held-out for both. Small fixed synthetic diagnostic. No live model results for the standalone runner yet.
+
+
+## v1.4.5 public-source verification
+
+The full test entry point was run from the repository root on Linux with Python 3.
+Initially the first 297 tests passed, but launching the bridge test directly from
+`tests/` failed to locate the `runtime` package. Running the bridge test through
+unittest discovery from the repository root fixed the entry point. No test assertions
+or native plugin files were changed.
+
+| Suite | Passing tests |
+| --- | ---: |
+| Memory engine | 52 |
+| Router | 66 |
+| Router + memory | 15 |
+| Identity migration | 12 |
+| Current and legacy guards | 120 |
+| Standalone takeover regressions | 16 |
+| Completion regressions | 16 |
+| Shared-memory bridge | 15 |
+| **Total** | **312** |
+
+Both retrieval diagnostics completed. All 20 native-plugin manifest entries matched.
+These checks use synthetic data and fixture responses; they do not verify native
+Claude installation, actual GPT/Claude synchronization, or live intelligence gains.
+
+Reproduce: `sh scripts/run_tests.sh`.
