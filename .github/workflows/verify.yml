@@ -1,0 +1,27 @@
+name: Verify NOAH
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify native plugin release integrity
+        run: cd plugin && sha256sum -c ../docs/release/noah-v1.4.3.sha256
+      - name: Run regression suites and retrieval diagnostics
+        run: sh scripts/run_tests.sh
