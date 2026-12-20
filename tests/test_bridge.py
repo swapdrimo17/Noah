@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from runtime import bridge as B
-from runtime.engine import MEM, digest
+from runtime.engine import MEM, digest, retrieve
 
 class BridgeTests(unittest.TestCase):
     def setUp(self):
@@ -69,5 +69,77 @@ class BridgeTests(unittest.TestCase):
         p=self.packet();r=self.reply(p);r['proposals'].append(dict(r['proposals'][0],trust='verified'))
         with self.assertRaises(ValueError):B.import_proposals(self.store,r)
         self.assertEqual(MEM.read_lines(str(self.store),'inbox/ledger.jsonl'),[])
+
+class CalibrationTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.store = self.base / 'memory'
+        self.store.mkdir()
+
+    def propose(self, role, category, assignment=None):
+        payload = dict(scope='agent:'+role, project_id='general', kind='procedural',
+                       type='research_finding', title=category+' calibration checks',
+                       content='Review research data automation calibration requirements before delivery.',
+                       tags=[category, category+'calibration', 'requirements'],
+                       confidence='low', source={'agent':'command-center',
+                       'assignment':assignment or 'checked-calibration-v1-'+category+'-'+role},
+                       evidence=['Synthetic checked outcomes.'])
+        inbox = 'inbox/ledger.jsonl'
+        target = 'agents/'+role+'/ledger.jsonl'
+        r = MEM.cmd_propose(str(self.store), payload, B.head(str(self.store), inbox))
+        return r['id']
+
+    def approve(self, role, rid):
+        store = str(self.store)
+        inbox = 'inbox/ledger.jsonl'
+        target = 'agents/'+role+'/ledger.jsonl'
+        MEM.cmd_curate(store, rid, None, 'Synthetic operator review', B.head(store, inbox))
+        MEM.cmd_promote(store, rid, 'curated', None, {'quote':'Approve synthetic lesson','at':MEM.now()},
+                        {rel:B.head(store,rel) for rel in (inbox,target)})
+
+    def recall(self, role, brief):
+        return [r['id'] for r in retrieve(self.store,'new-project',role,'Review requirements',brief)]
+
+    def test_pending_and_approved_all_four_roles(self):
+        for role in ('atlas','sage','echo','forge'):
+            with self.subTest(role=role):
+                rid = self.propose(role,'research')
+                self.assertNotIn(rid,self.recall(role,'research researchcalibration. Review requirements'))
+                self.approve(role,rid)
+                self.assertIn(rid,self.recall(role,'research researchcalibration. Review requirements'))
+        self.assertTrue(MEM.cmd_verify(str(self.store))['ok'])
+
+    def test_wrong_or_missing_category_prefix(self):
+        rid = self.propose('forge','data')
+        self.approve('forge',rid)
+        for brief in ('research researchcalibration. data datacalibration. Review requirements',
+                      'Review requirements data datacalibration',
+                      'data researchcalibration. datacalibration requirements'):
+            self.assertNotIn(rid,self.recall('forge',brief))
+        self.assertIn(rid,self.recall('forge','data datacalibration. Review requirements'))
+
+    def test_unmarked_memory_still_retrieved(self):
+        rid = self.propose('sage','data',assignment='ordinary-review')
+        self.approve('sage',rid)
+        self.assertIn(rid,self.recall('sage','Review data calibration requirements'))
+
+    def test_other_role_cannot_retrieve(self):
+        rid = self.propose('atlas','research')
+        self.approve('atlas',rid)
+        self.assertNotIn(rid,self.recall('sage','research researchcalibration. Review requirements'))
+
+    def test_bridge_uses_same_category_filter(self):
+        rid = self.propose('forge','data')
+        self.approve('forge',rid)
+        for provider, brief, expected in (
+            ('gpt','data datacalibration. Review requirements',True),
+            ('claude','research researchcalibration. data datacalibration requirements',False)):
+            path = self.base / (provider+'.json')
+            B.export(self.store,'new-project',brief,provider,path,('forge',))
+            records = B.load(path)['memory']['forge']
+            self.assertEqual(rid in [r['id'] for r in records],expected)
+            self.assertTrue(all('source' not in r for r in records))
 
 if __name__=='__main__':unittest.main()

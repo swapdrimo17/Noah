@@ -46,7 +46,7 @@ The interesting part isn't simply saving previous chats. NOAH separates proposed
 - **Continual learning:** record independently checked outcomes, review failure patterns, and feed curated lessons into later work.
 - **Evaluation:** compare individual roles and team strategies against controls, including same-call-count comparisons.
 
-Read [the memory design](docs/MEMORY.md) and [the security model](docs/SECURITY.md) for the implementation details and boundaries. This is learning through stored experience, not model-weight training.
+Read [the memory design](docs/MEMORY.md) and [the security model](docs/SECURITY.md) for the implementation details and boundaries. This is learning through stored experience, not model-weight training. The latest companion maintenance also filters category-specific calibration lessons from downstream applications; see [the Guidebook](docs/GUIDEBOOK.md#learning-from-external-projects-2026-12-20).
 
 ## Try it
 
@@ -94,17 +94,18 @@ The bridge does **not** require a running language model on your laptop, but com
 
 | Check | Observed result |
 | --- | --- |
-| Offline regression suite | 312/312 tests passed in a clean serial run |
+| Offline regression suite | 317/317 tests passed in a clean serial run |
 | Plugin source integrity | 20/20 v1.4.3 release hashes matched |
 | Selective context vs full protocol loading | ~64% less reported context in the historical pilot |
 | BM25 + light stemming | 0.951 recall@5 on 40 synthetic records and 24 queries |
 | HKF learning experiment | Both memory and control reached 25/25 hidden tests; no accuracy difference |
 | Shared-memory bridge | Synthetic GPT/Claude round-trips and scope, tamper, stale-packet and replay checks |
+| Outcome calibration | Five regression tests for approved, role- and category-matched lessons and provider exports |
 | Live individual GPT-host pilots | Sage, Echo and Forge: memory-note and neutral-control arms tied at ceiling |
 
 These measurements come from development experiments and software tests, not production workloads. The retrieval dataset was small and the stemming method was assessed on that same dataset. HKF's accuracy ceiling is an important negative result, not something to hide.
 
-The full experiment notes, limitations and datasets/specifications available for inspection are in [benchmarks](docs/BENCHMARKS.md), [experiments/](experiments/) [the completion audit](docs/COMPLETION-AUDIT.md) and [the individual competency pilot](experiments/competency/2026-12-18-pilot.md).
+The full experiment notes, limitations and datasets/specifications available for inspection are in [benchmarks](docs/BENCHMARKS.md), [experiments/](experiments/), [the completion audit](docs/COMPLETION-AUDIT.md) and [the individual competency pilot](experiments/competency/2026-12-18-pilot.md).
 
 ## Inside the repository
 

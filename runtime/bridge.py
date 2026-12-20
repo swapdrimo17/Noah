@@ -10,7 +10,7 @@ import json
 import re
 import secrets
 from pathlib import Path
-from .engine import MEM, ROLES, canonical, digest, check_id, store_lock, write_new, query_terms
+from .engine import MEM, ROLES, canonical, digest, check_id, store_lock, write_new, retrieve
 
 PROVIDERS = ('gpt', 'claude')
 SCHEMA = 'noah-handoff/1'
@@ -75,9 +75,9 @@ def export(store, project, brief, provider, out, roles=ROLES):
         before = scoped_heads(store, project, roles)
         results = {}
         for role in roles:
-            found = MEM.search(store, query_terms('', brief), project, role, k=3, min_terms=MEM.AUTO_MIN_TERMS)
+            found = retrieve(store, project, role, '', brief)
             # Preserve dispute labels and provenance, omit source assignment, raw evidence and file paths.
-            results[role] = [{k: x['record'].get(k) for k in SAFE_FIELDS} for x in found['results']]
+            results[role] = [{k: record.get(k) for k in SAFE_FIELDS} for record in found]
             if len(results[role]) > 12: raise ValueError('Too many linked disputes; narrow the query')
         if before != scoped_heads(store, project, roles): raise ValueError('Memory changed during export; pause other writers and retry')
         packet = {'schema':SCHEMA,'packet_id':secrets.token_hex(16),'provider':provider,'project':project,

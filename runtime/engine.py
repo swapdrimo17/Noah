@@ -157,7 +157,19 @@ def retrieve(store, project, role, objective, brief):
         return []
     response = MEM.search(str(store), query_terms(objective, brief), project, role,
                           k=3, min_terms=MEM.AUTO_MIN_TERMS)
-    return [item['record'] for item in response['results']]
+    # Checked calibration lessons are role- and category-specific. The local
+    # operator/integration prefixes its classified brief before any raw text.
+    # This is a relevance constraint, not an authorization or security boundary.
+    cue = re.match(r'^(research|data|automation|other) \1calibration(?:[. ]|$)', brief)
+    records = []
+    for item in response['results']:
+        record = item['record']
+        assignment = record.get('source', {}).get('assignment', '')
+        if assignment.startswith('checked-calibration-v1-'):
+            if not cue or assignment != 'checked-calibration-v1-' + cue[1] + '-' + role:
+                continue
+        records.append(record)
+    return records
 
 
 def call(backend, role, objective, data, memory, schema):

@@ -114,3 +114,14 @@ Reproduce: `sh scripts/run_tests.sh`.
 | Forge executable checks (1 held-out pair) | 12/12 | 12/12 | 12/12 | 0 |
 
 All paired comparisons were ties at ceiling. Echo's practice miss was due to an unspecified output shape. No native runtime or canonical memory was used; notes were manually supplied and no model-token measurements were available. The Sage research pair was coordinator-graded, not blindly graded. No broad inference or statistical significance claim. Full suite: 312/312 passed again. [Protocol, results and limitations](../experiments/competency/2026-12-18-pilot.md).
+
+## Checked outcome calibration (2026-12-20)
+
+| Check | Result |
+| --- | --- |
+| Full companion regression rerun | 317/317 |
+| New category/role/approval and handoff regressions | 5/5 |
+| Private downstream synthetic walkthrough | 4/4 matching role lessons recalled after approval; 0 before approval; 0 injected into unrelated automation task |
+| Private downstream offline tests (separate suite) | 68/68 |
+
+The walkthrough and tests use synthetic outcomes and disposable stores; no live inference, real earnings or canonical memory writes. The downstream app is private; only the reusable retrieval rule and synthetic public regressions are included. The native plugin remains unchanged. The new filtering is post-ranking and does not prove causal improvements from memory.

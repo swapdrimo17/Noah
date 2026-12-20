@@ -42,3 +42,11 @@ One canonical store on the Mac; export relevant role records, work in GPT or Cla
 ## Journal — December 18, 2026: Sage, Echo and Forge
 
 The individual competency pilots now include actual GPT-host responses, rather than fixture-only model outputs. Sage reconciled evidence and completed a source-based research review; Echo curated synthetic records; Forge wrote pure functions tested independently. Both memory-note and neutral-control arms reached the same held-out scores in each pilot. The existing learning mechanism is useful infrastructure, but the test design still cannot show a gain. Lessons based on passed practice work are candidates, not committed knowledge. Do not reuse exposed keys and do not confuse manual context notes with canonical retrieval. Review the [pilot record](../experiments/competency/2026-12-18-pilot.md) and the [native audit acceptance gate](ATLAS-AUDIT-FOLLOWUP.md) before designing the next examination.
+
+## Learning from external projects (2026-12-20)
+
+An offline downstream workbench demonstrated a supervised experience loop: checked outcomes produce tentative, role-specific aggregate lessons, the operator explicitly curates and promotes them, and future related tasks can retrieve them. A synthetic walkthrough recalled one approved lesson per role in a matching task and none before approval or in an unrelated task. These observations do not establish real-world learning gains.
+
+The reusable runtime change is now available in NOAH. For integrations using the reserved source assignment form `checked-calibration-v1-<category>-<role>`, prefix the operator-classified brief with `research researchcalibration.`, `data datacalibration.` or `automation automationcalibration.` before appending untrusted task text. The companion and scoped bridge exports suppress marked records with a missing or mismatched prefix/role. Normal trust, project and role eligibility still apply; this is an additional relevance filter after ranking, not a security mechanism. It may reduce the number of returned records. The native plugin and older readers are unchanged and do not apply this additional filter.
+
+Keep raw outcomes local, stage fixed-wording aggregate observations only, explicitly approve any cross-project promotion, and inspect retrieved IDs and actual outcomes. No private ledger or application code is included here.

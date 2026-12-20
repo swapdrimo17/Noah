@@ -1,3 +1,10 @@
+## v1.4.5 maintenance — checked outcome calibration (2026-12-20)
+
+- Ported category-aware retrieval from a private downstream application. Role-specific, operator-approved calibration lessons are eligible only when the classified brief begins with a matching category cue.
+- Applied the same retrieval filter to scoped GPT/Claude exports; ordinary memory retrieval and all native plugin permissions remain unchanged.
+- Added five regression tests; 317/317 companion tests and both retrieval diagnostics passed in a serial Linux run. No actual private memory store or live provider was accessed.
+- The downstream application and its private data are not part of this repository. No model-weight training or live intelligence improvement is claimed.
+
 # v1.4.5 companion — unified memory handoff
 
 - Provider-neutral scoped export/import and supervised curation against the canonical Mac store.
