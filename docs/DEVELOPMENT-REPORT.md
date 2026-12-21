@@ -482,3 +482,5 @@ After v1.5.0 was installed and checked (20/20 manifest), the pre-registered Sage
 The held-out round is built exactly as registered: 18 packages, random codes, a hidden arm map, and the control store without Sage lessons. To keep the control arm isolated, the approved lessons will be written to the live memory ledger only after all held-out reports are stored.
 Negative result found before dispatch: automatic retrieval delivers the recurring-weakness lesson to only one of three held-out scenarios, and two of the four lessons to none. The lessons were not reworded to fit the test. This is a retrieval-coverage limit, recorded as found.
 Unresolved: the guard audit records no file paths, so path-level isolation of runs is not demonstrated.
+
+The first held-out round was voided after 12 of 18 runs: 6 missed evidence because packages did not name the files and Sage has no folder-listing tool. The defect was flagged at baseline and should have been fixed then. The replacement round adds the exact file list to every package in both arms. Nothing else changes.
