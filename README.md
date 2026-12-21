@@ -1,14 +1,12 @@
 # NOAH
 
-> **Native plugin v1.5.0** (2026-12-21): the single reconciled Claude/ChatGPT build, approved by the founder for release. Installation in the founder's account and live native checks are pending. Companion v1.4.5. See [the changelog](docs/CHANGELOG.md) and [the development report](docs/DEVELOPMENT-REPORT.md).
 
 **A memory-first framework for AI-assisted engineering.**
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB)](docs/STANDALONE.md)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-555)](LICENSE)
 [![Verify NOAH](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml/badge.svg)](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml)
-[![Plugin: 1.5.0](https://img.shields.io/badge/plugin-v1.5.0-276749)](docs/CHANGELOG.md)
-[![Companion: 1.4.5](https://img.shields.io/badge/companion-v1.4.5-276749)](docs/CHANGELOG.md)
+[![Version: 1.5.0](https://img.shields.io/badge/plugin-v1.5.0-276749)](docs/CHANGELOG.md)
 
 [Get started](#try-it) · [Architecture](docs/ARCHITECTURE.md) · [Experiments](docs/BENCHMARKS.md) · [Memory setup](docs/SHARED-MEMORY.md)
 
