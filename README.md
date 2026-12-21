@@ -1,12 +1,11 @@
 # NOAH
 
-
 **A memory-first framework for AI-assisted engineering.**
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB)](docs/STANDALONE.md)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-555)](LICENSE)
-[![Verify NOAH](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml/badge.svg)](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml)
-[![Version: 1.5.0](https://img.shields.io/badge/plugin-v1.5.0-276749)](docs/CHANGELOG.md)
+[![Version 1.5.0](https://img.shields.io/badge/version-1.5.0-276749?style=flat)](docs/CHANGELOG.md)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat&logo=python&logoColor=white)](docs/STANDALONE.md)
+[![Build status](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-555?style=flat)](LICENSE)
 
 [Get started](#try-it) · [Architecture](docs/ARCHITECTURE.md) · [Experiments](docs/BENCHMARKS.md) · [Memory setup](docs/SHARED-MEMORY.md)
 
@@ -95,8 +94,8 @@ The bridge does **not** require a running language model on your laptop, but com
 
 | Check | Observed result |
 | --- | --- |
-| Offline regression suite | 320/320 tests passed in a clean serial run (candidate) |
-| Plugin source integrity | 20/20 candidate manifest hashes matched |
+| Offline regression suite | 320/320 tests passed in the reconciled candidate |
+| Plugin source integrity | 20/20 native v1.5.0 manifest hashes matched |
 | Selective context vs full protocol loading | ~64% less reported context in the historical pilot |
 | BM25 + light stemming | 0.951 recall@5 on 40 synthetic records and 24 queries |
 | HKF learning experiment | Both memory and control reached 25/25 hidden tests; no accuracy difference |
