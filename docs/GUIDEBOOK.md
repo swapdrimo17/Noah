@@ -60,3 +60,7 @@ For native v1.5.0, memory_from_context is false by default; true includes the ex
 - Keep newly approved lessons out of the live store until the control runs are finished, so the control arm cannot reach them.
 - When the original runs cannot be resumed, after-action reviews written by the coordinator must be labelled as coordinator-authored.
 - Briefs should name evidence filenames exactly, or the agent should have a listing tool. Otherwise runs waste reads guessing names, and citation errors become more likely.
+
+## Command Center rules added after the voided Sage round (2026-12-21)
+- Fix a known defect before any run that costs tokens. Never record it as a limitation and proceed.
+- Before any batch of agent runs, dispatch one smoke run and check its report for missing evidence or broken setup. Release the rest of the batch only after it passes.
