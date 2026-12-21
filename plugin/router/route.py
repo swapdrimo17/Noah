@@ -39,7 +39,7 @@ import hashlib, importlib.util, json, math, os, re, secrets, sys, time, unicoded
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-ROUTER_VERSION = "1.4.3"
+ROUTER_VERSION = "1.5.0"
 MAX_CONTEXT_FILE_CHARS = 40000
 MARKER_PREFIXES = ("[MODULE", "[END MODULE", "<<<", "===", "---", "## CORE", "DELIVERY_RECEIPT", "REQUIRED_PROTOCOLS",
                    "PROTOCOL_VERSIONS", "CONTEXT_BUDGET", "INTEGRITY", "PACKAGE_ID", "AGENT_ID", "TASK_ID", "PROJECT_ID")
@@ -104,6 +104,8 @@ def validate_spec(spec, rules):
     brief = spec.get("task_brief", "")
     if not isinstance(brief, str) or len(brief) > MAX_CONTEXT_FILE_CHARS or bad_control(brief):
         raise Refused("invalid task_brief (text, up to 40000 characters)")
+    if type(spec.get("memory_from_context", False)) is not bool:
+        raise Refused("memory_from_context must be a boolean")
     root = spec.get("project_root")
     if root is not None and (not isinstance(root, str) or not os.path.isabs(root) or bad_control(root)):
         raise Refused("project_root must be an absolute path")
@@ -320,7 +322,8 @@ def retrieve_memory(spec, rules, store):
     if not mq:
         if not store:
             return None, None
-        q = automatic_query(spec["objective"], spec.get("task_brief", ""))
+        brief = spec.get("task_brief", "") if spec.get("memory_from_context", False) else ""
+        q = automatic_query(spec["objective"], brief)
         mq, auto = {"query": q}, True
     if not store:
         raise Refused("memory_query given but no --memory-store staged; stage the store or drop the query")
@@ -342,7 +345,7 @@ def retrieve_memory(spec, rules, store):
         heads = {rel: mem.head_of(mem.read_lines(real, rel)) for rel in mem.all_ledgers(real)}
     except mem.Refused as e:
         raise Refused(f"memory: {e}")
-    entry = {"query": mq["query"], "automatic": auto, "query_sources": (["objective", "task_brief"] if auto and spec.get("task_brief") else ["objective"] if auto else ["explicit"]), "min_terms": min_terms,
+    entry = {"query": mq["query"], "automatic": auto, "query_sources": (["objective", "task_brief"] if auto and spec.get("memory_from_context", False) and spec.get("task_brief") else ["objective"] if auto else ["explicit"]), "min_terms": min_terms,
              "below_threshold": res.get("below_threshold", 0), "store_heads": heads,
              "cross_project": res.get("cross_project", []),
              "records": [{k: r["record"][k] for k in ("id", "rev", "hash", "trust", "status", "scope")}

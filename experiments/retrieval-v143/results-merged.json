@@ -1,0 +1,66 @@
+{
+  "brief_dev.json": {
+    "original_objective_only": {
+      "recall_at_5": 0.0,
+      "no_hit": "10/10",
+      "irrelevant_per_relevant": 0.0,
+      "unrelated_injecting": "0/10"
+    },
+    "original_claude_brief": {
+      "recall_at_5": 0.817,
+      "no_hit": "0/10",
+      "irrelevant_per_relevant": 1.8,
+      "unrelated_injecting": "2/10"
+    },
+    "repo_rule_original_memory": {
+      "recall_at_5": 0.783,
+      "no_hit": "0/10",
+      "irrelevant_per_relevant": 1.9,
+      "unrelated_injecting": "2/10"
+    },
+    "merged_default_off": {
+      "recall_at_5": 0.0,
+      "no_hit": "10/10",
+      "irrelevant_per_relevant": 0.0,
+      "unrelated_injecting": "0/10"
+    },
+    "merged_explicitly_on": {
+      "recall_at_5": 0.783,
+      "no_hit": "0/10",
+      "irrelevant_per_relevant": 1.9,
+      "unrelated_injecting": "2/10"
+    }
+  },
+  "brief_heldout.json": {
+    "original_objective_only": {
+      "recall_at_5": 0.0,
+      "no_hit": "12/12",
+      "irrelevant_per_relevant": 0.0,
+      "unrelated_injecting": "0/12"
+    },
+    "original_claude_brief": {
+      "recall_at_5": 0.583,
+      "no_hit": "1/12",
+      "irrelevant_per_relevant": 2.58,
+      "unrelated_injecting": "5/12"
+    },
+    "repo_rule_original_memory": {
+      "recall_at_5": 0.389,
+      "no_hit": "4/12",
+      "irrelevant_per_relevant": 2.08,
+      "unrelated_injecting": "3/12"
+    },
+    "merged_default_off": {
+      "recall_at_5": 0.0,
+      "no_hit": "12/12",
+      "irrelevant_per_relevant": 0.0,
+      "unrelated_injecting": "0/12"
+    },
+    "merged_explicitly_on": {
+      "recall_at_5": 0.389,
+      "no_hit": "4/12",
+      "irrelevant_per_relevant": 2.08,
+      "unrelated_injecting": "3/12"
+    }
+  }
+}

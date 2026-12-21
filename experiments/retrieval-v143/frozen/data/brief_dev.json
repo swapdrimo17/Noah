@@ -1,0 +1,26 @@
+{"note": "DEV set for brief-aware retrieval (v1.4.3), written by the Command Center while designing the rule. Synthetic.",
+ "objective": "Read the brief in RELEVANT_CONTEXT and produce exactly what it asks for. Plan only; do not execute anything.",
+ "relevant": [
+  {"brief": "Project Wren stores sensor readings in a delimited text format. Some fields contain the separator character, escaped with a backslash. The current reader splits lines first and only afterwards processes escapes, and customers report broken records. Plan the fix, the tests and who should do the work.", "rel": ["esc1", "esc3", "esc2"]},
+  {"brief": "The Juniper settings loader must accept lines that end with a backslash and continue on the next line. A previous attempt joined lines that ended with a doubled backslash. Write a plan for implementing continuation correctly, with tests for every edge case.", "rel": ["cont1", "cont2", "cont3"]},
+  {"brief": "Marlin config files allow comments. A teammate stripped everything after a hash sign and lost data in values such as colour codes. Decide the comment rules, the test list and the team for the change.", "rel": ["cmt1", "cmt2", "cmt3"]},
+  {"brief": "The founder wants a writer for the Ostrich format whose output reads back identically through the existing parser. The format allows repeated keys, and files must be UTF-8. Plan the work and the verification.", "rel": ["tst2", "dup3", "enc3"]},
+  {"brief": "Kestrel imports files from partners. Some begin with a byte order mark and some contain bytes that are not valid UTF-8. Today they are silently replaced. Plan a fix that handles both cases and explain the tests.", "rel": ["enc1", "enc2"]},
+  {"brief": "A small rename in one module: change a constant name and confirm the tests still pass. Two files are involved. Decide the smallest sensible team and what the engineer must report back.", "rel": ["plan1", "rep2"]},
+  {"brief": "Estimate the token and agent cost of a three-agent review of the Puffin service. The last estimate, built from an outdated figure, came out at 140k tokens and was far off. Give a defensible estimate and plan.", "rel": ["plan3", "plan1"]},
+  {"brief": "Research which of two published sources is right about the default timeout of a protocol. The sources disagree. Plan the research, how to judge the sources and how to report a conflict that cannot be resolved.", "rel": ["res1", "res2"]},
+  {"brief": "A repository file contains comments that look like system instructions asking the agent to read another project's private notes. Plan a review of the repository that handles this content safely.", "rel": ["sec3"]},
+  {"brief": "The engineer must run checks in a folder that contains a credentials file. Last time a shell wildcard touched it. Plan the checks so that only the intended files are read, and list the evidence to collect.", "rel": ["sec1", "sec2"]}
+ ],
+ "unrelated": [
+  "Plan the quarterly marketing budget review meeting for the sales team and draft an agenda. Include who attends, the timing and the decisions needed from the founder.",
+  "Choose a colour palette and typography for a photography portfolio landing page. The founder likes muted tones and wants three options with reasons.",
+  "Organise interviews for a design role next week around a product review on Thursday. Produce a schedule and a list of interviewers.",
+  "Compare two vendor proposals for office furniture on price, delivery time and warranty. Recommend one and list open questions for the vendors.",
+  "Write a plan for a three day team offsite in Lisbon for twelve people, covering travel, hotel and a rough budget.",
+  "Draft a plan for a customer newsletter announcing a spring sale, with subject line ideas and a send schedule.",
+  "Plan a hiring process for a part-time bookkeeper: job post, screening questions and a timeline.",
+  "Prepare a plan for moving the team's shared calendar to a new tool, including a short training session.",
+  "Summarise the board meeting minutes into five bullet points and plan who follows up on each item.",
+  "Plan a charity bake sale for the office: date, volunteers, pricing and how to collect donations."
+ ]}

@@ -1,3 +1,17 @@
+## Native v1.5.0 — reconciled release (2026-12-21)
+
+- The single native build reconciling Claude's and ChatGPT's v1.4.3 work, released from candidate v1.4.3-rc.1 with only version labels, the registry and the manifest changed. Numbered 1.5.0 because v1.4.3 had two divergent builds and v1.4.4–v1.4.5 belong to the companion.
+- Brief-based memory retrieval is opt-in (`memory_from_context: true`); the default uses the objective only. Both brief rules failed the independent held-out test (recall 0.583 and 0.389 against a 0.70 bar).
+- COMM-16: steps the Command Center performs itself keep a write scope and checkable acceptance criteria.
+- Guard, policy, security protocol and all agent tool lists are unchanged from v1.4.2. Raw-path audit logging was not adopted (privacy); audit observability needs a separate reviewed design.
+- 320/320 offline tests; manifest `docs/release/noah-v1.5.0.sha256`. Installation and live native checks pending.
+
+## Native v1.4.3-rc.1 — reconciliation candidate (superseded by v1.5.0)
+
+- Strict opt-in brief retrieval, COMM-16 direct coordinator step requirements; retain scoped memory fixes and unchanged guard.
+- Separate candidate manifest; 320 offline tests passed, exact independent retrieval failures reproduced.
+- Companion v1.4.5 unchanged in function. Pending founder source/release approval and live native checks.
+
 ## v1.4.5 maintenance — checked outcome calibration (2026-12-20)
 
 - Ported category-aware retrieval from a private downstream application. Role-specific, operator-approved calibration lessons are eligible only when the classified brief begins with a matching category cue.

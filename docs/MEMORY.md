@@ -60,7 +60,7 @@ database or network service. Benchmark: [BENCHMARKS.md](BENCHMARKS.md).
 
 ## v1.4.3 learning and query changes
 
-Supply `task_brief` (explicit assignment content) to the native router in addition to `objective`. The automatic query interleaves distinct words from both, capped at 300 characters. It does not search arbitrary project files to build the query. The brief is delivered as untrusted context. Contradiction links do not bypass scope, trust, status or requested filters.
+Supply `task_brief` (explicit assignment content) to the native router in addition to `objective`. In native v1.5.0, automatic queries use the objective by default; only memory_from_context: true interleaves distinct words from both (300-character cap). Explicit memory_query takes precedence. The independent benchmark failed the brief-default acceptance gate. It does not search arbitrary project files to build the query. The brief is delivered as untrusted context. Contradiction links do not bypass scope, trust, status or requested filters.
 
 The standalone `learn` command binds operator-supplied observations to hashes of the saved reports, obtains an after-action review from the responsible specialist, asks Echo to curate, and saves project-owned agent lessons as curated, not verified causal facts. Generalized proposals require explicit approval before retrieval. A stable operator-assigned mistake key tracks exact repeated categories separately from broad category recurrence. No model can set its own permissions.
 

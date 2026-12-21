@@ -1,5 +1,5 @@
 {
   "name": "noah",
-  "version": "1.4.3",
+  "version": "1.5.0",
   "description": "NOAH \u2014 Multi-Agent Intelligence Framework: four specialized agents (Atlas, Sage, Echo, Forge) for strategy, research, memory and engineering, coordinated by the main session as Command Center, with persistent organizational memory."
 }

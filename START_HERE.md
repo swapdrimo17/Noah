@@ -1,6 +1,6 @@
 # Start here — NOAH v1.4.5 unified memory companion
 
-For GPT + Claude using one canonical memory store, follow [docs/SHARED-MEMORY.md](docs/SHARED-MEMORY.md). The native Claude plugin is unchanged.
+For GPT + Claude using one canonical memory store, follow [docs/SHARED-MEMORY.md](docs/SHARED-MEMORY.md). The native Claude plugin is v1.5.0 (see docs/INSTALL.md).
 
 
 You do not need Claude API credits for the standalone workflow.
@@ -19,4 +19,4 @@ python3 -m runtime.noah run --manual --project village-game \
 5. Use `learn` with independently verified outcomes, or `verify-learn` with operator-authored workspace checks (see `examples/workspace-checks.example.json`). General lessons require explicit approval.
 6. For individual and collective diagnostics, use the separate practice and held-out procedures in `docs/STANDALONE.md`. Read `docs/COMPLETION-AUDIT.md` for the remaining gates. No live model examination is included in the offline results.
 
-The native Claude plugin is retained in `plugin/`. Its new v1.4.3 source is offline tested, not installed in your account. The standalone runtime is a preview and never executes or deploys generated code automatically.
+The native Claude plugin is retained in `plugin/`. Native v1.5.0 is approved and offline tested (320 tests); installation in your account and live checks are pending. The standalone runtime is a preview and never executes or deploys generated code automatically.

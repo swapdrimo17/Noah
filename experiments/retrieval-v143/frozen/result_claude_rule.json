@@ -1,0 +1,30 @@
+{
+ "brief_dev.json": {
+  "rule_A_objective_only_v1.4.2": {
+   "recall_at_5": 0.0,
+   "relevant_briefs_with_no_hit": "10/10",
+   "irrelevant_records_per_relevant_brief": 0.0,
+   "unrelated_briefs_injecting": "0/10"
+  },
+  "rule_B_objective_plus_brief_v1.4.3": {
+   "recall_at_5": 0.817,
+   "relevant_briefs_with_no_hit": "0/10",
+   "irrelevant_records_per_relevant_brief": 1.8,
+   "unrelated_briefs_injecting": "2/10"
+  }
+ },
+ "brief_heldout.json": {
+  "rule_A_objective_only_v1.4.2": {
+   "recall_at_5": 0.0,
+   "relevant_briefs_with_no_hit": "12/12",
+   "irrelevant_records_per_relevant_brief": 0.0,
+   "unrelated_briefs_injecting": "0/12"
+  },
+  "rule_B_objective_plus_brief_v1.4.3": {
+   "recall_at_5": 0.583,
+   "relevant_briefs_with_no_hit": "1/12",
+   "irrelevant_records_per_relevant_brief": 2.58,
+   "unrelated_briefs_injecting": "5/12"
+  }
+ }
+}

@@ -4,10 +4,10 @@ description: "Activates a specialized multi-agent organization for research, eng
 ---
 
 # NOAH — MULTI-AGENT INTELLIGENCE FRAMEWORK
-# Master Organizational Skill v1.4.3
+# Master Organizational Skill v1.5.0
 
 Change log:
-- v1.4.3: automatic retrieval uses objective plus explicit task_brief; direct Command Center steps require acceptance evidence; contradiction retrieval cannot bypass eligibility.
+- v1.5.0 (released from candidate v1.4.3-rc.1): automatic retrieval uses the objective by default; memory_from_context: true explicitly opts into brief terms. Explicit memory_query overrides both. Direct Command Center steps retain write scope, acceptance evidence and stop conditions. Contradiction retrieval cannot bypass eligibility.
 - v1.4.2: retrieval relevance threshold (automatic
   retrieval needs two topical words in common and
   injects nothing when no record qualifies; explicit
@@ -396,7 +396,7 @@ grading, or founder feedback.
 1. Before: whenever the store is reachable, run the
    router with --memory-store. If the spec has no
    memory_query, the router retrieves automatically
-   from the objective and explicit task_brief. Pass the assignment brief as task_brief, not just a generic objective. Add categories to
+   from the objective by default. Pass the assignment brief as task_brief for untrusted assignment context, and write a specific objective. Only set memory_from_context to true deliberately; brief-based retrieval has failed the independent held-out gate. Use an explicit memory_query when needed. Add categories to
    memory_query when known recurring mistake types
    apply (memory.py categories --role <role> lists
    them).

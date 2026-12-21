@@ -14,11 +14,25 @@ class RouterBrief(unittest.TestCase):
     def route(self,spec): return self.env.route(spec,extra=('--memory-store',self.env.store))
     def test_brief_improves_query(self):
         w=self.env.add(title='Inventory duplicate award',content='Reject duplicate inventory awards; preserve atomic persistence.')
-        st,man,txt=self.route(self.env.spec(objective='Complete assignment',task_brief='Inventory duplicate award atomic persistence'))
+        st,man,txt=self.route(self.env.spec(objective='Complete assignment',task_brief='Inventory duplicate award atomic persistence',memory_from_context=True))
         self.assertEqual(st,'ok',man)
         self.assertEqual([r['id'] for r in man['memory']['records']],[w['id']])
         self.assertEqual(man['memory']['query_sources'],['objective','task_brief'])
         self.assertIn('source=assignment-brief',txt)
+    def test_brief_retrieval_defaults_off(self):
+        self.env.add(title='Inventory duplicate award',content='Reject duplicate inventory awards; preserve atomic persistence.')
+        for flag in ({}, {'memory_from_context':False}):
+            with self.subTest(flag=flag):
+                st,man,txt=self.route(self.env.spec(objective='Complete assignment',task_brief='Inventory duplicate award atomic persistence',**flag))
+                self.assertEqual(st,'ok',man)
+                self.assertEqual(man['memory']['records'],[])
+                self.assertEqual(man['memory']['query_sources'],['objective'])
+                self.assertIn('source=assignment-brief',txt)
+    def test_invalid_brief_opt_in_refused(self):
+        for value in ('true',1,None,[]):
+            with self.subTest(value=value):
+                st,_,_=self.route(self.env.spec(memory_from_context=value))
+                self.assertEqual(st,'refused')
     def test_list_objective(self):
         w=self.env.add()
         st,man,_=self.route(self.env.spec(objective=['Review add','subtracting operator']))
@@ -29,7 +43,7 @@ class RouterBrief(unittest.TestCase):
     def test_bad_brief(self):
         st,_,_=self.route(self.env.spec(task_brief=['invalid']));self.assertEqual(st,'refused')
     def test_explicit_query_unchanged(self):
-        self.env.add();st,man,_=self.route(self.env.spec(task_brief='ignored',memory_query={'query':'subtracting operator'}))
+        self.env.add();st,man,_=self.route(self.env.spec(task_brief='ignored',memory_from_context=True,memory_query={'query':'subtracting operator'}))
         self.assertEqual(st,'ok');self.assertEqual(man['memory']['query'],'subtracting operator');self.assertEqual(man['memory']['query_sources'],['explicit'])
 
 class Boundary(Store):

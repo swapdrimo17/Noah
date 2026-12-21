@@ -12,6 +12,7 @@ for d in guard guard_legacy; do
   done
 done
 echo "== takeover regressions"; python3 -B -W ignore test_takeover.py
+echo "== COMM-16 regression"; python3 -B -W ignore test_comm16.py
 echo "== completion regressions"; python3 -B -W ignore test_completion.py
 echo "== shared-memory bridge"; (cd .. && python3 -B -W ignore -m unittest discover -s tests -p test_bridge.py)
 echo "== retrieval baseline"; python3 -B eval_retrieval.py

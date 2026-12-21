@@ -121,11 +121,11 @@
    "title": "Founder interaction"
   },
   "COMM-16": {
-   "chars": 1158,
+   "chars": 1468,
    "heading": "## 16. Delegation plan format",
    "mandatory": false,
    "protocol": "communication",
-   "sha256": "09f74ef5ba1f4cbeebea7a64c2af0f8dbe5d6cd50b77c969f32349c4cdae6978",
+   "sha256": "e6ee759bd32c6d95374660a6b24271f021603d9fabda96c38ebd61cb8f5bcbf2",
    "title": "Delegation plan format"
   },
   "COMM-17": {
@@ -684,7 +684,7 @@
  "protocols": {
   "communication": {
    "file": "protocols/communication.md",
-   "sha256": "57d1eed9fc5306b30f2bee541716118b762605c49dd6426f0663f4b326452195",
+   "sha256": "238beaeb8e08e4c187609d76e2e9c6e4a90518265237c9bfa32d93f7102df78b",
    "version": "v1.4"
   },
   "core": {
@@ -709,5 +709,5 @@
   }
  },
  "registry_format": 1,
- "release": "1.4.3"
+ "release": "1.5.0"
 }

@@ -1,5 +1,7 @@
 # Installing NOAH
 
+Current native release: **v1.5.0** (approved 2026-12-21). Verify it with `docs/release/noah-v1.5.0.sha256`; older manifests are historical and do not match these files. Keep the previous plugin package until the post-install checks below pass, so you can roll back.
+
 ## Requirements
 
 - The Claude app with plugin support. Persistent memory additionally needs the **Claude desktop app** with a
@@ -11,12 +13,23 @@
 
 ```sh
 cd plugin
-shasum -a 256 -c ../docs/release/noah-v1.4.3.sha256     # all 20 files must report OK
-zip -r ../noah-v1.4.3.plugin . -x "*/__pycache__/*"
+shasum -a 256 -c ../docs/release/noah-v1.5.0.sha256     # all 20 files must report OK
+zip -r ../noah-v1.5.0.plugin . -x "*/__pycache__/*"
 ```
 
-Upload `noah-v1.4.3.plugin` in the Claude app as a plugin. The plugin name is `noah`, and its agents register as
+Upload `noah-v1.5.0.plugin` in the Claude app as a plugin. The plugin name is `noah`, and its agents register as
 `noah:atlas`, `noah:sage`, `noah:echo` and `noah:forge`.
+
+
+## After installing: native checks
+
+Offline tests do not prove the installed plugin behaves the same. In a fresh desktop-app conversation:
+
+1. Confirm the installed files match `noah-v1.5.0.sha256`.
+2. Dispatch each agent once with a harmless task and confirm its tool list (Atlas and Sage cannot write; Echo writes only to its scratch folder; Forge has no web).
+3. Confirm the guard audit has one entry per agent for those calls.
+4. With the memory folder connected, read back one known record in a fresh conversation.
+5. Keep the previous plugin package so you can reinstall it if any check fails.
 
 ## 2. Migrating from `hokage-organization`
 

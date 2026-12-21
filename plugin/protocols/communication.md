@@ -523,6 +523,13 @@ STOP_CONDITIONS:
 INTEGRATION_PLAN:
 ```
 
+Steps the Command Center performs directly (Tier 0, or
+work moved off an agent to save cost) are tasks too.
+List them with ASSIGNED_TO: Command Center and give
+each the same WRITE_SCOPE and checkable
+ACCEPTANCE_CRITERIA an agent task would have. A smaller
+team never removes the need for acceptance criteria.
+
 Validation by the Command Center (master skill,
 section 8B): agents exist; no dependency cycles;
 everything within founder authorization; no shared

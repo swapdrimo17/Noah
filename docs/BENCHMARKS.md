@@ -125,3 +125,13 @@ All paired comparisons were ties at ceiling. Echo's practice miss was due to an 
 | Private downstream offline tests (separate suite) | 68/68 |
 
 The walkthrough and tests use synthetic outcomes and disposable stores; no live inference, real earnings or canonical memory writes. The downstream app is private; only the reusable retrieval rule and synthetic public regressions are included. The native plugin remains unchanged. The new filtering is post-ranking and does not prove causal improvements from memory.
+
+## Independent retrieval replication (Dec 21)
+
+| Rule | Dev recall@5 / unrelated injection | Held-out recall@5 / no hit / unrelated injection |
+|---|---|---|
+| Objective only / candidate default | 0.000 / 0/10 | 0.000 / 12/12 / 0/12 |
+| Claude historical brief rule | 0.817 / 2/10 | 0.583 / 1/12 / 5/12 |
+| Repo brief rule / candidate opt-in | 0.783 / 2/10 | 0.389 / 4/12 / 3/12 |
+
+Gate: recall≥0.70, unrelated injection≤3/12, no hit≤25%. All rules fail at least one requirement; the two brief rules fail the gate. Candidate default is containment, not improved search. 320/320 regression tests and 20/20 candidate manifest checks passed. Exact data and reproduced output in experiments/retrieval-v143; no tuning to held-out. Original authorship independence may have been affected by coordinator summary leakage. No native model calls.
