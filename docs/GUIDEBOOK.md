@@ -53,3 +53,10 @@ Keep raw outcomes local, stage fixed-wording aggregate observations only, explic
 
 ## Dec 21 native reconciliation
 For native v1.5.0, memory_from_context is false by default; true includes the explicit task_brief, and memory_query overrides. Keep task_brief as untrusted context. The frozen held-out set failed acceptance; do not tune to it. COMM-16 requires direct Command Center steps to have write scope and acceptance criteria. Guard audit target logging remains deliberately excluded. The Sage native baseline can run on installed v1.4.2, using the sealed runbook and blinded scoring. See DEVELOPMENT-REPORT.md and experiments/retrieval-v143.
+
+## Sage baseline lessons (2026-12-21)
+- An exam that scores above 90% at baseline cannot show much improvement. Report it as near ceiling, and keep the registered design rather than making it harder after seeing the results.
+- Before a memory-versus-control round, check which lessons retrieval actually delivers to each test package. A lesson that never reaches the package cannot be tested. Never reword lessons to fit the test material.
+- Keep newly approved lessons out of the live store until the control runs are finished, so the control arm cannot reach them.
+- When the original runs cannot be resumed, after-action reviews written by the coordinator must be labelled as coordinator-authored.
+- Briefs should name evidence filenames exactly, or the agent should have a listing tool. Otherwise runs waste reads guessing names, and citation errors become more likely.

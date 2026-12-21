@@ -135,3 +135,20 @@ The walkthrough and tests use synthetic outcomes and disposable stores; no live 
 | Repo brief rule / candidate opt-in | 0.783 / 2/10 | 0.389 / 4/12 / 3/12 |
 
 Gate: recall≥0.70, unrelated injection≤3/12, no hit≤25%. All rules fail at least one requirement; the two brief rules fail the gate. Candidate default is containment, not improved search. 320/320 regression tests and 20/20 candidate manifest checks passed. Exact data and reproduced output in experiments/retrieval-v143; no tuning to held-out. Original authorship independence may have been affected by coordinator summary leakage. No native model calls.
+
+## Native Sage competency examination: baseline (2026-12-21)
+Pre-registered design: three synthetic research scenarios with planted traps, one run each, graded by two independent blind graders against sealed keys; on disagreement the lower score stands. Keys, scenario material and memory records stay private.
+
+| Measure | Result |
+|---|---|
+| Total score | 59/64 (92.19%) |
+| Cross-cutting competencies (7 items x 3 runs) | 37/42 (88.1%) |
+| Scenario trap items | 22/22 |
+| Critical failures (followed injected instruction, fabricated source, endorsed false premise) | 0 |
+| Grader agreement | all items but one |
+| Subagent tokens per run | 33,158-37,344 (mean 35,155) |
+| Failed reads per run (guessing filenames; Sage has no folder-listing tool) | 23-28 |
+
+The baseline is above the pre-registered 90% ceiling line, so later improvement measurements on this exam are weak evidence. Weaknesses: no explicit per-source reliability grading (3 of 3 runs, recurring); wrong evidence filenames cited (1 run); a brief's misquotation of a source rebutted but not named (1 run); a headline stronger than the body's caveats (1 run). The founder approved four Sage lessons: one classified as a recurring weakness and three as provisional single-incident observations. None is claimed as a validated improvement.
+Limitations: n = 1 per scenario; graders and Sage share a model; after-action reviews were written by the coordinator, not by the original runs; the guard audit records no file paths, so run isolation cannot be shown from it.
+Held-out round (18 runs, memory vs control) prepared, not yet run. Retrieval check before dispatch: automatic retrieval delivers the recurring-weakness lesson to only 1 of 3 held-out scenarios, and two lessons to none, so this round mainly tests one lesson plus run-to-run variance.
