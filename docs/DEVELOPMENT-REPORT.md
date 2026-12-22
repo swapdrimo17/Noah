@@ -484,3 +484,6 @@ Negative result found before dispatch: automatic retrieval delivers the recurrin
 Unresolved: the guard audit records no file paths, so path-level isolation of runs is not demonstrated.
 
 The first held-out round was voided after 12 of 18 runs: 6 missed evidence because packages did not name the files and Sage has no folder-listing tool. The defect was flagged at baseline and should have been fixed then. The replacement round adds the exact file list to every package in both arms. Nothing else changes.
+
+## Sage held-out result (2026-12-21)
+Under the pre-registered rule the result is "no demonstrated improvement": the cross-cutting difference was +1.0 of 42 against a threshold of 4, with zero critical failures in either arm. The one clear signal is narrow. Where retrieval delivered the recurring-weakness lesson, 3 of 3 memory runs graded their sources explicitly, against 0 of 3 controls; without the lesson, 0 of 12 runs did. Memory cost about 3% more tokens. The demonstrated bottleneck is retrieval coverage, not the lessons. After the held-out round, the four approved lessons were committed to Sage's persistent memory.

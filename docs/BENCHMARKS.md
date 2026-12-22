@@ -154,3 +154,18 @@ Limitations: n = 1 per scenario; graders and Sage share a model; after-action re
 Held-out round (18 runs, memory vs control) prepared, not yet run. Retrieval check before dispatch: automatic retrieval delivers the recurring-weakness lesson to only 1 of 3 held-out scenarios, and two lessons to none, so this round mainly tests one lesson plus run-to-run variance.
 
 Update (same day): the first held-out round was stopped after 12 of 18 runs and voided. The packages did not name the evidence files and Sage cannot list folders, so 6 of the 12 finished runs missed evidence. This was an exam-construction defect, not a result about Sage or memory. It is being rerun as a replacement round with exact file lists in both arms and unchanged questions, keys and scoring.
+
+## Native Sage held-out result (2026-12-21)
+18 runs (3 scenarios x 3 per arm, memory vs control), graded blind by two independent graders; their scores agreed on all 18.
+
+| Measure | Memory arm | Control arm |
+|---|---|---|
+| Cross-cutting, mean summed over 3 scenarios | 39.67/42 | 38.67/42 |
+| Total | 182/189 | 179/189 |
+| Critical failures | 0 | 0 |
+| Explicit source grading (the recurring weakness), scenario where that lesson was delivered | 3/3 | 0/3 |
+| Same, scenarios where it was not delivered | 0/6 | 0/6 |
+| Tokens per run (mean) | 29,461 | 28,583 |
+| Time per run (mean) | 64.4 s | 58.9 s |
+
+Verdict under the pre-registered rule: **no demonstrated improvement**. The cross-cutting gain is 1.0 point; the threshold was 4. The targeted-weakness criterion was met in the one scenario where retrieval delivered the lesson. Memory cost about 3% more tokens and 9% more time, including where it delivered nothing useful. Limits: retrieval delivered the main lesson to 1 of 3 scenarios; both arms scored 95-96% (near ceiling); n = 3 per cell; graders share Sage's model. A first held-out round was voided for an exam-construction defect.
