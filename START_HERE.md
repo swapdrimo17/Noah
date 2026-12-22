@@ -19,4 +19,4 @@ python3 -m runtime.noah run --manual --project village-game \
 5. Use `learn` with independently verified outcomes, or `verify-learn` with operator-authored workspace checks (see `examples/workspace-checks.example.json`). General lessons require explicit approval.
 6. For individual and collective diagnostics, use the separate practice and held-out procedures in `docs/STANDALONE.md`. Read `docs/COMPLETION-AUDIT.md` for the remaining gates. No live model examination is included in the offline results.
 
-The native Claude plugin is retained in `plugin/`. Native v1.5.1 is approved and offline tested (335 tests); installation in your account and live checks are pending. The standalone runtime is a preview and never executes or deploys generated code automatically.
+The native Claude plugin is retained in `plugin/`. Native v1.5.1 is installed and was used for the Echo and Forge examinations (its audit fingerprints worked in live runs); 335 offline tests pass. The standalone runtime is a preview and never executes or deploys generated code automatically.

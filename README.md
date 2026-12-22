@@ -110,6 +110,8 @@ The bridge does **not** require a running language model on your laptop, but com
 | Shared-memory bridge | Synthetic GPT/Claude round-trips and scope, tamper, stale-packet and replay checks |
 | Outcome calibration | Five regression tests for approved, role- and category-matched lessons and provider exports |
 | Live individual GPT-host pilots | Sage, Echo and Forge: memory-note and neutral-control arms tied at ceiling |
+| Native Claude examinations (2026-12-21) | Sage 92%, Echo 95.5%, Forge 93% on blind-graded trap exams, zero critical failures; all near ceiling |
+| Sage held-out, memory vs control | No demonstrated improvement under the pre-registered rule; the targeted lesson fixed its weakness in 3/3 runs where it was delivered vs 0/3 controls |
 
 These measurements come from development experiments and software tests, not production workloads. The retrieval dataset was small and the stemming method was assessed on that same dataset. HKF's accuracy ceiling is an important negative result, not something to hide.
 
