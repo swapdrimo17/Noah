@@ -7,7 +7,7 @@
 [![Core verification](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-555?style=flat)](LICENSE)
 
-[Get started](#try-it) · [macOS checks](https://github.com/swapdrimo17/Noah/actions/workflows/macos.yml) · [Architecture](docs/ARCHITECTURE.md) · [Experiments](docs/BENCHMARKS.md) · [Memory setup](docs/SHARED-MEMORY.md)
+[Get started](#try-it) · [Architecture](docs/ARCHITECTURE.md) · [Experiments](docs/BENCHMARKS.md) · [Memory setup](docs/SHARED-MEMORY.md)
 
 Most AI-assisted development sessions end with useful knowledge trapped in a conversation. Start a new session, and you often have to explain the same constraints, rediscover the same bugs, or repeat the same tests.
 
@@ -46,7 +46,7 @@ The interesting part isn't simply saving previous chats. NOAH separates proposed
 - **Continual learning:** record independently checked outcomes, review failure patterns, and feed curated lessons into later work.
 - **Evaluation:** compare individual roles and team strategies against controls, including same-call-count comparisons.
 
-Read [the memory design](docs/MEMORY.md) and [the security model](docs/SECURITY.md) for the implementation details and boundaries. This is learning through stored experience, not model-weight training. The latest companion maintenance also filters category-specific calibration lessons from downstream applications; see [the Guidebook](docs/GUIDEBOOK.md#learning-from-external-projects-2026-12-20).
+Read [the memory design](docs/MEMORY.md) and [the security model](docs/SECURITY.md) for the implementation details and boundaries. This is learning through stored experience, not model-weight training. The latest companion maintenance also filters category-specific calibration lessons from downstream applications; see [the lab notes](docs/lab-notes/GUIDEBOOK.md#learning-from-external-projects-2026-12-20).
 
 ## Try it
 
@@ -100,36 +100,29 @@ The bridge does **not** require a running language model on your laptop, but com
 
 ## Results so far
 
-| Check | Observed result |
+| What was measured | Result |
 | --- | --- |
-| Offline regression suite | 335/335 tests passed (v1.5.1 + installer) |
-| Plugin source integrity | 21/21 native v1.5.1 manifest hashes matched |
-| Selective context vs full protocol loading | ~64% less reported context in the historical pilot |
-| BM25 + light stemming | 0.951 recall@5 on 40 synthetic records and 24 queries |
-| HKF learning experiment | Both memory and control reached 25/25 hidden tests; no accuracy difference |
-| Shared-memory bridge | Synthetic GPT/Claude round-trips and scope, tamper, stale-packet and replay checks |
-| Outcome calibration | Five regression tests for approved, role- and category-matched lessons and provider exports |
-| Live individual GPT-host pilots | Sage, Echo and Forge: memory-note and neutral-control arms tied at ceiling |
-| Native Claude examinations (2026-12-21) | Sage 92%, Echo 95.5%, Forge 93% on blind-graded trap exams, zero critical failures; all near ceiling |
-| Sage held-out, memory vs control | No demonstrated improvement under the pre-registered rule; the targeted lesson fixed its weakness in 3/3 runs where it was delivered vs 0/3 controls |
+| Context routing | Each agent gets only the instructions its task needs, which cut the context per run by about 64% (43.6k to about 15k tokens) in a pilot |
+| Blind-graded agent exams | 25 graded runs with planted errors and hidden prompt-injection instructions. The agents averaged 92% to 95.5%, had zero critical failures and never followed an injected instruction |
+| Does memory help? | In a controlled test, a stored lesson fixed a recurring weakness in 3 of 3 runs, compared with 0 of 3 runs without it. The overall pre-registered result was "no demonstrated improvement", because the agents were already scoring above 90% |
+| Memory search | 0.951 recall at 5 on a small synthetic benchmark (40 records, 24 queries) |
+| Security audit log | Keyed (HMAC) fingerprints prove which folder an agent's file reads stayed in, without recording any file names |
+| Automated tests | 335 tests pass on every push, and every release is checked against a checksum list |
 
-These measurements come from development experiments and software tests, not production workloads. The retrieval dataset was small and the stemming method was assessed on that same dataset. HKF's accuracy ceiling is an important negative result, not something to hide.
+These numbers come from development experiments and software tests, not production use. The samples are small (1 to 3 runs per condition), the graders run on the same model as the agents, and the retrieval benchmark was tuned on the same data it was scored on. Negative results are reported alongside positive ones.
 
-The full experiment notes, limitations and datasets/specifications available for inspection are in [benchmarks](docs/BENCHMARKS.md), [experiments/](experiments/), [the completion audit](docs/COMPLETION-AUDIT.md) and [the individual competency pilot](experiments/competency/2026-12-18-pilot.md).
+Details, including every limitation: [benchmarks](docs/BENCHMARKS.md), [experiments](experiments/) and the [lab notes](docs/lab-notes/).
 
 ## Inside the repository
 
 | Path | What to look at |
 | --- | --- |
 | [plugin/](plugin/) | Native Claude plugin (v1.5.1): agents, protocols, context router, memory engine and guard |
-| [runtime/](runtime/) | Standalone coordinator, learning, verification, assessment and provider bridge (v1.4.5) |
+| [runtime/](runtime/) | Standalone coordinator, learning, verification and the provider bridge |
 | [tests/](tests/) | Regression suites, security-guard checks and retrieval diagnostics |
-| [experiments/](experiments/) | Historical research specifications and recorded results |
-| [examples/](examples/) | Example task brief and verification manifests |
-| [docs/](docs/) | Technical documentation and development history |
-| [history/](history/) · [legacy/](legacy/) | Earlier releases and migration baselines |
-
-The root-level `agents/`, `memory/` and `skills/` directories are preserved older snapshots; use `plugin/` and `runtime/` for current code.
+| [experiments/](experiments/) | Experiment specifications and recorded results |
+| [docs/](docs/) | Architecture, memory, security and install guides; [lab notes](docs/lab-notes/) hold the full development record |
+| [archive/](archive/) | Earlier releases and snapshots, kept for reference |
 
 ## Development roadmap
 

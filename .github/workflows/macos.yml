@@ -1,10 +1,8 @@
 name: macOS install
 
+# Run by hand from the Actions tab. GitHub's hosted Mac runners are often unavailable,
+# and an unassigned job shows as a failure even when the code is fine.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
