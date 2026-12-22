@@ -4,10 +4,10 @@
 
 [![Version 1.5.1](https://img.shields.io/badge/version-1.5.1-276749?style=flat)](docs/CHANGELOG.md)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat&logo=python&logoColor=white)](docs/STANDALONE.md)
-[![Build status](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml)
+[![Core verification](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-555?style=flat)](LICENSE)
 
-[Get started](#try-it) · [Architecture](docs/ARCHITECTURE.md) · [Experiments](docs/BENCHMARKS.md) · [Memory setup](docs/SHARED-MEMORY.md)
+[Get started](#try-it) · [macOS checks](https://github.com/swapdrimo17/Noah/actions/workflows/macos.yml) · [Architecture](docs/ARCHITECTURE.md) · [Experiments](docs/BENCHMARKS.md) · [Memory setup](docs/SHARED-MEMORY.md)
 
 Most AI-assisted development sessions end with useful knowledge trapped in a conversation. Start a new session, and you often have to explain the same constraints, rediscover the same bugs, or repeat the same tests.
 
