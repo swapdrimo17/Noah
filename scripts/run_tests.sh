@@ -16,6 +16,7 @@ echo "== COMM-16 regression"; python3 -B -W ignore test_comm16.py
 echo "== v1.5.1 regressions"; python3 -B -W ignore test_v151.py
 echo "== completion regressions"; python3 -B -W ignore test_completion.py
 echo "== shared-memory bridge"; (cd .. && python3 -B -W ignore -m unittest discover -s tests -p test_bridge.py)
+echo "== CLI and installer regressions"; (cd .. && python3 -B -m unittest discover -s tests -p test_cli.py)
 echo "== retrieval baseline"; python3 -B eval_retrieval.py
 
 echo "== brief retrieval diagnostic"; python3 -B eval_brief_retrieval.py

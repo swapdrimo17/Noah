@@ -4,7 +4,7 @@ This companion is a way to use NOAH's workflows while Claude is unavailable. It 
 
 ## Quick start (Mac, Python 3.9+)
 
-From the extracted repository root:
+Run `./install.sh` from the repository root, then `noah setup` and `noah run` for a guided assignment. The original Python commands remain available directly from the extracted repository root:
 
 ```sh
 python3 -m runtime.noah --help
@@ -56,11 +56,11 @@ python3 -m runtime.noah exam --model "$NOAH_MODEL" \
 - No model weights, paid API access or external autonomous agents are included. Local models may be less capable than the prior Claude model.
 - The standalone prompts are role-specific text calls, not Claude's native agent dispatch. A true external swarm requires an available execution runtime.
 - Use a separate store from `~/NOAHMemory` initially. Local advisory locking protects cooperating standalone writers, not Claude or noncooperating processes. Hash chains are integrity checks, not tamper-proof storage.
-- The native v1.4.3 plugin still needs installation and fresh-session verification. The original guard remains a tripwire, not a sandbox.
+- Native plugin installations require fresh-session verification. The original guard remains a tripwire, not a sandbox.
 
 ## v1.4.4: verified work and stronger assessment
 
-The standalone companion now provides `--mode full` (Atlas, Echo, Sage, Forge, Sage, Forge), `verify-learn`, `progress`, `prepare-assessment`, `assess`, and `practice-learn`. The native Claude plugin remains v1.4.3.
+The standalone companion now provides `--mode full` (Atlas, Echo, Sage, Forge, Sage, Forge), `verify-learn`, `progress`, `prepare-assessment`, `assess`, and `practice-learn`. The companion is independent of the native plugin version.
 
 ### Complete the work → check → learn cycle
 

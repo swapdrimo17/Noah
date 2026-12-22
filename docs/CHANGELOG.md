@@ -1,3 +1,8 @@
+## Installation and CLI update (native v1.5.1 / companion v1.4.5)
+
+- User-local installer, guided setup and assignment, read-only memory status, manifest-driven doctor and native plugin packaging. No changes to agent protocols, model behavior or memory format.
+- Five new CLI regression tests; all 335 tests and both retrieval diagnostics passed on the Linux development host. CI verifies the version-selected manifest and publishes a downloadable plugin build artifact.
+
 ## Native v1.5.1 — fixes from the Sage examination (2026-12-21)
 - Role lessons always delivered: every package for a role carries that role's founder-confirmed, project-neutral lessons (newest first, up to 5), whatever the search finds. In the Sage exam, search had delivered the main lesson to 1 of 3 tasks; with this change it reaches all of them. Opt out per spec with "role_lessons": false.
 - Exact file list: "list_project_files": true adds the names (not contents) of files under project_root inside the untrusted context, without secret-looking or protected names. In the exam, agents without it wasted 23-28 reads guessing names and 6 of 12 runs missed evidence.

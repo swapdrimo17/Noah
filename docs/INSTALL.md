@@ -2,6 +2,16 @@
 
 Current native release: **v1.5.1** (approved 2026-12-21). Verify it with `docs/release/noah-v1.5.1.sha256`; older manifests are historical and do not match these files. Keep the previous plugin package until the post-install checks below pass, so you can roll back.
 
+## Quick install (Mac or Linux)
+
+```sh
+git clone https://github.com/swapdrimo17/Noah.git && cd Noah && ./install.sh
+```
+
+Python 3.9+ and Git are required. The installer verifies the native manifest and creates a user-local symlink at `~/.local/bin/noah` (override with `NOAH_BIN_DIR`). It never overwrites another command, modifies shell startup files, installs models or touches memory. If needed, follow its printed PATH instruction. Keep the checkout in place. Run `noah doctor`, `noah setup`, `noah status` or `noah run` from any directory. Remove only the installed symlink to uninstall; memory and the checkout remain untouched.
+
+For the native plugin, run `noah plugin` to build a manifest-verified package in the current directory. Existing packages are not overwritten. Upload it manually as described below. The CLI cannot install into a Claude account or ChatGPT subscription automatically.
+
 ## Requirements
 
 - The Claude app with plugin support. Persistent memory additionally needs the **Claude desktop app** with a
@@ -13,8 +23,9 @@ Current native release: **v1.5.1** (approved 2026-12-21). Verify it with `docs/r
 
 ```sh
 cd plugin
-shasum -a 256 -c ../docs/release/noah-v1.5.1.sha256     # all 20 files must report OK
-zip -r ../noah-v1.5.1.plugin . -x "*/__pycache__/*"
+shasum -a 256 -c ../docs/release/noah-v1.5.1.sha256     # all 21 files must report OK
+cd ..
+python3 -m runtime.cli plugin
 ```
 
 Upload `noah-v1.5.1.plugin` in the Claude app as a plugin. The plugin name is `noah`, and its agents register as

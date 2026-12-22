@@ -2,7 +2,7 @@
 
 **A memory-first framework for AI-assisted engineering.**
 
-[![Version 1.5.0](https://img.shields.io/badge/version-1.5.1-276749?style=flat)](docs/CHANGELOG.md)
+[![Version 1.5.1](https://img.shields.io/badge/version-1.5.1-276749?style=flat)](docs/CHANGELOG.md)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat&logo=python&logoColor=white)](docs/STANDALONE.md)
 [![Build status](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-555?style=flat)](LICENSE)
@@ -50,14 +50,22 @@ Read [the memory design](docs/MEMORY.md) and [the security model](docs/SECURITY.
 
 ## Try it
 
-Python 3.9+; the core, bridge and test suite use the standard library.
+Requires Git and Python 3.9+. No sudo, package manager, API key or model download is required to install the CLI.
 
 ```bash
-git clone https://github.com/swapdrimo17/Noah.git
-cd Noah
-python3 -m runtime.noah --help
-sh scripts/run_tests.sh
+git clone https://github.com/swapdrimo17/Noah.git && cd Noah && ./install.sh
 ```
+
+Follow the printed PATH instruction if needed, then:
+
+```bash
+noah doctor        # verify release files and prerequisites
+noah setup         # choose manual chat, local Ollama or native Claude
+noah status        # read-only local memory integrity summary
+noah run           # guided standalone assignment
+```
+
+For native Claude, `noah plugin` prepares the verified uploadable plugin; installation in Claude itself is manual. The CLI does not install or download language models. Keep this checkout in place (the installer links to it). See [installation](docs/INSTALL.md) for details or run directly with `python3 -m runtime.noah --help` from the repository root.
 
 Choose the workflow that fits how you work:
 
@@ -94,8 +102,8 @@ The bridge does **not** require a running language model on your laptop, but com
 
 | Check | Observed result |
 | --- | --- |
-| Offline regression suite | 320/320 tests passed in the reconciled candidate |
-| Plugin source integrity | 20/20 native v1.5.0 manifest hashes matched |
+| Offline regression suite | 335/335 tests passed (v1.5.1 + installer) |
+| Plugin source integrity | 21/21 native v1.5.1 manifest hashes matched |
 | Selective context vs full protocol loading | ~64% less reported context in the historical pilot |
 | BM25 + light stemming | 0.951 recall@5 on 40 synthetic records and 24 queries |
 | HKF learning experiment | Both memory and control reached 25/25 hidden tests; no accuracy difference |
@@ -111,7 +119,7 @@ The full experiment notes, limitations and datasets/specifications available for
 
 | Path | What to look at |
 | --- | --- |
-| [plugin/](plugin/) | Native Claude plugin (v1.5.0): agents, protocols, context router, memory engine and guard |
+| [plugin/](plugin/) | Native Claude plugin (v1.5.1): agents, protocols, context router, memory engine and guard |
 | [runtime/](runtime/) | Standalone coordinator, learning, verification, assessment and provider bridge (v1.4.5) |
 | [tests/](tests/) | Regression suites, security-guard checks and retrieval diagnostics |
 | [experiments/](experiments/) | Historical research specifications and recorded results |
@@ -131,7 +139,7 @@ The root-level `agents/`, `memory/` and `skills/` directories are preserved olde
 - [ ] Practical game integration and fresh held-out model assessments.
 - [ ] Optional authenticated shared-memory service.
 
-Current status: **research preview**. Native v1.5.0 is approved for release; installation and live runtime checks (agent permissions, audit entries, memory readback, rollback) are pending; the companion has offline and fixture-based verification. Live model competency, generalization and collective intelligence gains remain research questions. The native shell guard is a tripwire, not a sandbox. Don't commit private memory stores, credentials, or hidden evaluation keys.
+Current status: **research preview**. Native v1.5.1 is released; each installation requires live runtime checks (agent permissions, audit entries, memory readback, rollback); the companion has offline and fixture-based verification. Live model competency, generalization and collective intelligence gains remain research questions. The native shell guard is a tripwire, not a sandbox. Don't commit private memory stores, credentials, or hidden evaluation keys.
 
 ---
 

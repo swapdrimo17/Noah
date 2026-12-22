@@ -22,6 +22,27 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify native plugin release integrity
-        run: cd plugin && sha256sum -c ../docs/release/noah-v1.5.0.sha256
+        run: python3 -m runtime.cli doctor
       - name: Run regression suites and retrieval diagnostics
         run: sh scripts/run_tests.sh
+      - name: Test installation and build Claude plugin
+        run: |
+          NOAH_BIN_DIR="$RUNNER_TEMP/noah-bin" ./install.sh
+          "$RUNNER_TEMP/noah-bin/noah" --version
+          "$RUNNER_TEMP/noah-bin/noah" plugin --out "$RUNNER_TEMP/noah.plugin"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noah-native-plugin
+          path: ${{ runner.temp }}/noah.plugin
+  macos-install:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test Mac installer and CLI
+        run: python3 -B -m unittest discover -s tests -p test_cli.py

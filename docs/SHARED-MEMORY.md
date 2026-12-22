@@ -1,6 +1,6 @@
 # One NOAH, two intelligence providers (v1.4.5 companion)
 
-The canonical memory store remains `~/NOAHMemory` on your Mac. No data migration is required for an intact v1.4.x store. The native Claude plugin stays v1.4.3. The new companion bridge does not require an API key or a local model, and does not call either provider. It exchanges scoped JSON packets with existing chat subscriptions. **This is a supervised handoff, not automatic cloud synchronization.**
+The canonical memory store remains `~/NOAHMemory` on your Mac. No data migration is required for an intact v1.4.x store. The current native Claude plugin is v1.5.1. The new companion bridge does not require an API key or a local model, and does not call either provider. It exchanges scoped JSON packets with existing chat subscriptions. **This is a supervised handoff, not automatic cloud synchronization.**
 
 ## Setup (once)
 
