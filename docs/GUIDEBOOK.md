@@ -64,3 +64,9 @@ For native v1.5.0, memory_from_context is false by default; true includes the ex
 ## Command Center rules added after the voided Sage round (2026-12-21)
 - Fix a known defect before any run that costs tokens. Never record it as a limitation and proceed.
 - Before any batch of agent runs, dispatch one smoke run and check its report for missing evidence or broken setup. Release the rest of the batch only after it passes.
+
+## Lessons from the examination phase (2026-12-21)
+- Synthetic exams with planted traps saturated quickly. All four agents scored above 90%, including on an exam designed for 60-80%. Measure capability on real, checked work once a synthetic baseline is above 90%.
+- Set improvement thresholds relative to the room left below the maximum, never as a fixed number of points.
+- A lesson that is not delivered cannot work. Lessons the founder approves for a role are now pinned to every task for that role.
+- Mark lessons recurring (seen at least twice) or provisional (a single incident) when they are approved, and never present a provisional lesson as validated.

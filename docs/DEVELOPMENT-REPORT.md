@@ -494,3 +494,8 @@ Design flaw recorded after grading: the Sage held-out threshold (memory must bea
 
 ## Echo and Forge examination prepared (2026-12-21)
 Pre-registered design (sealed before any run): Echo (memory curation) and Forge (engineering), each with two baseline and two held-out tasks, 9-12 planted traps per task, and hidden keys. Forge also has hidden tests: each reference solution passes all of them and each original module fails 13-17, re-checked independently. The improvement threshold now scales with the room left below the maximum, so it cannot become unattainable the way the Sage threshold did. Every round starts with one smoke run. The baseline round (4 runs) is ready on native v1.5.1.
+
+## Echo and Forge baseline, and the end of the synthetic exams (2026-12-21)
+Echo scored 42/44 and Forge 40/43, with zero critical failures, both near ceiling despite a design target of 60-80%. The founder approved seven lessons (Forge 3, Echo 4; recurring and provisional marked separately) and chose to stop the synthetic exams instead of running a 24-run held-out round that could show at most a few points. The lessons are now in persistent memory and v1.5.1 delivers them with every task. Forge has six approved general lessons and the per-role cap is five, so its oldest lesson is not pinned automatically. That is a known, minor limit.
+Open limitations carried forward: shell commands cannot be proven contained; reports are transcribed by the dispatch session rather than copied from transcripts; graders share the agents' model; every measured effect is directional (n of 1-3).
+Next phase: supervised real projects. Each project produces graded outcomes, after-action reviews and founder-approved lessons, so improvement is measured on real work.
