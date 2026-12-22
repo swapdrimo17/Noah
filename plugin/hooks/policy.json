@@ -1,5 +1,5 @@
 {
-  "_comment": "NOAH v1.4.0 guard policy. Applies only to tool calls made by NOAH agents (noah:* and the four bare role names) and, during migration, to legacy hokage-organization:* agents and legacy bare names, which are governed by the policy of the role they map to. Unknown roles under either namespace are denied. The main session and unrelated agents are never affected. Changing this file is a founder-approved configuration change.",
+  "_comment": "NOAH v1.5.1 guard policy. Applies only to tool calls made by NOAH agents (noah:* and the four bare role names) and, during migration, to legacy hokage-organization:* agents and legacy bare names, which are governed by the policy of the role they map to. Unknown roles under either namespace are denied. The main session and unrelated agents are never affected. Changing this file is a founder-approved configuration change.",
   "plugin_name": "noah",
   "unknown_org_role": "deny",
   "legacy_plugin_names": [
@@ -72,7 +72,8 @@
     "~/.claude/.credentials.json",
     "/etc/shadow",
     "/tmp/noah/memory",
-    "/mnt/user-data/uploads/NOAHMemory"
+    "/mnt/user-data/uploads/NOAHMemory",
+    "/tmp/noah/audit-key"
   ],
   "write_protected_paths": [
     "~/.ssh",

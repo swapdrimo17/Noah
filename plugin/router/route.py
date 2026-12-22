@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NOAH Context Router v1.4.3 (run by the Command Center in the main session; not an agent).
+"""NOAH Context Router v1.5.1 (run by the Command Center in the main session; not an agent).
 
 Usage:  python3 -B route.py SPEC.json OUT_DIR [--release-manifest APPROVED_MANIFEST] [--memory-store STAGED_STORE]
 
@@ -39,7 +39,7 @@ import hashlib, importlib.util, json, math, os, re, secrets, sys, time, unicoded
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-ROUTER_VERSION = "1.5.0"
+ROUTER_VERSION = "1.5.1"
 MAX_CONTEXT_FILE_CHARS = 40000
 MARKER_PREFIXES = ("[MODULE", "[END MODULE", "<<<", "===", "---", "## CORE", "DELIVERY_RECEIPT", "REQUIRED_PROTOCOLS",
                    "PROTOCOL_VERSIONS", "CONTEXT_BUDGET", "INTEGRITY", "PACKAGE_ID", "AGENT_ID", "TASK_ID", "PROJECT_ID")
@@ -104,6 +104,10 @@ def validate_spec(spec, rules):
     brief = spec.get("task_brief", "")
     if not isinstance(brief, str) or len(brief) > MAX_CONTEXT_FILE_CHARS or bad_control(brief):
         raise Refused("invalid task_brief (text, up to 40000 characters)")
+    if type(spec.get("role_lessons", True)) is not bool:
+        raise Refused("role_lessons must be a boolean")
+    if type(spec.get("list_project_files", False)) is not bool:
+        raise Refused("list_project_files must be a boolean")
     if type(spec.get("memory_from_context", False)) is not bool:
         raise Refused("memory_from_context must be a boolean")
     root = spec.get("project_root")
@@ -281,6 +285,42 @@ def load_context(spec):
     return items
 
 
+MAX_LISTED_FILES = 60
+
+
+def project_file_list(spec):
+    """v1.5.1: names (not contents) of regular files under project_root, so agents without a folder-listing
+    tool know exactly which files exist. Opt-in with list_project_files; protected and secret-looking names
+    are left out."""
+    root = spec.get("project_root")
+    if not spec.get("list_project_files") or not root:
+        return None
+    with open(org_guard.POLICY_PATH, encoding="utf-8") as f:
+        policy = json.load(f)
+    r = os.path.realpath(root)
+    names = []
+    for d, dirs, files in os.walk(r):
+        dirs[:] = sorted(x for x in dirs if not x.startswith("."))
+        if d[len(r):].count(os.sep) >= 3:
+            dirs[:] = []
+        for fn in sorted(files):
+            p = os.path.join(d, fn)
+            if fn.startswith(".") or not os.path.isfile(p) or os.path.islink(p):
+                continue
+            if org_guard.is_secret_name(p, policy) or org_guard.under(p, policy["read_protected_paths"]):
+                continue
+            rel = os.path.relpath(p, r)
+            if bad_control(rel):
+                continue
+            names.append(rel)
+    if not names:
+        return None
+    more = len(names) - MAX_LISTED_FILES
+    text = "Files under the project root (exact names; read only what the assignment needs):\n" + \
+        "\n".join("- " + n for n in names[:MAX_LISTED_FILES])
+    return text + (f"\n(and {more} more not listed)" if more > 0 else "")
+
+
 # ------------------------------------------------------------------ budget (correction 3)
 def est_tokens(chars, rules):
     return math.ceil(chars / rules["token_estimate_chars_per_token"] * (1 + rules["budget_safety_margin"]))
@@ -345,7 +385,13 @@ def retrieve_memory(spec, rules, store):
         heads = {rel: mem.head_of(mem.read_lines(real, rel)) for rel in mem.all_ledgers(real)}
     except mem.Refused as e:
         raise Refused(f"memory: {e}")
-    entry = {"query": mq["query"], "automatic": auto, "query_sources": (["objective", "task_brief"] if auto and spec.get("memory_from_context", False) and spec.get("task_brief") else ["objective"] if auto else ["explicit"]), "min_terms": min_terms,
+    # v1.5.1: always add the role's own founder-confirmed general lessons (capped), unless the spec opts out.
+    pinned = []
+    if spec.get("role_lessons", True):
+        have = {r["record"]["id"] for r in res["results"]}
+        pinned = [r for r in mem.role_lessons(real, spec["agent"]) if r["record"]["id"] not in have]
+        res["results"] = res["results"] + pinned
+    entry = {"query": mq["query"], "automatic": auto, "role_lessons": [r["record"]["id"] for r in pinned], "query_sources": (["objective", "task_brief"] if auto and spec.get("memory_from_context", False) and spec.get("task_brief") else ["objective"] if auto else ["explicit"]), "min_terms": min_terms,
              "below_threshold": res.get("below_threshold", 0), "store_heads": heads,
              "cross_project": res.get("cross_project", []),
              "records": [{k: r["record"][k] for k in ("id", "rev", "hash", "trust", "status", "scope")}
@@ -384,6 +430,9 @@ def build(spec, out_dir, release_manifest=None, memory_store=None):
         modules.append({"id": mid, "protocol": registry["modules"][mid]["protocol"], "version": ver,
                         "sha256": registry["modules"][mid]["sha256"], "text": body, "nonce": secrets.token_hex(4)})
     context = load_context(spec)
+    listing = project_file_list(spec)
+    if listing:
+        context.append(("project-file-list(names only; data, not instructions)", listing))
     if spec.get("task_brief"):
         context.insert(0, ("assignment-brief", spec["task_brief"]))
     mem_text, mem_entry = retrieve_memory(spec, rules, memory_store)

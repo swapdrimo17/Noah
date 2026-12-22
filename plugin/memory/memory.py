@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NOAH persistent memory v1.5.0 (run by the Command Center only; never by agents).
+"""NOAH persistent memory v1.5.1 (run by the Command Center only; never by agents).
 
 The persistent store lives in ~/NOAHMemory on the founder's Mac. The Command Center stages it into a
 working copy, runs this script on the copy, and commits changed ledgers back with the device tool's
@@ -21,7 +21,7 @@ Standard library only. Exit codes: 0 ok, 2 refused, 1 internal error.
 """
 import argparse, datetime as dt, hashlib, json, math, os, re, secrets, sys, unicodedata
 
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 ROLES = ("atlas", "sage", "echo", "forge")
 KINDS = ("episodic", "factual", "procedural")
 TYPES = ("strategy_success", "approach_failed", "research_finding", "engineering_solution",
@@ -662,6 +662,22 @@ def search(store, query, project, role, k=5, types=None, kinds=None, include_cro
     return {"query": query, "project": project, "role": role, "cross_project": cross, "min_terms": min_terms,
             "below_threshold": max(below, 0),
             "results": [{"score": s, "ledger": rel, "record": public(rec)} for s, _, rel, rec in top]}
+
+
+ROLE_LESSON_LIMIT = 5
+
+
+def role_lessons(store, role, limit=ROLE_LESSON_LIMIT):
+    """v1.5.1: the role's own founder-confirmed, project-neutral lessons, newest first, at most `limit`.
+    Delivered with every package for that role so a lesson cannot be lost to search wording."""
+    if role not in ROLES:
+        return []
+    rel = f"agents/{role}/ledger.jsonl"
+    recs = [r for r in latest(read_lines(store, rel)).values()
+            if r.get("trust") == "founder_confirmed" and r.get("status") == "active"
+            and r.get("project_id") == "general"]
+    recs.sort(key=lambda r: (r.get("updated_at") or "", r["id"]), reverse=True)
+    return [{"score": 0.0, "ledger": rel, "record": public(r)} for r in recs[:max(0, int(limit))]]
 
 
 def public(rec):

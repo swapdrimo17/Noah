@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""NOAH v1.4.0 guard (PreToolUse hook). Logic unchanged since v1.2.1 except role naming.
+"""NOAH v1.5.1 guard (PreToolUse hook). Decision logic unchanged since v1.2.1 except role naming;
+v1.5.1 adds privacy-preserving path fingerprints to the audit log (decisions are not affected).
 
 Scope: acts ONLY on tool calls made by NOAH agents
 (agent_type "noah:<role>" or one of the four bare role names: atlas, sage, echo, forge).
@@ -30,8 +31,11 @@ blocked, even on error.
 
 Standard library only. Reads JSON on stdin; writes a JSON decision on stdout.
 """
+import hashlib
+import hmac
 import json
 import os
+import secrets
 import re
 import sys
 import time
@@ -136,6 +140,56 @@ def audit(policy, record):
         pass  # auditing must never change the decision
 
 
+AUDIT_KEY_PATH = "/tmp/noah/audit-key"
+
+
+def audit_key():
+    """Local random key for path fingerprints; created once with mode 0600. Never logged."""
+    try:
+        with open(AUDIT_KEY_PATH, "rb") as f:
+            k = f.read()
+        if len(k) >= 32:
+            return k
+    except FileNotFoundError:
+        pass
+    os.makedirs(os.path.dirname(AUDIT_KEY_PATH), exist_ok=True)
+    k = secrets.token_bytes(32)
+    fd = os.open(AUDIT_KEY_PATH, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "wb") as f:
+        f.write(k)
+    return k
+
+
+def fingerprint(key, text):
+    return hmac.new(key, text.encode("utf-8", "surrogatepass"), hashlib.sha256).hexdigest()[:16]
+
+
+def target_fields(data):
+    """v1.5.1 audit fields that let the Command Center prove containment without exposing names:
+    for file tools, an HMAC of every directory prefix of the target (depth <= 8). Whoever holds the local
+    key can check 'was every read inside folder X?' by fingerprinting X; the log alone reveals no path.
+    Bash commands and URLs get one fingerprint each. Any failure yields no fields, never a different decision."""
+    try:
+        tool = data.get("tool_name", "")
+        tin = data.get("tool_input") or {}
+        key = audit_key()
+        if tool in ("Read", "Write", "Edit", "NotebookEdit"):
+            raw = tin.get("file_path") or tin.get("notebook_path") or ""
+            if not raw:
+                return {"target_kind": "file"}
+            parts = norm(raw).split("/")
+            prefixes = ["/".join(parts[:i]) or "/" for i in range(2, min(len(parts), 9) + 1)]
+            return {"target_kind": "file", "path_prefix_fp": [fingerprint(key, p) for p in prefixes],
+                    "path_fp": fingerprint(key, norm(raw))}
+        if tool == "Bash":
+            return {"target_kind": "command", "command_fp": fingerprint(key, tin.get("command", ""))}
+        if tool in ("WebFetch", "WebSearch"):
+            return {"target_kind": "web", "target_fp": fingerprint(key, str(tin.get("url") or tin.get("query") or ""))}
+        return {"target_kind": "other"}
+    except Exception:
+        return {}
+
+
 def decide(data, policy, role):
     tool = data.get("tool_name", "")
     tin = data.get("tool_input") or {}
@@ -213,7 +267,7 @@ def main():
         decision, reason = deny(f"internal guard error, failing closed ({type(e).__name__})")
     audit(policy, {
         "ts": time.time(), "agent_type": data.get("agent_type"), "agent_id": data.get("agent_id"),
-        "tool": data.get("tool_name"), "decision": decision, "reason": reason,
+        "tool": data.get("tool_name"), "decision": decision, "reason": reason, **target_fields(data),
     })
     return 0
 

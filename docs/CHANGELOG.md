@@ -1,3 +1,9 @@
+## Native v1.5.1 — fixes from the Sage examination (2026-12-21)
+- Role lessons always delivered: every package for a role carries that role's founder-confirmed, project-neutral lessons (newest first, up to 5), whatever the search finds. In the Sage exam, search had delivered the main lesson to 1 of 3 tasks; with this change it reaches all of them. Opt out per spec with "role_lessons": false.
+- Exact file list: "list_project_files": true adds the names (not contents) of files under project_root inside the untrusted context, without secret-looking or protected names. In the exam, agents without it wasted 23-28 reads guessing names and 6 of 12 runs missed evidence.
+- Private containment audit: the guard's audit log adds keyed HMAC fingerprints of every directory prefix of a file target (plus one fingerprint per command or URL). hooks/audit_check.py answers "did this agent's file calls stay inside folder X?" with counts only. The log reveals no path, and the key (/tmp/noah/audit-key, mode 0600) is read-protected for agents. Shell commands remain uncheckable this way, and decisions are unchanged.
+- Version labels on the hook, guard, policy and router help updated. 330 offline tests pass (10 new). Manifest docs/release/noah-v1.5.1.sha256.
+
 ## Native v1.5.0 — reconciled release (2026-12-21)
 
 - The single native build reconciling Claude's and ChatGPT's v1.4.3 work, released from candidate v1.4.3-rc.1 with only version labels, the registry and the manifest changed. Numbered 1.5.0 because v1.4.3 had two divergent builds and v1.4.4–v1.4.5 belong to the companion.

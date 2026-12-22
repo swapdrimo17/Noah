@@ -1,5 +1,5 @@
 {
-  "description": "NOAH v1.2 guard: per-role tool, path and command checks for the four NOAH agents only. Main session and other agents are not affected.",
+  "description": "NOAH v1.5.1 guard: per-role tool, path and command checks for the four NOAH agents only. Main session and other agents are not affected.",
   "hooks": {
     "PreToolUse": [
       {

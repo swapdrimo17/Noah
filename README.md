@@ -2,7 +2,7 @@
 
 **A memory-first framework for AI-assisted engineering.**
 
-[![Version 1.5.0](https://img.shields.io/badge/version-1.5.0-276749?style=flat)](docs/CHANGELOG.md)
+[![Version 1.5.0](https://img.shields.io/badge/version-1.5.1-276749?style=flat)](docs/CHANGELOG.md)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat&logo=python&logoColor=white)](docs/STANDALONE.md)
 [![Build status](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-555?style=flat)](LICENSE)

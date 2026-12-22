@@ -4,9 +4,10 @@ description: "Activates a specialized multi-agent organization for research, eng
 ---
 
 # NOAH — MULTI-AGENT INTELLIGENCE FRAMEWORK
-# Master Organizational Skill v1.5.0
+# Master Organizational Skill v1.5.1
 
 Change log:
+- v1.5.1: every package for a role now carries that role's founder-confirmed general lessons (up to 5), whatever the search finds; set "list_project_files": true to give agents the exact file names under project_root; the guard's audit log adds keyed path fingerprints so the Command Center can check folder containment with hooks/audit_check.py without the log revealing any path.
 - v1.5.0 (released from candidate v1.4.3-rc.1): automatic retrieval uses the objective by default; memory_from_context: true explicitly opts into brief terms. Explicit memory_query overrides both. Direct Command Center steps retain write scope, acceptance evidence and stop conditions. Contradiction retrieval cannot bypass eligibility.
 - v1.4.2: retrieval relevance threshold (automatic
   retrieval needs two topical words in common and
