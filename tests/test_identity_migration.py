@@ -5,7 +5,7 @@ OLD_SRC = v1.3.1 (Hokage names), NEW_SRC = NOAH v1.4.0. Standard library only.
 import json, os, re, subprocess, sys, tempfile, shutil, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OLD = os.path.abspath(os.environ.get("OLD_SRC", os.path.join(HERE, "fixtures", "hokage-organization-v1.3.1")))
+OLD = os.path.abspath(os.environ.get("OLD_SRC", os.path.join(HERE, "fixtures", "first-release-v1.3.1")))
 NEW = os.path.abspath(os.environ.get("NEW_SRC", os.path.join(HERE, "..", "plugin")))
 MAP = {"hokage": "atlas", "advisor": "sage", "secretary": "echo", "worker": "forge"}
 PATHMAP = [("/tmp/hokage-org/secretary", "/tmp/noah/echo"), ("/tmp/hokage-org", "/tmp/noah")]
