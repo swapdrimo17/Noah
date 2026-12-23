@@ -122,7 +122,7 @@ Details, including every limitation: [benchmarks](docs/BENCHMARKS.md), [experime
 | [tests/](tests/) | Regression suites, security-guard checks and retrieval diagnostics |
 | [experiments/](experiments/) | Experiment specifications and recorded results |
 | [docs/](docs/) | Architecture, memory, security and install guides; [lab notes](docs/lab-notes/) hold the full development record |
-| [archive/](archive/) | Earlier releases and snapshots, kept for reference |
+| Branch [`archive/v1.3`](https://github.com/swapdrimo17/Noah/tree/archive/v1.3/archive) | Earlier releases and snapshots, kept for reference |
 
 ## Development roadmap
 
