@@ -1,4 +1,4 @@
-# Start here — NOAH v1.4.5 unified memory companion
+# Start here — NOAH (native Claude plugin v1.5.1, standalone companion v1.4.5)
 
 For GPT + Claude using one canonical memory store, follow [docs/SHARED-MEMORY.md](docs/SHARED-MEMORY.md). The native Claude plugin is v1.5.1 (see docs/INSTALL.md).
 
