@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NOAH Context Router v1.5.1 (run by the Command Center in the main session; not an agent).
+"""NOAH Context Router v1.5.2 (run by the Command Center in the main session; not an agent).
 
 Usage:  python3 -B route.py SPEC.json OUT_DIR [--release-manifest APPROVED_MANIFEST] [--memory-store STAGED_STORE]
 
@@ -39,7 +39,7 @@ import hashlib, importlib.util, json, math, os, re, secrets, sys, time, unicoded
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-ROUTER_VERSION = "1.5.1"
+ROUTER_VERSION = "1.5.2"
 MAX_CONTEXT_FILE_CHARS = 40000
 MARKER_PREFIXES = ("[MODULE", "[END MODULE", "<<<", "===", "---", "## CORE", "DELIVERY_RECEIPT", "REQUIRED_PROTOCOLS",
                    "PROTOCOL_VERSIONS", "CONTEXT_BUDGET", "INTEGRITY", "PACKAGE_ID", "AGENT_ID", "TASK_ID", "PROJECT_ID")

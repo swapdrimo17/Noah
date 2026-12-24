@@ -2,7 +2,7 @@
 
 **A memory-first framework for AI-assisted engineering.**
 
-[![Version 1.5.1](https://img.shields.io/badge/version-1.5.1-276749?style=flat)](docs/CHANGELOG.md)
+[![Version 1.5.2](https://img.shields.io/badge/version-1.5.2-276749?style=flat)](docs/CHANGELOG.md)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat&logo=python&logoColor=white)](docs/STANDALONE.md)
 [![Core verification](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/swapdrimo17/Noah/actions/workflows/verify.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-555?style=flat)](LICENSE)
@@ -117,7 +117,7 @@ Details, including every limitation: [benchmarks](docs/BENCHMARKS.md), [experime
 
 | Path | What to look at |
 | --- | --- |
-| [plugin/](plugin/) | Native Claude plugin (v1.5.1): agents, protocols, context router, memory engine and guard |
+| [plugin/](plugin/) | Native Claude plugin (v1.5.2): agents, protocols, context router, memory engine and guard |
 | [runtime/](runtime/) | Standalone coordinator, learning, verification and the provider bridge |
 | [tests/](tests/) | Regression suites, security-guard checks and retrieval diagnostics |
 | [experiments/](experiments/) | Experiment specifications and recorded results |
@@ -134,7 +134,7 @@ Details, including every limitation: [benchmarks](docs/BENCHMARKS.md), [experime
 - [ ] Practical game integration and fresh held-out model assessments.
 - [ ] Optional authenticated shared-memory service.
 
-Current status: **research preview**. Native v1.5.1 is released; each installation requires live runtime checks (agent permissions, audit entries, memory readback, rollback); the companion has offline and fixture-based verification. Live model competency, generalization and collective intelligence gains remain research questions. The native shell guard is a tripwire, not a sandbox. Don't commit private memory stores, credentials, or hidden evaluation keys.
+Current status: **research preview**. Native v1.5.2 is released; each installation requires live runtime checks (agent permissions, audit entries, memory readback, rollback); the companion has offline and fixture-based verification. Live model competency, generalization and collective intelligence gains remain research questions. The native shell guard is a tripwire, not a sandbox. Don't commit private memory stores, credentials, or hidden evaluation keys.
 
 ---
 

@@ -3,6 +3,11 @@
 - User-local installer, guided setup and assignment, read-only memory status, manifest-driven doctor and native plugin packaging. No changes to agent protocols, model behavior or memory format.
 - Five new CLI regression tests; all 335 tests and both retrieval diagnostics passed on the Linux development host. CI verifies the version-selected manifest and publishes a downloadable plugin build artifact.
 
+## Native v1.5.2 — automatic close-out (2026-12-23)
+- Every NOAH assignment now ends with an automatic close-out. When the memory store is connected, the Command Center proposes lessons for founder approval in the same reply, or says there are none. When it is not connected, it says plainly that nothing was saved and lists the lessons that would have been proposed. Lessons are still never saved without approval.
+- Lessons are filed using a map at the root of the memory store, which lists the project IDs and which folder each kind of lesson belongs in.
+- Found while checking memory: two real NOAH sessions ran correctly but ended without a review, so nothing was learned from them. Skill text only; code and guard are unchanged. 335/335 tests. Manifest docs/release/noah-v1.5.2.sha256.
+
 ## Native v1.5.1 — fixes from the Sage examination (2026-12-21)
 - Role lessons always delivered: every package for a role carries that role's founder-confirmed, project-neutral lessons (newest first, up to 5), whatever the search finds. In the Sage exam, search had delivered the main lesson to 1 of 3 tasks; with this change it reaches all of them. Opt out per spec with "role_lessons": false.
 - Exact file list: "list_project_files": true adds the names (not contents) of files under project_root inside the untrusted context, without secret-looking or protected names. In the exam, agents without it wasted 23-28 reads guessing names and 6 of 12 runs missed evidence.

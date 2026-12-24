@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NOAH persistent memory v1.5.1 (run by the Command Center only; never by agents).
+"""NOAH persistent memory v1.5.2 (run by the Command Center only; never by agents).
 
 The persistent store lives in ~/NOAHMemory on the founder's Mac. The Command Center stages it into a
 working copy, runs this script on the copy, and commits changed ledgers back with the device tool's
@@ -21,7 +21,7 @@ Standard library only. Exit codes: 0 ok, 2 refused, 1 internal error.
 """
 import argparse, datetime as dt, hashlib, json, math, os, re, secrets, sys, unicodedata
 
-VERSION = "1.5.1"
+VERSION = "1.5.2"
 ROLES = ("atlas", "sage", "echo", "forge")
 KINDS = ("episodic", "factual", "procedural")
 TYPES = ("strategy_success", "approach_failed", "research_finding", "engineering_solution",

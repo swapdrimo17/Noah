@@ -1,4 +1,4 @@
-# NOAH — Multi-Agent Intelligence Framework (plugin `noah`, v1.5.1)
+# NOAH — Multi-Agent Intelligence Framework (plugin `noah`, v1.5.2)
 
 Founder: Swapnanil Das. Formerly the Hokage Organization (plugin `hokage-organization`, v1.0–v1.3.x).
 

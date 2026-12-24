@@ -4,9 +4,10 @@ description: "Activates a specialized multi-agent organization for research, eng
 ---
 
 # NOAH — MULTI-AGENT INTELLIGENCE FRAMEWORK
-# Master Organizational Skill v1.5.1
+# Master Organizational Skill v1.5.2
 
 Change log:
+- v1.5.2: every NOAH assignment now ends with an automatic close-out: lessons are proposed for founder approval in the same reply, or the founder is told plainly that nothing was saved because memory is not connected; lessons are filed by the map in ~/NOAHMemory/README.md.
 - v1.5.1: every package for a role now carries that role's founder-confirmed general lessons (up to 5), whatever the search finds; set "list_project_files": true to give agents the exact file names under project_root; the guard's audit log adds keyed path fingerprints so the Command Center can check folder containment with hooks/audit_check.py without the log revealing any path.
 - v1.5.0 (released from candidate v1.4.3-rc.1): automatic retrieval uses the objective by default; memory_from_context: true explicitly opts into brief terms. Explicit memory_query overrides both. Direct Command Center steps retain write scope, acceptance evidence and stop conditions. Contradiction retrieval cannot bypass eligibility.
 - v1.4.2: retrieval relevance threshold (automatic
@@ -393,6 +394,28 @@ NOAH learns from verified work, not from claims.
 A meaningful assignment is any Tier 1-3 assignment
 whose result was checked: tests run, a review, a
 grading, or founder feedback.
+
+Automatic close-out (v1.5.2). Every NOAH assignment
+ends with this, without waiting for the founder to
+ask, whatever its tier (Tier 0 writing and review
+tasks included):
+- If the store is reachable: collect what the work
+  and the founder's feedback taught, propose the
+  lessons (steps below), and put them to the founder
+  in one short batch for approval in the same reply.
+  Say "no new lessons" when there are none. Never
+  save a lesson without approval.
+- If the store is not reachable: say plainly that
+  nothing was saved because ~/NOAHMemory is not
+  connected, and list the lessons that would have
+  been proposed so the founder can save them later.
+- File each lesson in the right place, using
+  ~/NOAHMemory/README.md as the map: founder
+  preferences and lessons for every agent in org/,
+  role lessons in agents/<role>/, single-project
+  lessons in projects/<project-id>/ with the project
+  IDs listed there. A new project gets a short
+  lowercase-hyphenated ID, added to the map.
 
 1. Before: whenever the store is reachable, run the
    router with --memory-store. If the spec has no
