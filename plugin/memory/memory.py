@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NOAH persistent memory v1.5.2 (run by the Command Center only; never by agents).
+"""NOAH persistent memory v1.5.3 (run by the Command Center only; never by agents).
 
 The persistent store lives in ~/NOAHMemory on the founder's Mac. The Command Center stages it into a
 working copy, runs this script on the copy, and commits changed ledgers back with the device tool's
@@ -21,7 +21,7 @@ Standard library only. Exit codes: 0 ok, 2 refused, 1 internal error.
 """
 import argparse, datetime as dt, hashlib, json, math, os, re, secrets, sys, unicodedata
 
-VERSION = "1.5.2"
+VERSION = "1.5.3"
 ROLES = ("atlas", "sage", "echo", "forge")
 KINDS = ("episodic", "factual", "procedural")
 TYPES = ("strategy_success", "approach_failed", "research_finding", "engineering_solution",
@@ -703,6 +703,125 @@ def render(results):
     return "\n\n".join(out)
 
 
+# ------------------------------------------------------------------ library view (v1.5.3)
+# Shelves group lessons by the kind of work they help with. The ledgers stay the single source of
+# truth; the library is a generated, read-only view, rebuilt after every save. A record's shelf comes
+# from its category when it has one, otherwise from its type, so new lessons file themselves.
+SHELVES = [
+    ("planning-and-scoping", "Planning, sizing and reading the brief",
+     {"planning-estimate", "spec-misread", "coordination", "scope-violation"}, set()),
+    ("building", "Building things right: assumptions, edge cases and error handling",
+     {"wrong-assumption", "edge-case-missed", "boundary-off-by-one", "escaping-encoding", "error-handling"},
+     {"engineering_solution"}),
+    ("testing-and-verification", "Testing, measuring and checking results before claiming them",
+     {"test-gap", "verification-skipped"}, set()),
+    ("research-and-review", "Research findings and how to review work", set(), {"research_finding"}),
+    ("reporting-and-writing", "Reports, citations and written answers", {"reporting-error"}, set()),
+    ("tools-and-safety", "Tools, browsers and security", {"tool-misuse", "security-slip"}, set()),
+    ("what-worked", "Approaches that worked and are worth repeating", set(), {"strategy_success"}),
+    ("founder-preferences", "What the founder wants, in the founder's own terms", set(), {"founder_feedback"}),
+    ("results-and-experiments", "Exam and experiment results, including negative ones",
+     {"other"}, {"exam_result", "approach_failed"}),
+    ("identity", "Who NOAH is and what the agents are called", set(), {"identity"}),
+    ("curation", "Curating lessons: scope, confidence, evidence and output checks", set(), set()),
+]
+# A shelf can mean different work for different agents: Sage researches, Atlas plans, Echo curates.
+ROLE_SHELF = {"sage": {"building": "research-and-review"},
+              "atlas": {"building": "planning-and-scoping"},
+              "echo": {"building": "curation", "planning-and-scoping": "curation",
+                       "reporting-and-writing": "curation", "testing-and-verification": "curation"}}
+SHELF_IDS = [x[0] for x in SHELVES]
+
+
+# For lessons without a mistake category, tags point to the kind of work (first match wins).
+TAG_HINTS = [({"review", "reviewing"}, "research-and-review"),
+             ({"test", "tests", "testing", "benchmark", "measurement", "harness", "coverage", "baseline"}, "testing-and-verification"),
+             ({"planning", "coordination", "parallel", "merging", "decomposition"}, "planning-and-scoping"),
+             ({"writing", "report", "citation"}, "reporting-and-writing"),
+             ({"browser", "tooling", "security", "prompt-injection"}, "tools-and-safety")]
+HINTED_TYPES = ("strategy_success", "engineering_solution")
+
+
+def shelf_of(rec):
+    cat, typ = rec.get("category"), rec.get("type")
+    if typ in HINTED_TYPES and not cat:
+        tags = {t.lower() for t in rec.get("tags") or []}
+        for words, sid in TAG_HINTS:
+            if tags & words:
+                return sid
+    for sid, _, cats, types in SHELVES:
+        if cat and cat in cats:
+            return sid
+    for sid, _, cats, types in SHELVES:
+        if typ in types:
+            return sid
+    return "results-and-experiments" if typ == "mistake" else "what-worked"
+
+
+def _lesson_md(rec, rel):
+    tags = ", ".join(rec.get("tags") or [])
+    lines = [f"### {rec['title']}", "", rec["content"], "",
+             f"- Confidence: {rec.get('confidence', '?')} ({rec.get('trust', '?')})"
+             + (f"; {rec['confidence_reason']}" if rec.get("confidence_reason") else ""),
+             f"- Tags: {tags}" if tags else "",
+             f"- Saved: {(rec.get('updated_at') or rec.get('created_at') or '')[:10]} · `{rec['id']}` · source `{rel}`", ""]
+    return "\n".join(l for i, l in enumerate(lines) if not (i == 5 and l == ""))
+
+
+def cmd_library(store, out):
+    """Write the library view: library/agents/<role>/<shelf>/lessons.md, library/shared/<shelf>/lessons.md
+    and library/projects/<id>/<shelf>/lessons.md, plus an INDEX.md per section and a README. Every shelf
+    file is rewritten each time (empty shelves say so), so the view never needs deleting to stay current."""
+    out = os.path.realpath(out)
+    sections = [("agents/" + r, f"agents/{r}/ledger.jsonl", f"{r.capitalize()}'s own lessons") for r in ROLES]
+    sections.append(("shared", "org/ledger.jsonl", "Lessons and preferences for every agent and project"))
+    for pid in sorted(n for n in (os.listdir(os.path.join(store, "projects")) if os.path.isdir(os.path.join(store, "projects")) else [])
+                      if PROJECT_RE.fullmatch(n) and os.path.exists(os.path.join(store, "projects", n, "ledger.jsonl"))):
+        sections.append(("projects/" + pid, f"projects/{pid}/ledger.jsonl", f"Lessons for the {pid} project only"))
+    written, summary = [], {}
+    for sec, rel, blurb in sections:
+        recs = [r for r in latest(read_lines(store, rel)).values() if r.get("status") == "active"] \
+            if os.path.exists(os.path.join(store, rel)) else []
+        role = sec.split("/", 1)[1] if sec.startswith("agents/") else None
+        by = {sid: [] for sid in SHELF_IDS}
+        for r in recs:
+            sid = shelf_of(r)
+            by[ROLE_SHELF.get(role, {}).get(sid, sid)].append(r)
+        for sid in by:
+            by[sid].sort(key=lambda r: (r.get("updated_at") or r.get("created_at") or "", r["id"]), reverse=True)
+        idx = [f"# {sec}", "", blurb + ". Generated from `" + rel + "`; do not edit by hand.", "",
+               "| Shelf | Lessons | Newest |", "| --- | --- | --- |"]
+        for sid, title, _, _ in SHELVES:
+            lst = by[sid]
+            body = [f"# {sec} / {sid}", "", title + ".", "",
+                    f"{len(lst)} active lesson(s), newest first. Generated from `{rel}`; do not edit by hand.", ""]
+            body += [_lesson_md(r, rel) for r in lst] or ["No lessons on this shelf yet.", ""]
+            path = os.path.join(out, sec, sid, "lessons.md")
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("\n".join(body).rstrip() + "\n")
+            written.append(os.path.relpath(path, out))
+            idx.append(f"| [{sid}]({sid}/lessons.md) | {len(lst)} | {lst[0]['title'] if lst else ''} |")
+        path = os.path.join(out, sec, "INDEX.md")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("\n".join(idx) + "\n")
+        written.append(os.path.relpath(path, out))
+        summary[sec] = {sid: len(by[sid]) for sid in SHELF_IDS if by[sid]}
+    readme = ["# NOAH memory library", "",
+              "A read-only, organized view of every active lesson, rebuilt from the ledgers after each save.",
+              "The ledgers remain the source of truth: search, integrity checks and delivery to agents use them.", "",
+              "Where to look:", "- `agents/<role>/`: one folder per agent (atlas, sage, echo, forge)",
+              "- `shared/`: lessons and founder preferences for every agent", "- `projects/<id>/`: lessons for one project only", "",
+              "Inside each, one folder per shelf:", ""]
+    readme += [f"- `{sid}/`: {title}" for sid, title, _, _ in SHELVES]
+    readme += ["", "Each folder has an `INDEX.md` with the count and newest lesson per shelf.",
+               "A lesson's shelf comes from its mistake category, or from its type when it has none, so new lessons file themselves."]
+    with open(os.path.join(out, "README.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(readme) + "\n")
+    written.append("README.md")
+    return {"ok": True, "out": out, "files": len(written), "summary": summary}
+
+
 def cmd_categories(store, role):
     """Mistake categories with active trusted lessons for a role (own agent memory + org), with counts."""
     out = {}
@@ -733,6 +852,7 @@ def main(argv=None):
     s = sub.add_parser("checkpoint"); s.add_argument("--label", required=True)
     sub.add_parser("verify")
     s = sub.add_parser("categories"); s.add_argument("--role", required=True)
+    s = sub.add_parser("library"); s.add_argument("--out", required=True)
     sub.add_parser("heads")
     s = sub.add_parser("history"); s.add_argument("id")
     s = sub.add_parser("search"); s.add_argument("query"); s.add_argument("--project", required=True); s.add_argument("--role", required=True)
@@ -756,6 +876,7 @@ def main(argv=None):
         elif a.cmd == "checkpoint": res = cmd_checkpoint(st, a.label)
         elif a.cmd == "verify": res = cmd_verify(st)
         elif a.cmd == "categories": res = cmd_categories(st, a.role)
+        elif a.cmd == "library": res = cmd_library(st, a.out)
         elif a.cmd == "heads": res = {rel: head_of(read_lines(st, rel)) for rel in all_ledgers(st)}
         elif a.cmd == "history": res = cmd_history(st, a.id)
         elif a.cmd == "search":

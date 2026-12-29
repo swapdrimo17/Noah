@@ -4,9 +4,10 @@ description: "Activates a specialized multi-agent organization for research, eng
 ---
 
 # NOAH — MULTI-AGENT INTELLIGENCE FRAMEWORK
-# Master Organizational Skill v1.5.2
+# Master Organizational Skill v1.5.3
 
 Change log:
+- v1.5.3: `memory.py library` builds an organized, read-only view of memory: one folder per agent, plus shared and per-project folders, each with shelves by kind of work (planning, building, testing, research and review, reporting, tools and safety, what worked, founder preferences, results, curation). Rebuilt after every save.
 - v1.5.2: every NOAH assignment now ends with an automatic close-out: lessons are proposed for founder approval in the same reply, or the founder is told plainly that nothing was saved because memory is not connected; lessons are filed by the map in ~/NOAHMemory/README.md.
 - v1.5.1: every package for a role now carries that role's founder-confirmed general lessons (up to 5), whatever the search finds; set "list_project_files": true to give agents the exact file names under project_root; the guard's audit log adds keyed path fingerprints so the Command Center can check folder containment with hooks/audit_check.py without the log revealing any path.
 - v1.5.0 (released from candidate v1.4.3-rc.1): automatic retrieval uses the objective by default; memory_from_context: true explicitly opts into brief terms. Explicit memory_query overrides both. Direct Command Center steps retain write scope, acceptance evidence and stop conditions. Contradiction retrieval cannot bypass eligibility.
@@ -376,7 +377,12 @@ Write (after an assignment):
    need the founder's quoted confirmation. Org and
    project-neutral ("general") agent records need the
    founder's approval.
-6. Run `memory.py verify` and `checkpoint`. Commit
+6. Run `memory.py verify` and `checkpoint`, then
+   rebuild the library view with `memory.py library
+   --out <working copy>/library` (it files every
+   active lesson under library/agents/<role>/<shelf>/,
+   library/shared/ and library/projects/<id>/; the
+   ledgers stay the source of truth). Commit
    only the changed files back with
    device_commit_files, always with expectedMtimeMs
    from the staging step. If the commit is refused,

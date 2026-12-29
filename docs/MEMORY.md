@@ -65,3 +65,6 @@ Supply `task_brief` (explicit assignment content) to the native router in additi
 The standalone `learn` command binds operator-supplied observations to hashes of the saved reports, obtains an after-action review from the responsible specialist, asks Echo to curate, and saves project-owned agent lessons as curated, not verified causal facts. Generalized proposals require explicit approval before retrieval. A stable operator-assigned mistake key tracks exact repeated categories separately from broad category recurrence. No model can set its own permissions.
 
 Use a separate local store for the standalone runner until its synchronization with the desktop workflow is deliberately reviewed. Its local lock is not a distributed lock; do not let Claude and the local runner write the same ledger concurrently.
+
+## Library view (v1.5.3)
+`memory.py library --out <store>/library` writes an organized, read-only view of every active lesson: one folder per agent, a `shared/` folder for org lessons and founder preferences, and one folder per project. Each holds the same shelves by kind of work, so a lesson is always in a predictable place. The ledgers remain the source of truth; the library is rebuilt from them after each save and should never be edited by hand.

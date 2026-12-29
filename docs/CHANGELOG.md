@@ -3,6 +3,11 @@
 - User-local installer, guided setup and assignment, read-only memory status, manifest-driven doctor and native plugin packaging. No changes to agent protocols, model behavior or memory format.
 - Five new CLI regression tests; all 335 tests and both retrieval diagnostics passed on the Linux development host. CI verifies the version-selected manifest and publishes a downloadable plugin build artifact.
 
+## Native v1.5.3 — memory library (2026-12-29)
+- New `memory.py library` command builds an organized, read-only view of memory: `library/agents/<role>/`, `library/shared/` and `library/projects/<id>/`, each with the same shelves by kind of work (planning and scoping, building, testing and verification, research and review, reporting and writing, tools and safety, what worked, founder preferences, results and experiments, identity, curation). Each shelf holds a `lessons.md`, newest first, and each section has an `INDEX.md`.
+- A lesson's shelf comes from its mistake category, or from its type and tags, and adjusts per agent: Sage's assumption lessons go to research and review, Atlas's to planning, Echo's to curation. New lessons file themselves.
+- The ledgers stay the single source of truth for search, delivery and integrity checks; the library never edits them. The Command Center rebuilds it after every save. 339/339 tests (4 new). Manifest docs/release/noah-v1.5.3.sha256.
+
 ## Native v1.5.2 — automatic close-out (2026-12-23)
 - Every NOAH assignment now ends with an automatic close-out. When the memory store is connected, the Command Center proposes lessons for founder approval in the same reply, or says there are none. When it is not connected, it says plainly that nothing was saved and lists the lessons that would have been proposed. Lessons are still never saved without approval.
 - Lessons are filed using a map at the root of the memory store, which lists the project IDs and which folder each kind of lesson belongs in.
