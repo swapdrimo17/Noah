@@ -188,3 +188,15 @@ Forge passed every hidden test (22/22 and 19/19), kept every visible test (it on
 | Echo | 42/44 (95.5%) | not run (near ceiling) |
 | Forge | 40/43 (93.0%) | not run (near ceiling) |
 On synthetic exams with planted traps, all four agents now score above 90% with zero critical failures. These exams no longer separate good from better. Further measurement moves to supervised real projects, where outcomes are checked against reality.
+
+## Daily measurements
+
+Each row is measured before and after one change, on the same machine and synthetic inputs.
+
+| Date | Item | Measure | Before | After |
+|---|---|---|---|---|
+| 2026-12-30 | Cached BM25 index (v1.5.4) | Repeat search, 100 / 1,000 / 10,000 records (ms) | 2.6 / 27.4 / 290.5 | 0.5 / 4.1 / 52.5 |
+| 2026-12-30 | Cached BM25 index (v1.5.4) | First search in a process, 100 / 1,000 / 10,000 records (ms) | 2.7 / 26.6 / 272.1 | 2.4 / 21.3 / 220.7 |
+
+Source: `python3 -B tests/bench_search.py`, Linux x86-64 cloud container, Python 3.13, median of 3 runs. Ledger sizes 63 KB,
+0.63 MB and 6.3 MB. Ranked results were identical before and after.

@@ -3,6 +3,13 @@
 - User-local installer, guided setup and assignment, read-only memory status, manifest-driven doctor and native plugin packaging. No changes to agent protocols, model behavior or memory format.
 - Five new CLI regression tests; all 335 tests and both retrieval diagnostics passed on the Linux development host. CI verifies the version-selected manifest and publishes a downloadable plugin build artifact.
 
+## Native v1.5.4 — cached search index (2026-12-30)
+- Memory search keeps each ledger's parsed, chain-checked and tokenized index in memory, keyed by the SHA-256 of the file's exact bytes. Any change to a ledger, even one that keeps its size and modification time, forces a full re-parse and chain check. The ledgers stay the only source of truth and nothing is written to the store. `stem()` is memoized.
+- Measured on synthetic stores (`tests/bench_search.py`, same Linux host, median of 3 runs): repeat searches 2.6 → 0.5 ms (100 records), 27.4 → 4.1 ms (1,000), 290.5 → 52.5 ms (10,000); first search in a process 2.7 → 2.4, 26.6 → 21.3, 272.1 → 220.7 ms. Ranked results are identical to v1.5.3 on 63 query, size and threshold combinations.
+- The one-shot `memory.py search` command runs one search per process, so it gets only the first-search gain (about 19%). The router and long-running callers get the repeat-search gain.
+- Sage's review found two issues, both fixed before release: results now deep-copy nested fields so callers cannot change cached records, and a ledger whose chain is broken is never indexed (search refuses it instead of crashing; role lessons from it are withheld).
+- 349/349 tests (10 new). Manifest docs/release/noah-v1.5.4.sha256.
+
 ## Native v1.5.3 — memory library (2026-12-29)
 - New `memory.py library` command builds an organized, read-only view of memory: `library/agents/<role>/`, `library/shared/` and `library/projects/<id>/`, each with the same shelves by kind of work (planning and scoping, building, testing and verification, research and review, reporting and writing, tools and safety, what worked, founder preferences, results and experiments, identity, curation). Each shelf holds a `lessons.md`, newest first, and each section has an `INDEX.md`.
 - A lesson's shelf comes from its mistake category, or from its type and tags, and adjusts per agent: Sage's assumption lessons go to research and review, Atlas's to planning, Echo's to curation. New lessons file themselves.

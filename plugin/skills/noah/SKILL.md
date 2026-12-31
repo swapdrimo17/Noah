@@ -4,9 +4,10 @@ description: "Activates a specialized multi-agent organization for research, eng
 ---
 
 # NOAH — MULTI-AGENT INTELLIGENCE FRAMEWORK
-# Master Organizational Skill v1.5.3
+# Master Organizational Skill v1.5.4
 
 Change log:
+- v1.5.4: memory search caches each ledger's parsed, chain-checked index (keyed by the exact file bytes, so any edit forces a full re-check). Repeat searches in one process are about 5–7× faster; results are unchanged.
 - v1.5.3: `memory.py library` builds an organized, read-only view of memory: one folder per agent, plus shared and per-project folders, each with shelves by kind of work (planning, building, testing, research and review, reporting, tools and safety, what worked, founder preferences, results, curation). Rebuilt after every save.
 - v1.5.2: every NOAH assignment now ends with an automatic close-out: lessons are proposed for founder approval in the same reply, or the founder is told plainly that nothing was saved because memory is not connected; lessons are filed by the map in ~/NOAHMemory/README.md.
 - v1.5.1: every package for a role now carries that role's founder-confirmed general lessons (up to 5), whatever the search finds; set "list_project_files": true to give agents the exact file names under project_root; the guard's audit log adds keyed path fingerprints so the Command Center can check folder containment with hooks/audit_check.py without the log revealing any path.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NOAH persistent memory v1.5.3 (run by the Command Center only; never by agents).
+"""NOAH persistent memory v1.5.4 (run by the Command Center only; never by agents).
 
 The persistent store lives in ~/NOAHMemory on the founder's Mac. The Command Center stages it into a
 working copy, runs this script on the copy, and commits changed ledgers back with the device tool's
@@ -19,9 +19,9 @@ records are delivered to agents only inside the router's untrusted context bound
 
 Standard library only. Exit codes: 0 ok, 2 refused, 1 internal error.
 """
-import argparse, datetime as dt, hashlib, json, math, os, re, secrets, sys, unicodedata
+import argparse, collections, copy, datetime as dt, functools, hashlib, io, json, math, os, re, secrets, sys, unicodedata
 
-VERSION = "1.5.3"
+VERSION = "1.5.4"
 ROLES = ("atlas", "sage", "echo", "forge")
 KINDS = ("episodic", "factual", "procedural")
 TYPES = ("strategy_success", "approach_failed", "research_finding", "engineering_solution",
@@ -110,14 +110,18 @@ def read_lines(store, rel):
     p = safe_join(store, rel)
     if not os.path.exists(p):
         return []
-    out = []
     with open(p, encoding="utf-8") as f:
-        for n, line in enumerate(f, 1):
-            if line.strip():
-                try:
-                    out.append(json.loads(line))
-                except json.JSONDecodeError:
-                    raise Refused(f"{rel}: line {n} is not valid JSON (corrupt ledger; run verify)")
+        return _parse(f, rel)
+
+
+def _parse(lines_iter, rel):
+    out = []
+    for n, line in enumerate(lines_iter, 1):
+        if line.strip():
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                raise Refused(f"{rel}: line {n} is not valid JSON (corrupt ledger; run verify)")
     return out
 
 
@@ -570,6 +574,7 @@ PATH_TOKEN = re.compile(r"(?:^|\s)(?:~|/)\S*")
 MIN_TERMS, AUTO_MIN_TERMS, REL_FLOOR = 1, 2, 0.25
 
 
+@functools.lru_cache(maxsize=65536)
 def stem(t):
     """Light, deterministic suffix stripping (no dictionary, no dependencies)."""
     for suf in ("ations", "ation", "ions", "ion", "ings", "ing", "edly", "ed", "es", "s"):
@@ -586,6 +591,38 @@ def tokens(text):
 
 
 GENERIC_STEMS = {stem(w) for w in GENERIC}
+
+# v1.5.4 read-side index cache. Each entry is keyed by the ledger's real path and the SHA-256 of its exact bytes,
+# so any change to the file (even one that keeps its size and time) forces a full re-parse and chain check. The
+# ledgers stay the only source of truth; nothing is written to the store. Cached records are never handed out:
+# search and role_lessons return copies made by public().
+_INDEX_CACHE, _INDEX_CACHE_MAX = {}, 64
+
+
+def _ledger_index(store, rel):
+    """Return (problems, latest records by id, token Counter by id) for one ledger, from cache when unchanged."""
+    p = safe_join(store, rel)
+    if not os.path.exists(p):
+        return [], {}, {}
+    with open(p, "rb") as f:
+        raw = f.read()
+    digest = hashlib.sha256(raw).hexdigest()
+    hit = _INDEX_CACHE.get(p)
+    if hit and hit[0] == digest:
+        return hit[1:]
+    lines = _parse(io.TextIOWrapper(io.BytesIO(raw), encoding="utf-8"), rel)  # same line rules as open()
+    problems = check_chain(lines)
+    if problems:  # never index a broken ledger; callers refuse on problems
+        cur, toks = {}, {}
+    else:
+        cur = latest(lines)
+        toks = {rid: collections.Counter(tokens(" ".join([r["title"], r["content"], " ".join(r["tags"]),
+                                                       (r.get("category") or "").replace("-", " ")])))
+                for rid, r in cur.items()}
+    if len(_INDEX_CACHE) >= _INDEX_CACHE_MAX:
+        _INDEX_CACHE.clear()
+    _INDEX_CACHE[p] = entry = (digest, problems, cur, toks)
+    return entry[1:]
 
 
 def search(store, query, project, role, k=5, types=None, kinds=None, include_cross=None, min_trust="curated",
@@ -605,11 +642,10 @@ def search(store, query, project, role, k=5, types=None, kinds=None, include_cro
         cross = [include_cross]
     docs = []
     for rel in ledgers:
-        lines = read_lines(store, rel)
-        problems = check_chain(lines)
+        problems, cur, toks_by_id = _ledger_index(store, rel)
         if problems:
             raise Refused(f"{rel} failed integrity check ({problems[0]}); nothing retrieved, run verify")
-        for rec in latest(lines).values():
+        for rec in cur.values():
             if rec["status"] not in ("active", "disputed") or rank.get(rec["trust"], 0) < floor:
                 continue
             if rel.startswith("agents/") and rec.get("project_id") not in (project, "general"):
@@ -618,13 +654,13 @@ def search(store, query, project, role, k=5, types=None, kinds=None, include_cro
                 continue
             if categories and rec.get("category") not in categories:
                 continue
-            docs.append((rel, rec, tokens(" ".join([rec["title"], rec["content"], " ".join(rec["tags"]),
-                                                    (rec.get("category") or "").replace("-", " ")]))))
+            docs.append((rel, rec, toks_by_id[rec["id"]]))
     q = tokens(PATH_TOKEN.sub(" ", query))
     if not q or not docs:
         return {"query": query, "results": [], "cross_project": cross, "min_terms": min_terms, "below_threshold": 0}
     n = len(docs)
-    avg = sum(len(d[2]) for d in docs) / n
+    lengths = {id(d[2]): sum(d[2].values()) for d in docs}
+    avg = sum(lengths.values()) / n
     df = {t: sum(1 for d in docs if t in d[2]) for t in set(q)}
     k1, b = 1.2, 0.75
     scored = []
@@ -633,10 +669,10 @@ def search(store, query, project, role, k=5, types=None, kinds=None, include_cro
         for t in q:
             if not df.get(t):
                 continue
-            tf = toks.count(t)
+            tf = toks[t]
             idf = math.log(1 + (n - df[t] + 0.5) / (df[t] + 0.5))
-            s += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * len(toks) / avg))
-        topical = (set(q) & set(toks)) - GENERIC_STEMS
+            s += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * lengths[id(toks)] / avg))
+        topical = (set(q) & toks.keys()) - GENERIC_STEMS
         if s <= 0 or len(topical) < min_terms:
             continue
         s *= {"curated": 1.0, "verified": 1.15, "founder_confirmed": 1.2}[rec["trust"]]
@@ -646,7 +682,7 @@ def search(store, query, project, role, k=5, types=None, kinds=None, include_cro
         floor = scored[0][0] * rel_floor
         scored = [x for x in scored if x[0] >= floor]
     top = scored[:k]
-    below = sum(1 for _, _, toks in docs if set(q) & set(toks)) - len(scored)
+    below = sum(1 for _, _, toks in docs if set(q) & toks.keys()) - len(scored)
     ids = {r[1] for r in top}
     # Pair disputes only with eligible records from already-authorized ledgers.
     # Do not bypass project ownership, trust, status or filters through a contradiction link.
@@ -673,7 +709,7 @@ def role_lessons(store, role, limit=ROLE_LESSON_LIMIT):
     if role not in ROLES:
         return []
     rel = f"agents/{role}/ledger.jsonl"
-    recs = [r for r in latest(read_lines(store, rel)).values()
+    recs = [r for r in _ledger_index(store, rel)[1].values()
             if r.get("trust") == "founder_confirmed" and r.get("status") == "active"
             and r.get("project_id") == "general"]
     recs.sort(key=lambda r: (r.get("updated_at") or "", r["id"]), reverse=True)
@@ -684,7 +720,7 @@ def public(rec):
     keys = ("id", "rev", "scope", "project_id", "kind", "type", "category", "title", "content", "tags", "trust", "confidence",
             "status", "contradicts", "supersedes", "verified_by", "verification_method", "created_at", "updated_at",
             "source", "hash")
-    return {k: rec.get(k) for k in keys}
+    return copy.deepcopy({k: rec.get(k) for k in keys})  # v1.5.4: never share nested values with the cache
 
 
 def render(results):

@@ -15,6 +15,7 @@ echo "== takeover regressions"; python3 -B -W ignore test_takeover.py
 echo "== COMM-16 regression"; python3 -B -W ignore test_comm16.py
 echo "== v1.5.1 regressions"; python3 -B -W ignore test_v151.py
 echo "== v1.5.3 library"; python3 -B -W ignore test_v153.py
+echo "== v1.5.4 index cache"; python3 -B -W ignore test_v154.py
 echo "== completion regressions"; python3 -B -W ignore test_completion.py
 echo "== shared-memory bridge"; (cd .. && python3 -B -W ignore -m unittest discover -s tests -p test_bridge.py)
 echo "== CLI and installer regressions"; (cd .. && python3 -B -m unittest discover -s tests -p test_cli.py)
