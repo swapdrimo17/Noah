@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NOAH persistent memory v1.5.4 (run by the Command Center only; never by agents).
+"""NOAH persistent memory v1.5.5 (run by the Command Center only; never by agents).
 
 The persistent store lives in ~/NOAHMemory on the founder's Mac. The Command Center stages it into a
 working copy, runs this script on the copy, and commits changed ledgers back with the device tool's
@@ -21,7 +21,7 @@ Standard library only. Exit codes: 0 ok, 2 refused, 1 internal error.
 """
 import argparse, collections, copy, datetime as dt, functools, hashlib, io, json, math, os, re, secrets, sys, unicodedata
 
-VERSION = "1.5.4"
+VERSION = "1.5.5"
 ROLES = ("atlas", "sage", "echo", "forge")
 KINDS = ("episodic", "factual", "procedural")
 TYPES = ("strategy_success", "approach_failed", "research_finding", "engineering_solution",
@@ -518,6 +518,11 @@ def cmd_checkpoint(store, label):
 def cmd_verify(store):
     report, ok = {}, True
     inbox = read_lines(store, "inbox/ledger.jsonl") if "inbox/ledger.jsonl" in all_ledgers(store) else None
+    # v1.5.5: index the inbox by seq once (first line wins, as the old per-record scan did) instead of scanning
+    # the whole inbox for every promoted record, which made verify quadratic in store size.
+    inbox_by_seq = {}
+    for v in inbox or []:
+        inbox_by_seq.setdefault(str(v.get("seq")), v)
     for rel in all_ledgers(store):
         lines = read_lines(store, rel)
         problems = check_chain(lines)
@@ -531,8 +536,8 @@ def cmd_verify(store):
                 problems.append(f"{rid}: unpromoted trust level in a committed ledger")
             if not rel.startswith("inbox") and rec.get("promoted_from") and inbox is not None:
                 src, _, seq = rec["promoted_from"].partition("#")
-                hit = [v for v in inbox if str(v.get("seq")) == seq] if src == "inbox/ledger.jsonl" else []
-                if not hit or hit[0].get("id") != rid:
+                hit = inbox_by_seq.get(seq) if src == "inbox/ledger.jsonl" else None
+                if hit is None or hit.get("id") != rid:
                     problems.append(f"{rid}: promoted_from {rec['promoted_from']} not found in the inbox history")
         report[rel] = {"records": len(ids), "versions": len(lines), "head": head_of(lines), "problems": problems}
         ok = ok and not problems

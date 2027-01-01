@@ -197,6 +197,14 @@ Each row is measured before and after one change, on the same machine and synthe
 |---|---|---|---|---|
 | 2026-12-30 | Cached BM25 index (v1.5.4) | Repeat search, 100 / 1,000 / 10,000 records (ms) | 2.6 / 27.4 / 290.5 | 0.5 / 4.1 / 52.5 |
 | 2026-12-30 | Cached BM25 index (v1.5.4) | First search in a process, 100 / 1,000 / 10,000 records (ms) | 2.7 / 26.6 / 272.1 | 2.4 / 21.3 / 220.7 |
+| 2026-12-31 | Linear-time verify (v1.5.5) | verify, 10,000 / 50,000 records (s) | 122.5 / did not finish (stopped after 9 min) | 1.1 / 9.4 |
+| 2026-12-31 | Linear-time verify (v1.5.5) | first search, 10,000 / 50,000 records (ms) | 286 / n.m. | 296 / 2,245 |
+| 2026-12-31 | Linear-time verify (v1.5.5) | library build, 10,000 / 50,000 records (ms) | 138 / n.m. | 139 / 1,110 |
 
 Source: `python3 -B tests/bench_search.py`, Linux x86-64 cloud container, Python 3.13, median of 3 runs. Ledger sizes 63 KB,
 0.63 MB and 6.3 MB. Ranked results were identical before and after.
+
+2026-12-31 source: `python3 -B tests/bench_capacity.py 10000 50000`, same container type, one "before" run and a median of 3 "after" runs at
+10,000 (single run at 50,000). Ledger sizes 35 MB (10,000 records) and 175 MB (50,000): four stored versions per record, because the
+inbox keeps the proposal, curation and promotion marker. Search and library were not changed, so their before/after difference is noise.
+n.m. = not measured (the before run at 50,000 was spent on verify). At 50,000 records, a first search (2.2 s) and verify (9.4 s) are now the largest costs.

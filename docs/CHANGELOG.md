@@ -3,6 +3,13 @@
 - User-local installer, guided setup and assignment, read-only memory status, manifest-driven doctor and native plugin packaging. No changes to agent protocols, model behavior or memory format.
 - Five new CLI regression tests; all 335 tests and both retrieval diagnostics passed on the Linux development host. CI verifies the version-selected manifest and publishes a downloadable plugin build artifact.
 
+## Native v1.5.5 — linear-time verify (2026-12-31)
+- New stress benchmark `tests/bench_capacity.py` builds synthetic stores shaped like real use: every committed record went through the inbox (proposed, curated, promotion marker) and carries `promoted_from`. It times verify, first search and library, and reports ledger size.
+- The worst bottleneck was `verify`: for each promoted record it rescanned the entire inbox to check provenance, so its cost grew with the square of the store. It now indexes the inbox by seq once (the first line still wins, as before). At 10,000 records verify drops from 122.5 s to 1.1 s, and at 50,000 it finishes in 9.4 s (before the fix it had not finished after 9 minutes and was stopped; from the quadratic growth it would need about 50 minutes).
+- Every check and every problem message is unchanged: `tests/test_v155.py` (9 tests) compares the new check with the old per-record scan under tampered, missing, malformed, duplicated and empty inbox references. Sage's review found no semantic difference and no weakened check.
+- Found, not fixed: a ledger line with no `id` crashes verify with a KeyError instead of being reported. This was already true in v1.5.4.
+- Manifest docs/release/noah-v1.5.5.sha256.
+
 ## Native v1.5.4 — cached search index (2026-12-30)
 - Memory search keeps each ledger's parsed, chain-checked and tokenized index in memory, keyed by the SHA-256 of the file's exact bytes. Any change to a ledger, even one that keeps its size and modification time, forces a full re-parse and chain check. The ledgers stay the only source of truth and nothing is written to the store. `stem()` is memoized.
 - Measured on synthetic stores (`tests/bench_search.py`, same Linux host, median of 3 runs): repeat searches 2.6 → 0.5 ms (100 records), 27.4 → 4.1 ms (1,000), 290.5 → 52.5 ms (10,000); first search in a process 2.7 → 2.4, 26.6 → 21.3, 272.1 → 220.7 ms. Ranked results are identical to v1.5.3 on 63 query, size and threshold combinations.
