@@ -3,6 +3,12 @@
 - User-local installer, guided setup and assignment, read-only memory status, manifest-driven doctor and native plugin packaging. No changes to agent protocols, model behavior or memory format.
 - Five new CLI regression tests; all 335 tests and both retrieval diagnostics passed on the Linux development host. CI verifies the version-selected manifest and publishes a downloadable plugin build artifact.
 
+## Native v1.5.6 — relevance-ranked role lessons (2027-01-01)
+- Every package still carries up to 5 of the agent's own founder-confirmed, project-neutral lessons. They are now chosen by relevance to the assignment's memory query (BM25 over that role's eligible lessons, generic words ignored); lessons with no topical overlap fill the remaining slots newest first, as before. With no overlap at all, the order is exactly the old newest-first order.
+- Which lessons are eligible is unchanged (trust, status, project and role filters run before ranking). Lessons that search already delivers no longer use up a pinned slot: they are removed before the cap, not after it (found by Sage's review).
+- Measured on a fixed synthetic set (`tests/bench_pinning.py`, 12 lessons and 12 tasks written before the change): the intended lesson was pinned in 5/12 tasks before and 11/12 after, and pinned first in 1/12 before and 10/12 after. One call costs 0.11 ms instead of 0.07 ms. One task still misses, and one ranks a wrong lesson first.
+- 369/369 tests (11 new in `tests/test_v156.py`). Manifest docs/release/noah-v1.5.6.sha256.
+
 ## Native v1.5.5 — linear-time verify (2026-12-31)
 - New stress benchmark `tests/bench_capacity.py` builds synthetic stores shaped like real use: every committed record went through the inbox (proposed, curated, promotion marker) and carries `promoted_from`. It times verify, first search and library, and reports ledger size.
 - The worst bottleneck was `verify`: for each promoted record it rescanned the entire inbox to check provenance, so its cost grew with the square of the store. It now indexes the inbox by seq once (the first line still wins, as before). At 10,000 records verify drops from 122.5 s to 1.1 s, and at 50,000 it finishes in 9.4 s (before the fix it had not finished after 9 minutes and was stopped; from the quadratic growth it would need about 50 minutes).

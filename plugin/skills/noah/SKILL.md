@@ -4,9 +4,10 @@ description: "Activates a specialized multi-agent organization for research, eng
 ---
 
 # NOAH — MULTI-AGENT INTELLIGENCE FRAMEWORK
-# Master Organizational Skill v1.5.5
+# Master Organizational Skill v1.5.6
 
 Change log:
+- v1.5.6: pinned role lessons are ranked by relevance to the assignment's memory query (BM25 over the role's own founder-confirmed general lessons); lessons with no topical overlap follow newest first, as before. Still capped at 5; which lessons are eligible is unchanged.
 - v1.5.5: memory verify checks each promoted record's inbox provenance through a one-pass index instead of rescanning the inbox per record. Verify at 10,000 records drops from about 2 minutes to under 2 seconds; every check and result is unchanged.
 - v1.5.4: memory search caches each ledger's parsed, chain-checked index (keyed by the exact file bytes, so any edit forces a full re-check). Repeat searches in one process are about 5–7× faster; results are unchanged.
 - v1.5.3: `memory.py library` builds an organized, read-only view of memory: one folder per agent, plus shared and per-project folders, each with shelves by kind of work (planning, building, testing, research and review, reporting, tools and safety, what worked, founder preferences, results, curation). Rebuilt after every save.

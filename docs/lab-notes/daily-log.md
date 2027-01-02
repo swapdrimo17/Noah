@@ -5,7 +5,7 @@ One real, measured improvement per run. Numbers are from the run's own benchmark
 ## Item list (in order)
 1. Retrieval speed: cache the BM25 index; measure search latency at 100, 1,000 and 10,000 records. **Done 2026-12-30.**
 2. Memory capacity: 10k and 50k record stress store; measure verify, search, library time and file size; fix the worst bottleneck. **Done 2026-12-31.**
-3. Smarter role-lesson pinning: rank approved lessons by relevance to the task (newest as fallback), still capped at 5.
+3. Smarter role-lesson pinning: rank approved lessons by relevance to the task (newest as fallback), still capped at 5. **Done 2027-01-01.**
 4. Context budget: package tokens per category; shrink the largest modules without losing rules.
 5. Duplicate detection: flag near-duplicate proposals before curation.
 6. Retrieval quality: a new held-out query set written before tuning; report recall@5 honestly.
@@ -33,3 +33,11 @@ One real, measured improvement per run. Numbers are from the run's own benchmark
 - Not guarded: no test asserts verify stays linear. The benchmark is the only guard.
 - Memory: saved project lesson MEM-20270101-1bbec8 to projects/noah-dev (verified); proposed general lesson MEM-20270101-27053f ("Shape stress data like real data") to the inbox, awaiting the founder. Rebuilt the library (it was stale since 2026-12-29). Added noah-dev to the store README.
 - Next: item 3, smarter role-lesson pinning. Follow-ups: report id-less lines in verify instead of crashing; at 50,000 records the first search (2.2 s) is the next cost.
+
+## 2027-01-01 — item 3, relevance-ranked role lessons (native v1.5.6)
+- Change: `role_lessons()` in `plugin/memory/memory.py` takes the assignment's memory query and ranks the role's eligible lessons by BM25 (generic words ignored, tokens summed in sorted order so every process gets the same result); unscored lessons follow newest first. It takes `exclude` so the router drops lessons search already delivered before the cap of 5. `route.py` passes the query and the search ids. New `tests/bench_pinning.py` (fixed set, written before the ranking code) and `tests/test_v156.py` (11 tests).
+- Before → after: hit@5 5/12 → 11/12; hit@1 1/12 → 10/12; on the 7 tasks whose lesson is among the oldest, 0/7 → 6/7. Call time 0.070 → 0.113 ms (median of 3 runs, 12 lessons). 369/369 tests, doctor OK.
+- Honest limits: one of the 10 first-place hits came from the newest-first fallback, not relevance. "Research competitor pricing pages" still misses its scope lesson (no shared word); "prices quoted in euros" ranks the study lesson first because "quoted" stems like "quoting". Word overlap cannot see meaning.
+- What failed: my first router test passed on the old code too (the lesson was found by search, and lessons written in the same second made "newest" arbitrary); rewritten so it fails on v1.5.5 and passes now. Sage's review found that the cap was applied before the router removed lessons search had already delivered, so ranked pinning could have delivered fewer distinct lessons than before; fixed with `exclude` and two tests. Sage also noted that summing over a Python set could order floats differently per process; fixed with sorted order.
+- Next: item 4, context budget (package tokens per category). Follow-ups from earlier runs still open: verify crashes on an id-less ledger line; first search at 50,000 records (2.2 s).
+

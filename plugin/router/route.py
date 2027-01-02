@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NOAH Context Router v1.5.5 (run by the Command Center in the main session; not an agent).
+"""NOAH Context Router v1.5.6 (run by the Command Center in the main session; not an agent).
 
 Usage:  python3 -B route.py SPEC.json OUT_DIR [--release-manifest APPROVED_MANIFEST] [--memory-store STAGED_STORE]
 
@@ -39,7 +39,7 @@ import hashlib, importlib.util, json, math, os, re, secrets, sys, time, unicoded
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-ROUTER_VERSION = "1.5.5"
+ROUTER_VERSION = "1.5.6"
 MAX_CONTEXT_FILE_CHARS = 40000
 MARKER_PREFIXES = ("[MODULE", "[END MODULE", "<<<", "===", "---", "## CORE", "DELIVERY_RECEIPT", "REQUIRED_PROTOCOLS",
                    "PROTOCOL_VERSIONS", "CONTEXT_BUDGET", "INTEGRITY", "PACKAGE_ID", "AGENT_ID", "TASK_ID", "PROJECT_ID")
@@ -389,7 +389,7 @@ def retrieve_memory(spec, rules, store):
     pinned = []
     if spec.get("role_lessons", True):
         have = {r["record"]["id"] for r in res["results"]}
-        pinned = [r for r in mem.role_lessons(real, spec["agent"]) if r["record"]["id"] not in have]
+        pinned = mem.role_lessons(real, spec["agent"], query=mq["query"], exclude=have)  # v1.5.6: skip found ones before the cap
         res["results"] = res["results"] + pinned
     entry = {"query": mq["query"], "automatic": auto, "role_lessons": [r["record"]["id"] for r in pinned], "query_sources": (["objective", "task_brief"] if auto and spec.get("memory_from_context", False) and spec.get("task_brief") else ["objective"] if auto else ["explicit"]), "min_terms": min_terms,
              "below_threshold": res.get("below_threshold", 0), "store_heads": heads,

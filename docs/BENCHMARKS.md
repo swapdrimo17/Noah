@@ -200,6 +200,9 @@ Each row is measured before and after one change, on the same machine and synthe
 | 2026-12-31 | Linear-time verify (v1.5.5) | verify, 10,000 / 50,000 records (s) | 122.5 / did not finish (stopped after 9 min) | 1.1 / 9.4 |
 | 2026-12-31 | Linear-time verify (v1.5.5) | first search, 10,000 / 50,000 records (ms) | 286 / n.m. | 296 / 2,245 |
 | 2026-12-31 | Linear-time verify (v1.5.5) | library build, 10,000 / 50,000 records (ms) | 138 / n.m. | 139 / 1,110 |
+| 2027-01-01 | Ranked role lessons (v1.5.6) | intended lesson pinned (hit@5), 12 fixed tasks | 5/12 | 11/12 |
+| 2027-01-01 | Ranked role lessons (v1.5.6) | intended lesson pinned first (hit@1), 12 fixed tasks | 1/12 | 10/12 |
+| 2027-01-01 | Ranked role lessons (v1.5.6) | one role_lessons call, 12 lessons (ms) | 0.070 | 0.113 |
 
 Source: `python3 -B tests/bench_search.py`, Linux x86-64 cloud container, Python 3.13, median of 3 runs. Ledger sizes 63 KB,
 0.63 MB and 6.3 MB. Ranked results were identical before and after.
@@ -208,3 +211,10 @@ Source: `python3 -B tests/bench_search.py`, Linux x86-64 cloud container, Python
 10,000 (single run at 50,000). Ledger sizes 35 MB (10,000 records) and 175 MB (50,000): four stored versions per record, because the
 inbox keeps the proposal, curation and promotion marker. Search and library were not changed, so their before/after difference is noise.
 n.m. = not measured (the before run at 50,000 was spent on verify). At 50,000 records, a first search (2.2 s) and verify (9.4 s) are now the largest costs.
+
+2027-01-01 source: `python3 -B tests/bench_pinning.py` (after) and `NEWEST_ONLY=1 python3 -B tests/bench_pinning.py` (before), same container type,
+median of 3 runs for the timing (hit counts are deterministic). The set is 12 synthetic Sage lessons and 12 tasks, each naming the one lesson
+it needs, written before the ranking code. Of the 10 first-place hits, 9 came from relevance and 1 from the newest-first fallback (the
+"migration plan" task shares no word with its lesson). One task still misses ("competitor pricing" vs the scope lesson: no shared word),
+and one ranks a wrong lesson first ("quoted" matched the study lesson's "quoting"). On the 7 tasks whose lesson is among the oldest, hits
+went from 0/7 to 6/7. The set is small and hand-written; it shows the mechanism works, not how well it generalizes.
